@@ -37,8 +37,8 @@ const demoMarkup = `<div id="demoBanner" class="demo-banner" role="region" aria-
 const demoBootstrap = `
 (async function bootLiveDemo() {
   const DEMO_DATA = ${JSON.stringify(SYNTHETIC_DATASETS)};
-  const RELEASE_URL = 'https://github.com/cmyk-labs/daymark/releases/latest/download/DayMark.html';
-  const REPO_URL = 'https://github.com/cmyk-labs/daymark';
+  const RELEASE_URL = 'https://github.com/cmyk-labs/DayMark/releases/latest/download/DayMark.html';
+  const REPO_URL = 'https://github.com/cmyk-labs/DayMark';
   const params = new URLSearchParams(location.search);
   const queryLang = params.get('lang');
   if (queryLang === 'en' || queryLang === 'zh-CN') {

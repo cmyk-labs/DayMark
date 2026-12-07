@@ -9,9 +9,11 @@
 <p align="center">本地文件保存 · 无需账号 · 离线使用</p>
 
 <p align="center">
-  <a href="README.md">English</a> · <strong>简体中文</strong>
-  <br>
-  <a href="https://cmyk-labs.github.io/daymark/?lang=zh-CN">在线体验</a> · <a href="https://github.com/cmyk-labs/daymark/releases/latest/download/DayMark.html">下载使用</a> · <a href="#get-started">快速开始</a> · <a href="https://github.com/cmyk-labs/daymark/releases">版本更新</a>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/nav-language-dark.svg"><img src="assets/readme/nav-language.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<a href="README.md">English</a> · <strong>简体中文</strong> &nbsp;|&nbsp;
+  <a href="https://cmyk-labs.github.io/DayMark/?lang=zh-CN"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/nav-demo-zh-CN-dark.svg"><img src="assets/readme/nav-demo-zh-CN.svg" width="90" height="24" align="absmiddle" alt="在线体验"></picture></a> ·
+  <a href="https://github.com/cmyk-labs/DayMark/releases/latest/download/DayMark.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/nav-download-zh-CN-dark.svg"><img src="assets/readme/nav-download-zh-CN.svg" width="90" height="24" align="absmiddle" alt="下载使用"></picture></a> ·
+  <a href="#get-started"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/nav-guide-zh-CN-dark.svg"><img src="assets/readme/nav-guide-zh-CN.svg" width="90" height="24" align="absmiddle" alt="快速开始"></picture></a> ·
+  <a href="https://github.com/cmyk-labs/DayMark/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/nav-releases-zh-CN-dark.svg"><img src="assets/readme/nav-releases-zh-CN.svg" width="90" height="24" align="absmiddle" alt="版本更新"></picture></a>
 </p>
 
 ## DayMark 是什么？
@@ -70,13 +72,13 @@ DayMark（日迹）是一款轻量的本地工作记录工具，将工作内容�
 
 ## 快速开始
 
-1. **下载文件。** 下载 [DayMark.html](https://github.com/cmyk-labs/daymark/releases/latest/download/DayMark.html)，放入一个专用文件夹。
+1. **下载文件。** 下载 [DayMark.html](https://github.com/cmyk-labs/DayMark/releases/latest/download/DayMark.html)，放入一个专用文件夹。
 2. **打开并授权。** 使用桌面版 Chrome 或 Edge 打开文件，点击“选择文件夹”，选中放置程序的文件夹并授权。
 3. **开始记录。** 确认记录起始日期与上下班规则，双击单元格填写内容。关闭页面前，确认右上角显示“已保存”。
 
 普通使用只需下载 `DayMark.html`，无需下载整个源码仓库，也无需安装 Node.js 或其他依赖。程序会自动在所选文件夹中建立 `daymark-data/`，保存你的记录。
 
-想先试一试？打开[在线体验](https://cmyk-labs.github.io/daymark/?lang=zh-CN)，无需授权本地文件夹。演示使用示例数据，**刷新后重置**。正式记录请使用桌面版 Chrome 或 Edge 连接本地文件夹。
+想先试一试？打开[在线体验](https://cmyk-labs.github.io/DayMark/?lang=zh-CN)，无需授权本地文件夹。演示使用示例数据，**刷新后重置**。正式记录请使用桌面版 Chrome 或 Edge 连接本地文件夹。
 
 快捷键、详细设置及旧版升级说明见[快速上手指南](docs/quickstart.md)。
 

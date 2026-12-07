@@ -9,9 +9,11 @@
 <p align="center">Local files · No account · Offline use</p>
 
 <p align="center">
-  <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
-  <br>
-  <a href="https://cmyk-labs.github.io/daymark/?lang=en">Try the demo</a> · <a href="https://github.com/cmyk-labs/daymark/releases/latest/download/DayMark.html">Download</a> · <a href="#get-started">Get started</a> · <a href="https://github.com/cmyk-labs/daymark/releases">Release notes</a>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/nav-language-dark.svg"><img src="assets/readme/nav-language.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> &nbsp;|&nbsp;
+  <a href="https://cmyk-labs.github.io/DayMark/?lang=en"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/nav-demo-en-dark.svg"><img src="assets/readme/nav-demo-en.svg" width="120" height="24" align="absmiddle" alt="Try the demo"></picture></a> ·
+  <a href="https://github.com/cmyk-labs/DayMark/releases/latest/download/DayMark.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/nav-download-en-dark.svg"><img src="assets/readme/nav-download-en.svg" width="100" height="24" align="absmiddle" alt="Download"></picture></a> ·
+  <a href="#get-started"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/nav-guide-en-dark.svg"><img src="assets/readme/nav-guide-en.svg" width="108" height="24" align="absmiddle" alt="Get started"></picture></a> ·
+  <a href="https://github.com/cmyk-labs/DayMark/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/nav-releases-en-dark.svg"><img src="assets/readme/nav-releases-en.svg" width="130" height="24" align="absmiddle" alt="Release notes"></picture></a>
 </p>
 
 ## What is DayMark?
@@ -70,13 +72,13 @@ Four connected views for your journal, projects, hours, and year. Screenshots us
 
 ## Get started
 
-1. **Download the file.** Save [DayMark.html](https://github.com/cmyk-labs/daymark/releases/latest/download/DayMark.html) in a dedicated folder.
+1. **Download the file.** Save [DayMark.html](https://github.com/cmyk-labs/DayMark/releases/latest/download/DayMark.html) in a dedicated folder.
 2. **Open it and connect the folder.** Open the file in desktop Chrome or Edge, click **Choose folder**, and grant access to the folder containing the app.
 3. **Start recording.** Confirm your start date and work schedule, then double-click a cell to write. Check that the top-right status says **Saved** before closing the page.
 
 For daily use, download only `DayMark.html`. You do not need the source repository, Node.js, or other dependencies. DayMark creates a `daymark-data/` folder inside your chosen folder to store your records.
 
-Want to try it first? Open the [online demo](https://cmyk-labs.github.io/daymark/?lang=en) without granting access to local files. It uses sample data and **resets on reload**. For your own records, use desktop Chrome or Edge with a local folder.
+Want to try it first? Open the [online demo](https://cmyk-labs.github.io/DayMark/?lang=en) without granting access to local files. It uses sample data and **resets on reload**. For your own records, use desktop Chrome or Edge with a local folder.
 
 See the [Quickstart guide](docs/quickstart.md) for shortcuts, settings, and upgrades from older versions. Detailed guides are currently in Chinese.
 

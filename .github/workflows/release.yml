@@ -59,4 +59,4 @@ jobs:
 
             - **Single-file app / 单文件主程序**: Download **`DayMark.html`** below, place it in a dedicated local folder, and open it in desktop Google Chrome or Microsoft Edge (no Node.js or installation required).
             - **SHA-256 Checksum / 完整性校验**: Verify against `SHA256SUMS.txt`.
-            - **Online Sandbox / 在线体验**: [https://cmyk-labs.github.io/daymark/](https://cmyk-labs.github.io/daymark/)
+            - **Online Sandbox / 在线体验**: [https://cmyk-labs.github.io/DayMark/](https://cmyk-labs.github.io/DayMark/)
