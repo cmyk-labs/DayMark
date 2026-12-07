@@ -1,0 +1,17 @@
+/* Decoration only; the original about layout and continuous selectable text stay authoritative. */
+.about-feedback-layer{position:absolute;inset:0;z-index:1;overflow:hidden;border-radius:inherit;pointer-events:none;user-select:none;-webkit-user-select:none}
+.about-tap-feedback{display:block;position:absolute;opacity:1;white-space:nowrap;color:var(--primary-ink);pointer-events:none;user-select:none;-webkit-user-select:none;text-align:left;transform-origin:left center}
+.about-tap-main{display:block;width:100%;font-size:13px;font-weight:650;font-variant-numeric:tabular-nums;line-height:1.4;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 2px var(--surface),0 0 1px var(--surface)}
+.about-sr-only{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#aboutLogo,#aboutLogoArt{transform:none!important;transition:none!important;animation:none!important}
+#aboutLogoSheen{transform-box:view-box;transform-origin:0 0;pointer-events:none}
+#aboutLogoHit{pointer-events:none}
+#aboutLogo,#aboutLogo *{user-select:none;-webkit-user-select:none;-webkit-user-drag:none}
+#aboutLogo{display:block;padding:0;border:0;background:none;line-height:0;touch-action:manipulation}
+#aboutLogo:focus-visible{outline:2px solid var(--text);outline-offset:-2px;border-radius:14px}
+#aboutLogo.pointer-focus:focus-visible{outline:none}
+.about-content [data-rhythm]{position:relative;cursor:default}
+.about-rhythm-layer{position:absolute;inset:0;pointer-events:none;user-select:none;text-align:left}
+.about-rhythm-glyph{position:absolute;display:block;white-space:pre;pointer-events:none;user-select:none}
+.about-rhythm-active>.about-rhythm-source{color:transparent}
+@media(prefers-reduced-motion:reduce){#aboutLogoSheen,#aboutLogoHit{opacity:0!important}.about-rhythm-active>.about-rhythm-source{color:inherit}.about-rhythm-layer{display:none}}

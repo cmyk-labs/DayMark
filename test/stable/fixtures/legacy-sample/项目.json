@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "projects": {
+    "核心工作台项目": {
+      "description": "合成测试项目背景与边界说明。",
+      "status": "active",
+      "versions": [
+        {
+          "id": "synthetic-v1",
+          "title": "v1.0",
+          "date": "2026-11-13",
+          "note": "完成基础结构与校验联调。"
+        }
+      ]
+    }
+  }
+}

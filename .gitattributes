@@ -1,0 +1,5 @@
+* text=auto eol=lf
+DayMark.html -text
+test/stable/src/** -text
+test/stable/fixtures/pre-cutover-v2/daymark.html -text
+*.png binary

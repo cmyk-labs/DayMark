@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="72" viewBox="0 0 256 72" role="img" aria-labelledby="title">
+  <title id="title">DayMark</title>
+  <svg x="15" y="12" width="48" height="48" viewBox="0 0 32 32" aria-hidden="true">
+
+<defs><linearGradient id="logoGrad" x1="3" y1="2" x2="29" y2="30" gradientUnits="userSpaceOnUse"><stop stop-color="#5b90f6"/><stop offset="1" stop-color="#2a59d6"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#logoGrad)"/><path d="M10.5 7.5h7.6l4.4 4.4v11.6a1.5 1.5 0 0 1-1.5 1.5H10.5A1.5 1.5 0 0 1 9 23.5V9a1.5 1.5 0 0 1 1.5-1.5Z" fill="#fff"/><path d="M18.1 7.5v3.4a1 1 0 0 0 1 1h3.4Z" fill="#c4d7ff"/><path d="m12.4 17.7 2.5 2.5 4.8-4.9" fill="none" stroke="#2a59d6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif">
+    <text x="79" y="47" font-size="38" font-weight="650" fill="#e6edf3">DayMark</text>
+  </g>
+</svg>

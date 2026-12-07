@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Build Parity, Docs Gate & Offline Regressions
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Verify embedded module byte parity
+        run: npm run build:check
+
+      - name: Verify public documentation & .gitignore boundaries
+        run: npm run check:docs
+
+      - name: Verify standalone live-demo build
+        run: npm run build:demo
+
+      - name: Run offline Node regression suites
+        run: |
+          for script in \
+            test/stable/regression/docs-regression.cjs \
+            test/stable/regression/test-layout-regression.cjs \
+            test/stable/regression/test-source-regression.cjs \
+            test/stable/regression/storage-tools-regression.cjs \
+            test/stable/regression/storage-audit-regression.cjs \
+            test/stable/regression/publish-update-regression.cjs \
+            test/stable/regression/publish-project-groups-regression.cjs \
+            test/stable/regression/i18n-core-regression.cjs \
+            test/stable/regression/i18n-api-regression.cjs \
+            test/stable/regression/rich-i18n-regression.cjs \
+            test/stable/regression/brand-assets-regression.cjs \
+            test/stable/regression/layout-graph-regression.cjs \
+            test/stable/regression/cutover-model-regression.cjs \
+            test/stable/regression/cutover-bytes-regression.cjs \
+            test/stable/regression/cutover-fence-regression.cjs \
+            test/stable/regression/storage-layout-migration-regression.cjs
+          do
+            echo "=== $script ==="
+            node "$script"
+          done
+          node test/stable/regression/bilingual-layout-regression.cjs --check-fixture

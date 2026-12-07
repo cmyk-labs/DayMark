@@ -1,0 +1,14 @@
+{
+  "zh-CN": {
+    "about.tap": "摸鱼一下",
+    "about.reward": "摸鱼 +1",
+    "about.critical": "暴击 ×{n}",
+    "about.criticalSpeech": "暴击，第 {n} 级"
+  },
+  "en": {
+    "about.tap": "Take a tiny break",
+    "about.reward": "Break +1",
+    "about.critical": "Crit ×{n}",
+    "about.criticalSpeech": "Critical hit, level {n}"
+  }
+}

@@ -1,0 +1,10 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),P=require('../tools/paths.cjs');
+const html=P.readApplication(),dict=JSON.parse(fs.readFileSync(path.join(__dirname,'../src/i18n/shell.json'),'utf8'));
+for(const locale of ['zh-CN','en'])assert.equal(dict[locale]['shell.appName'],'DayMark');
+const names=[...html.matchAll(/<(?:title|span) data-i18n="shell.appName">([^<]*)<\/(?:title|span)>/g)].map(m=>m[1]);assert.equal(names.length,2,'brand belongs in browser title and sidebar, not page headings');assert.ok(names.every(n=>n==='DayMark'));assert.match(html,/<h1 id="periodTitle" data-i18n="records.workLog">工作记录<\/h1>/);
+const mark=html.match(/<span class="brand-mark"><svg\b[^>]*>([\s\S]*?)<\/svg><\/span>/)[1];
+const svg=fs.readFileSync(path.join(P.projectRoot,'assets/logo.svg'),'utf8');assert.ok(svg.includes(mark),'standalone SVG must preserve the exact inline geometry and colors');assert.match(svg,/<title id="logoTitle">DayMark<\/title>/);assert.match(svg,/viewBox="0 0 32 32"/);assert.ok(!/(?:href|src)=["']https?:/i.test(svg));
+const png=fs.readFileSync(path.join(P.projectRoot,'assets/logo-512.png'));assert.equal(png.subarray(0,8).toString('hex'),'89504e470d0a1a0a');assert.equal(png.readUInt32BE(16),512);assert.equal(png.readUInt32BE(20),512);assert.equal(png[25],6,'RGBA image supports transparent corners');
+assert.ok(!/(?:src|href)=["'][^"']*assets\//.test(html),'HTML must not depend on assets');assert.match(html,/<link rel="icon" href="data:image\/svg\+xml,/);
+console.log('PASS: bilingual DayMark brand, exact vector export, 512px RGBA PNG, inline favicon and no assets runtime dependency');
