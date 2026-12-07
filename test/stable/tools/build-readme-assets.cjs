@@ -9,17 +9,17 @@ const logo = fs.readFileSync(path.join(P.projectRoot, 'assets/logo.svg'), 'utf8'
   .replace(/^[\s\S]*?<svg\b[^>]*>/, '').replace(/<\/svg>\s*$/, '')
   .replace(/<(title|desc)\b[^>]*>[\s\S]*?<\/\1>/g, '');
 const escape = value => value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
-const font = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', Arial, sans-serif";
+const font = "Inter, Aptos, Segoe UI, Arial, sans-serif";
 fs.mkdirSync(outDir, { recursive: true });
 
 // The tagline remains selectable Markdown text; the wordmark follows the page theme.
 function wordmark(dark) {
   const name = escape(dictionary['zh-CN']['shell.appName']);
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="288" height="88" viewBox="0 0 288 88" role="img" aria-labelledby="title">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="720" height="220" viewBox="0 0 720 220" role="img" aria-labelledby="title">
   <title id="title">${name}</title>
-  <svg x="8" y="12" width="64" height="64" viewBox="0 0 32 32" aria-hidden="true">${logo}</svg>
+  <svg x="6.5" y="7" width="207" height="207" viewBox="0 0 32 32" aria-hidden="true">${logo}</svg>
   <g font-family="${font}">
-    <text x="88" y="44" dominant-baseline="central" font-size="40" font-weight="650" fill="${dark ? '#e6edf3' : '#1f2937'}">${name}</text>
+    <text x="248" y="137" font-size="78" font-weight="650" letter-spacing="-2.4" textLength="385" lengthAdjust="spacingAndGlyphs" fill="${dark ? '#e6edf3' : '#1f2937'}">${name}</text>
   </g>
 </svg>
 `;
