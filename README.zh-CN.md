@@ -1,19 +1,17 @@
+<h1 align="center">
+  <img src="assets/logo.svg" width="48" height="48" align="absmiddle" alt="">&nbsp; DayMark
+</h1>
+
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero-dark.svg">
-    <img src="assets/readme/hero.svg" width="256" height="72" alt="DayMark">
-  </picture>
+  <strong>记录每一天，看见每一步。</strong><br>
+  一个 HTML 文件，记录工作、管理项目、统计工时。<br>
+  <sub>单文件 · 离线使用 · 本地保存</sub>
 </p>
 
-<p align="center"><strong>记录每一天，看见每一步。</strong></p>
-<p align="center">本地文件保存 · 无需账号 · 离线使用</p>
-
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/nav-language-dark.svg"><img src="assets/readme/nav-language.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<a href="README.md">English</a> · <strong>简体中文</strong> &nbsp;|&nbsp;
-  <a href="https://cmyk-labs.github.io/DayMark/?lang=zh-CN"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/nav-demo-zh-CN-dark.svg"><img src="assets/readme/nav-demo-zh-CN.svg" width="90" height="24" align="absmiddle" alt="在线体验"></picture></a> ·
-  <a href="https://github.com/cmyk-labs/DayMark/releases/latest/download/DayMark.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/nav-download-zh-CN-dark.svg"><img src="assets/readme/nav-download-zh-CN.svg" width="90" height="24" align="absmiddle" alt="下载使用"></picture></a> ·
-  <a href="#get-started"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/nav-guide-zh-CN-dark.svg"><img src="assets/readme/nav-guide-zh-CN.svg" width="90" height="24" align="absmiddle" alt="快速开始"></picture></a> ·
-  <a href="https://github.com/cmyk-labs/DayMark/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/nav-releases-zh-CN-dark.svg"><img src="assets/readme/nav-releases-zh-CN.svg" width="90" height="24" align="absmiddle" alt="版本更新"></picture></a>
+  <strong><a href="https://cmyk-labs.github.io/DayMark/?lang=zh-CN">在线体验</a></strong> &nbsp;·&nbsp;
+  <a href="https://github.com/cmyk-labs/DayMark/releases/latest/download/DayMark.html">下载使用</a><br>
+  <sub><a href="README.md">English</a> · 简体中文</sub>
 </p>
 
 ## DayMark 是什么？
@@ -71,6 +69,8 @@ DayMark（日迹）是一款轻量的本地工作记录工具，将工作内容�
 <a id="get-started"></a>
 
 ## 快速开始
+
+[版本更新](https://github.com/cmyk-labs/DayMark/releases)
 
 1. **下载文件。** 下载 [DayMark.html](https://github.com/cmyk-labs/DayMark/releases/latest/download/DayMark.html)，放入一个专用文件夹。
 2. **打开并授权。** 使用桌面版 Chrome 或 Edge 打开文件，点击“选择文件夹”，选中放置程序的文件夹并授权。
