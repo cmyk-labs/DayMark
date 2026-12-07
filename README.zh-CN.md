@@ -1,6 +1,7 @@
-<h1 align="center">
-  <img src="assets/logo.svg" width="48" height="48" align="absmiddle" alt="">&nbsp; DayMark
-</h1>
+<p align="center">
+  <img src="assets/readme/hero-dark.svg#gh-dark-mode-only" width="288" height="88" alt="DayMark">
+  <img src="assets/readme/hero.svg#gh-light-mode-only" width="288" height="88" alt="DayMark">
+</p>
 
 <p align="center">
   <strong>记录每一天，看见每一步。</strong><br>
@@ -10,8 +11,8 @@
 
 <p align="center">
   <strong><a href="https://cmyk-labs.github.io/DayMark/?lang=zh-CN">在线体验</a></strong> &nbsp;·&nbsp;
-  <a href="https://github.com/cmyk-labs/DayMark/releases/latest/download/DayMark.html">下载使用</a><br>
-  <sub><a href="README.md">English</a> · 简体中文</sub>
+  <a href="https://github.com/cmyk-labs/DayMark/releases/latest/download/DayMark.html">下载使用</a> &nbsp;|&nbsp;
+  <a href="README.md">English</a> · 简体中文
 </p>
 
 ## DayMark 是什么？

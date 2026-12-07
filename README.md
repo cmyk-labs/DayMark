@@ -1,6 +1,7 @@
-<h1 align="center">
-  <img src="assets/logo.svg" width="48" height="48" align="absmiddle" alt="">&nbsp; DayMark
-</h1>
+<p align="center">
+  <img src="assets/readme/hero-dark.svg#gh-dark-mode-only" width="288" height="88" alt="DayMark">
+  <img src="assets/readme/hero.svg#gh-light-mode-only" width="288" height="88" alt="DayMark">
+</p>
 
 <p align="center">
   <strong>Record your day. See your progress.</strong><br>
@@ -10,8 +11,8 @@
 
 <p align="center">
   <strong><a href="https://cmyk-labs.github.io/DayMark/?lang=en">Try the demo</a></strong> &nbsp;·&nbsp;
-  <a href="https://github.com/cmyk-labs/DayMark/releases/latest/download/DayMark.html">Download</a><br>
-  <sub>English · <a href="README.zh-CN.md">简体中文</a></sub>
+  <a href="https://github.com/cmyk-labs/DayMark/releases/latest/download/DayMark.html">Download</a> &nbsp;|&nbsp;
+  English · <a href="README.zh-CN.md">简体中文</a>
 </p>
 
 ## What is DayMark?

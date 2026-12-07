@@ -6,8 +6,7 @@
 
 - `logo.svg`：主程序左上角 `#brand` 同源 `32×32` 矢量图标（`width="512" height="512"` 导出尺寸）。
 - `logo-512.png`：由 `logo.svg` 渲染导出的 `512×512` 透明背景 PNG 图标。
-- README 首屏使用 `logo.svg` 配合原生文字标题，让项目名称跟随 GitHub 页面主题；中英文标语均使用可选择的正文文本。
-- `readme/`：保留可复用的浅色／深色品牌标识（`hero.svg`、`hero-dark.svg`）。名称取自应用语言词典，图标复用 `logo.svg`。
+- `readme/`：中英文 README 共用的浅色／深色品牌标识（`hero.svg`、`hero-dark.svg`），通过 GitHub 主题标记选择对应版本。画布为 `288×88`，图标为 `64×64`，名称与图标垂直居中；名称取自应用语言词典，图标复用 `logo.svg`。中英文标语使用可选择的正文文本。
 - `readme/nav-*.svg`：保留的 GitHub Octicons 导航图标与中英文标签资源，提供浅色／深色版本；当前 README 首屏采用文字链接，不再引用这些资源。来源与许可见[第三方声明](../licenses/README.md)。
 - `screenshots/`：由纯虚构合成数据自动渲染生成的中英文、浅色／深色四视图高清界面预览图（`work-*`、`projects-*`、`hours-*`、`year-*`）。
 
