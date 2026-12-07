@@ -1,6 +1,6 @@
 <p align="center">
-  <img src="assets/readme/hero-dark.svg#gh-dark-mode-only" width="288" height="88" alt="DayMark">
-  <img src="assets/readme/hero.svg#gh-light-mode-only" width="288" height="88" alt="DayMark">
+  <img src="assets/readme/hero-dark.svg#gh-dark-mode-only" width="440" alt="DayMark">
+  <img src="assets/readme/hero.svg#gh-light-mode-only" width="440" alt="DayMark">
 </p>
 
 <p align="center">
