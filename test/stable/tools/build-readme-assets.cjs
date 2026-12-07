@@ -15,11 +15,11 @@ fs.mkdirSync(outDir, { recursive: true });
 // The tagline remains selectable Markdown text; the wordmark follows the page theme.
 function wordmark(dark) {
   const name = escape(dictionary['zh-CN']['shell.appName']);
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="560" height="220" viewBox="0 0 560 220" role="img" aria-labelledby="title">
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="272" height="88" viewBox="0 0 272 88" role="img" aria-labelledby="title">
   <title id="title">${name}</title>
-  <svg x="20" y="15" width="190" height="190" viewBox="0 0 32 32" aria-hidden="true">${logo}</svg>
+  <svg x="8" y="14" width="60" height="60" viewBox="0 0 32 32" aria-hidden="true">${logo}</svg>
   <g font-family="${font}">
-    <text x="400" y="110" text-anchor="middle" dominant-baseline="central" font-size="64" font-weight="650" letter-spacing="-1.5" fill="${dark ? '#e6edf3' : '#1f2937'}">${name}</text>
+    <text x="88" y="44" dominant-baseline="central" font-size="36" font-weight="650" letter-spacing="-0.5" fill="${dark ? '#e6edf3' : '#1f2937'}">${name}</text>
   </g>
 </svg>
 `;
