@@ -3,10 +3,11 @@
   <img src="assets/readme/hero.svg?v=3#gh-light-mode-only" width="272" alt="DayMark">
 </p>
 
+<h3 align="center">记录每一天，看见每一步。</h3>
+
 <p align="center">
-  <strong>记录每一天，看见每一步。</strong><br>
   一个 HTML 文件，记录工作、管理项目、统计工时。<br>
-  <sub>单文件 · 离线使用 · 本地保存</sub>
+  <sub>无需安装 · 无需账号 · 本地保存</sub>
 </p>
 
 <p align="center">
@@ -45,21 +46,21 @@ DayMark（日迹）是一款轻量的本地工作记录工具，将工作内容�
 <table>
   <tr>
     <td width="50%" align="center">
-      <strong>工作记录</strong><br><br>
+      <strong>工作记录</strong><br>
       <a href="assets/screenshots/work-zh-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/work-zh-dark.png"><img src="assets/screenshots/work-zh-light.png" width="100%" alt="工作记录"></picture></a>
     </td>
     <td width="50%" align="center">
-      <strong>项目管理</strong><br><br>
+      <strong>项目管理</strong><br>
       <a href="assets/screenshots/projects-zh-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/projects-zh-dark.png"><img src="assets/screenshots/projects-zh-light.png" width="100%" alt="项目管理"></picture></a>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <strong>工时统计</strong><br><br>
+      <strong>工时统计</strong><br>
       <a href="assets/screenshots/hours-zh-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/hours-zh-dark.png"><img src="assets/screenshots/hours-zh-light.png" width="100%" alt="工时统计"></picture></a>
     </td>
     <td width="50%" align="center">
-      <strong>年度总览</strong><br><br>
+      <strong>年度总览</strong><br>
       <a href="assets/screenshots/year-zh-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/year-zh-dark.png"><img src="assets/screenshots/year-zh-light.png" width="100%" alt="年度总览"></picture></a>
     </td>
   </tr>

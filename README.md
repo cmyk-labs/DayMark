@@ -3,10 +3,11 @@
   <img src="assets/readme/hero.svg?v=3#gh-light-mode-only" width="272" alt="DayMark">
 </p>
 
+<h3 align="center">Record your day. See your progress.</h3>
+
 <p align="center">
-  <strong>Record your day. See your progress.</strong><br>
   Work journal, projects, and hours in one HTML file.<br>
-  <sub>Single HTML · Offline · Local data</sub>
+  <sub>No installation · No account · Local data</sub>
 </p>
 
 <p align="center">
@@ -45,21 +46,21 @@ Four connected views for your journal, projects, hours, and year. Screenshots us
 <table>
   <tr>
     <td width="50%" align="center">
-      <strong>Work journal</strong><br><br>
+      <strong>Work journal</strong><br>
       <a href="assets/screenshots/work-en-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/work-en-dark.png"><img src="assets/screenshots/work-en-light.png" width="100%" alt="Work journal"></picture></a>
     </td>
     <td width="50%" align="center">
-      <strong>Projects</strong><br><br>
+      <strong>Projects</strong><br>
       <a href="assets/screenshots/projects-en-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/projects-en-dark.png"><img src="assets/screenshots/projects-en-light.png" width="100%" alt="Projects"></picture></a>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <strong>Work hours</strong><br><br>
+      <strong>Work hours</strong><br>
       <a href="assets/screenshots/hours-en-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/hours-en-dark.png"><img src="assets/screenshots/hours-en-light.png" width="100%" alt="Work hours"></picture></a>
     </td>
     <td width="50%" align="center">
-      <strong>Year overview</strong><br><br>
+      <strong>Year overview</strong><br>
       <a href="assets/screenshots/year-en-light.png"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/year-en-dark.png"><img src="assets/screenshots/year-en-light.png" width="100%" alt="Year overview"></picture></a>
     </td>
   </tr>
