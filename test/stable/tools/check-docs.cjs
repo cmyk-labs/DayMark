@@ -25,7 +25,7 @@ function checkRelRef(file,href){
 }
 for(const [file,body]of Object.entries(text)){
  const isReadme=file==='README.md'||file==='README.zh-CN.md';
- assert.ok(body.startsWith('# ')||(isReadme&&body.startsWith('<p align="center">')&&/^##\s+/m.test(body)),'Missing document heading: '+file);
+ assert.ok(body.startsWith('# ')||(isReadme&&(body.startsWith('<p align="center">')||/^<h1 align="center">[\s\S]*?\S[\s\S]*?<\/h1>/.test(body))&&/^##\s+/m.test(body)),'Missing document heading: '+file);
  assert.ok(!localPathPattern.test(body),'Local machine path in public document: '+file);
  if(extraPatterns)assert.ok(!extraPatterns.test(body),'Custom private pattern matched in public document: '+file);
  for(const match of body.matchAll(/\[[^\]\n]+\]\(([^)\n]+)\)/g))checkRelRef(file,match[1]);

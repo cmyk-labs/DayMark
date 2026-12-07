@@ -6,8 +6,9 @@
 
 - `logo.svg`：主程序左上角 `#brand` 同源 `32×32` 矢量图标（`width="512" height="512"` 导出尺寸）。
 - `logo-512.png`：由 `logo.svg` 渲染导出的 `512×512` 透明背景 PNG 图标。
-- `readme/`：中英文 README 共用的浅色／深色品牌标识（`hero.svg`、`hero-dark.svg`），透明背景随页面主题展示。名称取自应用语言词典，图标复用 `logo.svg`；标语使用与应用一致的正文文本。
-- `readme/nav-*.svg`：README 单行导航使用的 GitHub Octicons 图标与中英文标签，提供浅色／深色版本；每个入口的图标和文字一起换行，来源与许可见[第三方声明](../licenses/README.md)。
+- README 首屏使用 `logo.svg` 配合原生文字标题，让项目名称跟随 GitHub 页面主题；中英文标语均使用可选择的正文文本。
+- `readme/`：保留可复用的浅色／深色品牌标识（`hero.svg`、`hero-dark.svg`）。名称取自应用语言词典，图标复用 `logo.svg`。
+- `readme/nav-*.svg`：保留的 GitHub Octicons 导航图标与中英文标签资源，提供浅色／深色版本；当前 README 首屏采用文字链接，不再引用这些资源。来源与许可见[第三方声明](../licenses/README.md)。
 - `screenshots/`：由纯虚构合成数据自动渲染生成的中英文、浅色／深色四视图高清界面预览图（`work-*`、`projects-*`、`hours-*`、`year-*`）。
 
 展示图与在线演示共用[合成示例](../test/stable/fixtures/demo-dataset.cjs)，以官网改版、产品调研、内容规划和秋季分享会为虚构场景；其中的日期、工时、工作内容与项目进度均不代表真实业务或本项目开发成果。

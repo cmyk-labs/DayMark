@@ -1,19 +1,17 @@
+<h1 align="center">
+  <img src="assets/logo.svg" width="48" height="48" align="absmiddle" alt="">&nbsp; DayMark
+</h1>
+
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero-dark.svg">
-    <img src="assets/readme/hero.svg" width="256" height="72" alt="DayMark">
-  </picture>
+  <strong>Record your day. See your progress.</strong><br>
+  Work journal, projects, and hours in one HTML file.<br>
+  <sub>Single HTML · Offline · Local data</sub>
 </p>
 
-<p align="center"><strong>Record your day. See your progress.</strong></p>
-<p align="center">Local files · No account · Offline use</p>
-
 <p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/nav-language-dark.svg"><img src="assets/readme/nav-language.svg" width="16" height="16" align="absmiddle" alt=""></picture>&nbsp;<strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> &nbsp;|&nbsp;
-  <a href="https://cmyk-labs.github.io/DayMark/?lang=en"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/nav-demo-en-dark.svg"><img src="assets/readme/nav-demo-en.svg" width="120" height="24" align="absmiddle" alt="Try the demo"></picture></a> ·
-  <a href="https://github.com/cmyk-labs/DayMark/releases/latest/download/DayMark.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/nav-download-en-dark.svg"><img src="assets/readme/nav-download-en.svg" width="100" height="24" align="absmiddle" alt="Download"></picture></a> ·
-  <a href="#get-started"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/nav-guide-en-dark.svg"><img src="assets/readme/nav-guide-en.svg" width="108" height="24" align="absmiddle" alt="Get started"></picture></a> ·
-  <a href="https://github.com/cmyk-labs/DayMark/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/nav-releases-en-dark.svg"><img src="assets/readme/nav-releases-en.svg" width="130" height="24" align="absmiddle" alt="Release notes"></picture></a>
+  <strong><a href="https://cmyk-labs.github.io/DayMark/?lang=en">Try the demo</a></strong> &nbsp;·&nbsp;
+  <a href="https://github.com/cmyk-labs/DayMark/releases/latest/download/DayMark.html">Download</a><br>
+  <sub>English · <a href="README.zh-CN.md">简体中文</a></sub>
 </p>
 
 ## What is DayMark?
@@ -71,6 +69,8 @@ Four connected views for your journal, projects, hours, and year. Screenshots us
 <a id="get-started"></a>
 
 ## Get started
+
+[Release notes](https://github.com/cmyk-labs/DayMark/releases)
 
 1. **Download the file.** Save [DayMark.html](https://github.com/cmyk-labs/DayMark/releases/latest/download/DayMark.html) in a dedicated folder.
 2. **Open it and connect the folder.** Open the file in desktop Chrome or Edge, click **Choose folder**, and grant access to the folder containing the app.
