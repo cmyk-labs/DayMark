@@ -3,13 +3,13 @@
   "version": "1.1.7",
   "description": "Single-HTML, local-first work log, project workspace, and time tracker.",
   "license": "MIT",
-  "homepage": "https://github.com/cmyk-labs/daymark",
+  "homepage": "https://github.com/cmyk-labs/DayMark",
   "repository": {
     "type": "git",
-    "url": "https://github.com/cmyk-labs/daymark.git"
+    "url": "https://github.com/cmyk-labs/DayMark.git"
   },
   "bugs": {
-    "url": "https://github.com/cmyk-labs/daymark/issues"
+    "url": "https://github.com/cmyk-labs/DayMark/issues"
   },
   "engines": {
     "node": ">=20.0.0"
