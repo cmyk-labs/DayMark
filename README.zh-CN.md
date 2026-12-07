@@ -1,16 +1,10 @@
 <p align="center">
   <img src="assets/readme/hero-dark.svg?v=3#gh-dark-mode-only" width="272" alt="DayMark">
   <img src="assets/readme/hero.svg?v=3#gh-light-mode-only" width="272" alt="DayMark">
-</p>
-
-<h3 align="center">记录每一天，看见每一步。</h3>
-
-<p align="center">
+  <br>
+  <strong>记录每一天，看见每一步。</strong><br>
   一个 HTML 文件，记录工作、管理项目、统计工时。<br>
-  <sub>无需安装 · 无需账号 · 本地保存</sub>
-</p>
-
-<p align="center">
+  <sub>无需安装 · 无需账号 · 本地保存</sub><br><br>
   <strong><a href="https://cmyk-labs.github.io/DayMark/?lang=zh-CN">在线体验</a></strong> &nbsp;·&nbsp;
   <a href="https://github.com/cmyk-labs/DayMark/releases/latest/download/DayMark.html">下载使用</a> &nbsp;|&nbsp;
   <a href="README.md">English</a> · 简体中文

@@ -1,16 +1,10 @@
 <p align="center">
   <img src="assets/readme/hero-dark.svg?v=3#gh-dark-mode-only" width="272" alt="DayMark">
   <img src="assets/readme/hero.svg?v=3#gh-light-mode-only" width="272" alt="DayMark">
-</p>
-
-<h3 align="center">Record your day. See your progress.</h3>
-
-<p align="center">
+  <br>
+  <strong>Record your day. See your progress.</strong><br>
   Work journal, projects, and hours in one HTML file.<br>
-  <sub>No installation · No account · Local data</sub>
-</p>
-
-<p align="center">
+  <sub>No installation · No account · Local data</sub><br><br>
   <strong><a href="https://cmyk-labs.github.io/DayMark/?lang=en">Try the demo</a></strong> &nbsp;·&nbsp;
   <a href="https://github.com/cmyk-labs/DayMark/releases/latest/download/DayMark.html">Download</a> &nbsp;|&nbsp;
   English · <a href="README.zh-CN.md">简体中文</a>
