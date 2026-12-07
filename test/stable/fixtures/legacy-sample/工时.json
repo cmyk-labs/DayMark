@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "settings": {
+    "standardHours": 8,
+    "lunchStart": "12:00",
+    "lunchEnd": "14:00",
+    "autoStart": false,
+    "autoEnd": true
+  },
+  "records": {
+    "2026-11-06": {
+      "start": "09:30:00",
+      "end": "18:30:00",
+      "endDate": "2026-11-06",
+      "endSource": "manual",
+      "rule": { "standardHours": 8, "lunchStart": "12:00", "lunchEnd": "14:00" }
+    },
+    "2026-11-09": {
+      "start": "09:15:00",
+      "end": "18:30:00",
+      "endDate": "2026-11-09",
+      "endSource": "manual",
+      "rule": { "standardHours": 8, "lunchStart": "12:00", "lunchEnd": "14:00" }
+    },
+    "2026-11-18": {
+      "start": "09:30:00",
+      "end": "19:00:00",
+      "endDate": "2026-11-18",
+      "endSource": "manual",
+      "rule": { "standardHours": 8, "lunchStart": "12:00", "lunchEnd": "14:00" }
+    },
+    "2026-11-19": {
+      "start": "09:30:00",
+      "end": "18:30:00",
+      "endDate": "2026-11-19",
+      "endSource": "manual",
+      "rule": { "standardHours": 8, "lunchStart": "12:00", "lunchEnd": "14:00" }
+    }
+  }
+}

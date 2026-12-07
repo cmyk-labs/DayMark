@@ -1,0 +1,31 @@
+{
+  "name": "daymark",
+  "version": "1.1.7",
+  "description": "Single-HTML, local-first work log, project workspace, and time tracker.",
+  "license": "MIT",
+  "homepage": "https://github.com/cmyk-labs/daymark",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cmyk-labs/daymark.git"
+  },
+  "bugs": {
+    "url": "https://github.com/cmyk-labs/daymark/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "node test/stable/tools/build-rich.cjs && node test/stable/tools/build-monthly.cjs && node test/stable/tools/build-i18n.cjs && node test/stable/tools/build-about.cjs",
+    "build:check": "node test/stable/tools/build-rich.cjs --check && node test/stable/tools/build-monthly.cjs --check && node test/stable/tools/build-i18n.cjs --check && node test/stable/tools/build-about.cjs --check",
+    "build:demo": "node test/stable/tools/build-demo.cjs",
+    "check:docs": "node test/stable/tools/check-docs.cjs",
+    "browser:start": "node test/stable/tools/test-browser-server.cjs start",
+    "browser:status": "node test/stable/tools/test-browser-server.cjs status",
+    "browser:stop": "node test/stable/tools/test-browser-server.cjs stop",
+    "test": "node test/stable/tools/run-regressions.cjs",
+    "test:docs": "node test/stable/regression/docs-regression.cjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.52.0"
+  }
+}

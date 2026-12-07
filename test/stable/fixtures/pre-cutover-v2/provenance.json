@@ -1,0 +1,8 @@
+{
+  "scope": "Frozen pre-cutover client source, not business data",
+  "sha256": "7f35a081eb7c59a8c06448708147c3464d33cee193becaf8706f791cf54fca44",
+  "source": "daymark.html",
+  "releaseRecordedAt": "2026-12-03T04:55:07.476Z",
+  "businessDataIncluded": false,
+  "purpose": "Do not silently update old-client fencing expectations when the current application evolves"
+}
