@@ -118,42 +118,52 @@ function beginPress(kind,detail){if(!inputAllowed()||logoHeld)return null;clearH
 function showReward(at){if(streak.lastAt!==null&&(at<streak.lastAt||at-streak.lastAt>=STREAK_GAP))resetStreak();streak.count++;streak.lastAt=at;streak.level=Math.floor(streak.count/10);const spec=streak.count>=10?criticalSpec(streak.level):null;logo.dataset.rewardCount=String(Number(logo.dataset.rewardCount||0)+1);armStreakEnd();pulseHit();emitFeedback(streak.count,spec);if(spec){if(streak.count%10===0){logo.dataset.criticalCount=String(Number(logo.dataset.criticalCount||0)+1);locale.bind($('tapStatus'),'about.criticalSpeech',{n:spec.level});}}else if(streak.count===1)locale.bind($('tapStatus'),'about.reward');}
 function finishPress(activate,event){if(!logoHeld)return;const held=logoHeld;logoHeld=null;dropCapture(held);if(!inputAllowed()){stopLogoEffects();return;}if(activate)showReward(activationTime(event));syncLogoState();}
 function activateLogo(event){if(beginPress('activation',{}))finishPress(true,event);}
-function createRun(target,x,y,now){const box=target.getBoundingClientRect(),source=target.querySelector('.about-rhythm-source'),parts=[];let layer=null,radius=24,amplitude=Number(target.dataset.rhythm)||0;
- if(source){const node=source.firstChild;if(!node||node.nodeType!==Node.TEXT_NODE)return null;const text=node.data,font=getComputedStyle(source),range=document.createRange();radius=Math.max(22,parseFloat(font.fontSize)*1.55);const segments=typeof Intl.Segmenter==='function'?[...new Intl.Segmenter(locale.getLanguage(),{granularity:'grapheme'}).segment(text)].map(s=>({text:s.segment,index:s.index})):(()=>{let index=0;return Array.from(text,s=>{const p={text:s,index};index+=s.length;return p;});})();
-  for(const s of segments){if(/^\s+$/u.test(s.text))continue;range.setStart(node,s.index);range.setEnd(node,s.index+s.text.length);const r=range.getBoundingClientRect();if(r.width>0)parts.push({text:s.text,left:r.left-box.left,top:r.top-box.top,height:r.height,cx:r.left-box.left+r.width/2,cy:r.top-box.top+r.height/2});}range.detach();if(!parts.length)return null;
-  layer=document.createElement('span');layer.className='about-rhythm-layer';layer.setAttribute('aria-hidden','true');for(const p of parts){const glyph=document.createElement('span');glyph.className='about-rhythm-glyph';glyph.textContent=p.text;Object.assign(glyph.style,{left:p.left+'px',top:p.top+'px',font:font.font,lineHeight:p.height+'px',color:font.color,letterSpacing:font.letterSpacing});layer.append(glyph);p.element=glyph;}target.append(layer);target.classList.add('about-rhythm-active');
+// Each grapheme owns one finite flight. Entering its fixed layout box triggers
+// it once; neighbors, spaces and punctuation never inherit the motion.
+const TEXT_RISE_MS=80,TEXT_PULSE_MS=280;
+function pulseHeight(age){if(age<=0||age>=TEXT_PULSE_MS)return 0;return age<TEXT_RISE_MS?Math.sin(age/TEXT_RISE_MS*Math.PI/2):(1+Math.cos((age-TEXT_RISE_MS)/(TEXT_PULSE_MS-TEXT_RISE_MS)*Math.PI))/2;}
+function createRun(target){const box=target.getBoundingClientRect(),source=target.querySelector('.about-rhythm-source'),parts=[];let layer=null,amplitude=Number(target.dataset.rhythm)||0;
+ if(source){const node=source.firstChild;if(!node||node.nodeType!==Node.TEXT_NODE||typeof Intl.Segmenter!=='function')return null;const text=node.data,font=getComputedStyle(source),range=document.createRange();const segments=new Intl.Segmenter(locale.getLanguage(),{granularity:'grapheme'}).segment(text);
+  for(const s of segments){if(/^\s+$/u.test(s.segment))continue;range.setStart(node,s.index);range.setEnd(node,s.index+s.segment.length);const r=range.getBoundingClientRect();if(r.width>0)parts.push({text:s.segment,left:r.left-box.left,top:r.top-box.top,width:r.width,height:r.height,animated:/[\p{L}\p{N}]/u.test(s.segment),at:null});}range.detach();if(!parts.length)return null;
+  layer=document.createElement('span');layer.className='about-rhythm-layer';layer.setAttribute('aria-hidden','true');for(const p of parts){const glyph=document.createElement('span');glyph.className='about-rhythm-glyph';glyph.textContent=p.text;Object.assign(glyph.style,{left:p.left+'px',top:p.top+'px',font:font.font,lineHeight:p.height+'px',color:font.color,letterSpacing:font.letterSpacing,transform:'translateY(0px)'});layer.append(glyph);p.element=glyph;}
  }
- const left=parts.length?Math.min(...parts.map(p=>p.cx)):0,right=parts.length?Math.max(...parts.map(p=>p.cx)):box.width,run={box,parts,layer,radius,amplitude,left,right,x:x-box.left,y:y-box.top,wantedX:x-box.left,wantedY:y-box.top,strength:0,lastFrame:now,hovered:true};runs.set(target,run);return run;
+ const run={box,parts,layer,amplitude,hit:null,hovered:true};runs.set(target,run);return run;
 }
-function wake(){if(!frame){const now=performance.now();for(const run of runs.values())run.lastFrame=now;frame=requestAnimationFrame(tick);}}
+function wake(){if(!frame)frame=requestAnimationFrame(tick);}
 function track(target,x,y){
- if(!canPlay())return;const now=performance.now(),existing=runs.get(target),run=existing||createRun(target,x,y,now);if(!run)return;
+ if(!canPlay())return;const now=performance.now(),run=runs.get(target)||createRun(target);if(!run)return;
  const nextX=x-run.box.left,nextY=y-run.box.top;
- // Compare against the last accepted position so slow movement accumulates,
- // while sub-1.5px jitter neither changes the pose nor wakes a settled flight.
- if(existing&&run.hovered&&Math.hypot(nextX-run.wantedX,nextY-run.wantedY)<1.5)return;
- run.wantedX=nextX;run.wantedY=nextY;run.hovered=true;wake();
+ // Use original Range geometry, never a translated glyph's box. Do not infer
+ // hits on intermediate letters when an input jumps across the line or wraps.
+ const hit=run.parts.find(p=>nextX>=p.left&&nextX<p.left+p.width&&nextY>=p.top&&nextY<p.top+p.height)||null;
+ if(run.hovered&&hit===run.hit)return;
+ run.hit=hit;run.hovered=true;
+ // Consuming an entry during a live flight neither restarts nor queues it.
+ // Another entry AFTER completion may trigger a fresh independent flight.
+ if(!hit?.animated||hit.at!==null&&now-hit.at<TEXT_PULSE_MS)return;
+ hit.at=now;
+ if(run.layer&&!run.layer.isConnected){target.append(run.layer);target.classList.add('about-rhythm-active');}
+ target.dataset.pointerX=nextX.toFixed(3);target.dataset.waveCount=String(Number(target.dataset.waveCount||0)+1);wake();
 }
-function leave(target){const run=runs.get(target);if(run){run.hovered=false;wake();}}
+function leave(target){const run=runs.get(target);if(run){run.hovered=false;run.hit=null;if(!run.parts.some(p=>p.at!==null))release(target,run);}}
 function tick(now){frame=0;if(!canPlay()){stopAll();return;}
-
- let unsettled=false;
+ let playing=false;
  for(const [target,run] of runs){
-  const dt=Math.min(50,Math.max(0,now-run.lastFrame));run.lastFrame=now;
-  const follow=1-Math.exp(-dt/145),goal=run.hovered?1:0;
-  run.x+=(run.wantedX-run.x)*follow;run.y+=(run.wantedY-run.y)*follow;
-  run.strength+=(goal-run.strength)*(1-Math.exp(-dt/(run.hovered?70:130)));
-  const positionSettled=Math.abs(run.wantedX-run.x)<.02&&Math.abs(run.wantedY-run.y)<.02;
-  if(positionSettled){run.x=run.wantedX;run.y=run.wantedY;}
-  if(Math.abs(goal-run.strength)<.001)run.strength=goal;
-  if(!run.hovered&&run.strength===0){release(target,run);continue;}
-  const settled=positionSettled&&run.strength===goal;
-  target.dataset.rhythmState=run.hovered?(settled?'held':'tracking'):'settling';target.dataset.followX=run.x.toFixed(3);target.dataset.pointerX=run.wantedX.toFixed(3);target.dataset.waveStrength=run.strength.toFixed(3);
-  for(const p of run.parts){const z=(p.cx-run.x)/run.radius,vertical=Math.exp(-Math.pow((p.cy-run.y)/(p.height*.9),2)),wave=(1-1.8*z*z)*Math.exp(-z*z),dy=-run.amplitude*run.strength*wave*vertical,value=`translateY(${dy.toFixed(3)}px)`;if(p.element.style.transform!==value)p.element.style.transform=value;}
-  if(!settled)unsettled=true;
+  let strength=0,active=false;
+  for(const p of run.parts){
+   // Absolute elapsed time drains a delayed frame; flights never extend on input.
+   if(p.at!==null&&now-p.at>=TEXT_PULSE_MS)p.at=null;
+   const height=p.at===null?0:pulseHeight(now-p.at);active||=p.at!==null;
+   strength=Math.max(strength,height);const value=`translateY(${(-run.amplitude*height).toFixed(3)}px)`;if(p.element.style.transform!==value)p.element.style.transform=value;
+  }
+  target.dataset.waveStrength=strength.toFixed(3);target.dataset.rhythmState=active?'playing':'idle';
+  if(active){playing=true;continue;}
+  // Restore selectable original text; retain only the last hit so movement
+  // within the same letter cannot replay it after natural completion.
+  run.layer?.remove();target.classList.remove('about-rhythm-active');
+  if(!run.hovered)release(target,run);
  }
- // Keep the layer/pose while hovered, but spend no frames on a stationary pose.
- if(unsettled)frame=requestAnimationFrame(tick);
+ if(playing)frame=requestAnimationFrame(tick);
 }
 
 // Only Logo events suppress defaults. Other global listeners observe/clean decoration.

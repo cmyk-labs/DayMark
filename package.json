@@ -1,6 +1,6 @@
 {
   "name": "daymark",
-  "version": "1.1.7",
+  "version": "1.1.9",
   "description": "Single-HTML, local-first work log, project workspace, and time tracker.",
   "license": "MIT",
   "homepage": "https://github.com/cmyk-labs/DayMark",
