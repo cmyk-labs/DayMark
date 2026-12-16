@@ -347,7 +347,7 @@ function assistantRecords(tab,fromNotice=false){
 let statsYear='',statsDataset='',statsModel=null;
 function showStats(){
  if(!dir){showFileSetup();return;}
- if(monthlyBusy){notify(L.message('shell.monthsBusy'));return;}
+ if(deferMonthlyNavigation(showStats))return;
  if(inlineEdit)stopEdit({render:false});projectRichEditor?.flush();
  $('search').value='';$('projectFilter').value='';
  monthlySearchAbort?.abort();monthlySearch=null;clearSelection();

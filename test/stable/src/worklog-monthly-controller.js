@@ -55,15 +55,36 @@ function scheduleYearCalendarFacts(){
  }finally{ctx.running=false;}})();
 }
 function monthlyProjectMonths(name){return monthly.months().filter(m=>Object.hasOwn(monthly.index.months[m].projects,name));}
+// Each operation releases only its own hold. Completion order can differ from start order.
+let monthlyHolds=0,monthlyIdle,monthlyUnlock,monthlyNavigation=0;
+function monthlyHold(){
+ if(monthlyHolds++===0)monthlyIdle=new Promise(resolve=>{monthlyUnlock=resolve;});
+ monthlyBusy=true;
+ let held=true;
+ return ()=>{
+  if(!held)return;
+  held=false;
+  if(--monthlyHolds===0){monthlyBusy=false;monthlyUnlock();}
+ };
+}
+function deferMonthlyNavigation(go){
+ if(!monthlyBusy)return false;
+ const ticket=++monthlyNavigation,origin=folder,dataset=data.datasetId;
+ void monthlyIdle.then(()=>{
+  if(ticket!==monthlyNavigation||folder!==origin||dataset!==data.datasetId||$('dialog').open||storageLoading||storageError()||monthlyReadError)return;
+  go();
+ });
+ return true;
+}
 function monthlyProgress(done,total){storageLabel($('saveText'),'storage.loadingDoneTotalMonths',"正在读取 {done}/{total} 个月…",{done,total});}
-async function monthlyBeforeSwitch(){if(inlineEdit)stopEdit({render:false});projectRichEditor?.flush();await waitSaving();if(anyDirty())await flush();if(anyDirty()||storageError())throw Error(storageT('storage.resolveTheUnfinishedSaveFirstYourCurrentDraft',"请先处理未完成的保存；不会丢弃当前草稿。"));await monthlyPersistDraft();}
+async function monthlyBeforeSwitch({nested=false}={}){if(inlineEdit)stopEdit({render:false});projectRichEditor?.flush();await waitSaving();if(anyDirty())await (nested?flushMonthly():flush());if(anyDirty()||storageError())throw Error(storageT('storage.resolveTheUnfinishedSaveFirstYourCurrentDraft',"请先处理未完成的保存；不会丢弃当前草稿。"));await monthlyPersistDraft();}
 async function monthlySwitch(request,{all=false,preserveSelection=false}={}){
- const savedSelection=preserveSelection?C.clone(selection):null,wasBusy=monthlyBusy;monthlyBusy=true;
- try{await monthlyBeforeSwitch();if(readOnly)monthly=await M.Store.open(folder,monthlyHooks());const wanted=[...new Set([...request,now.slice(0,7)])],bundle=await monthly.load(wanted,{progress:monthlyProgress});monthlyAdopt(bundle);monthlyReadError='';selection=savedSelection||{col:null,ids:[],anchor:null};monthlySearch=null;monthlyEpoch++;}finally{monthlyBusy=wasBusy;}
+ const savedSelection=preserveSelection?C.clone(selection):null,release=monthlyHold();
+ try{await monthlyBeforeSwitch({nested:true});if(readOnly)monthly=await M.Store.open(folder,monthlyHooks());const wanted=[...new Set([...request,now.slice(0,7)])],bundle=await monthly.load(wanted,{progress:monthlyProgress});monthlyAdopt(bundle);monthlyReadError='';selection=savedSelection||{col:null,ids:[],anchor:null};monthlySearch=null;monthlyEpoch++;}finally{release();}
 }
 async function monthlyTask(task,after=()=>renderAll()){
  if(monthlyBusy){notify(storageMessage('storage.loadingOrSavingPleaseWait',"正在读取或保存，请稍候"));return;}
- monthlyBusy=true;try{await task();monthlyBusy=false;after();}catch(e){monthlyBusy=false;monthlyReadError=e.message;notice(e.message,'error','storage',storageMessage('storage.resolveSaveIssues',"处理保存问题"));notify(e.message);updateStatus();}finally{monthlyBusy=false;updateStatus();}
+ const release=monthlyHold();try{await task();release();after();}catch(e){monthlyReadError=e.message;notice(e.message,'error','storage',storageMessage('storage.resolveSaveIssues',"处理保存问题"));notify(e.message);updateStatus();}finally{release();updateStatus();}
 }
 function monthlyNeed(request,after){if(!monthly||monthlyDeriving)return false;const wanted=monthly.closure([...new Set([...monthlySelectionScope(request),now.slice(0,7)])]);if(wanted.every(m=>monthlyLoaded.has(m)))return false;void monthlyTask(()=>monthlySwitch(wanted,{preserveSelection:true}),after);return true;}
 function monthlyNeedAll(after){return monthlyNeed(monthly.months(),after);}
@@ -98,7 +119,7 @@ async function autoMigrateMonthly({invalidDraft=false}={}){
 }
 async function migrateMonthly(){
  if(monthly||!guard())return;
- monthlyBusy=true;
+ const release=monthlyHold();
  try{
   await waitSaving();if(anyDirty())await flush();if(anyDirty()||storageError())throw Error(storageT('storage.finishSavingTheLegacyDataFirst',"请先完成旧格式保存"));
   storageLabel($('saveText'),'storage.convertingLegacyData',"正在整理旧数据…");
@@ -112,8 +133,8 @@ async function migrateMonthly(){
   };
   await saveRestorePoint(await (await dir.getFile()).text());
   await M.Store.migrate(folder,original,monthlyHooks(),{layout:folder.name==='daymark-data'?'en':'legacy',progress:monthlyProgress,beforeCommit});
-  monthlyBusy=false;await activateMonthly(folder,folderPath);notify(storageMessage('storage.legacyDataWasConvertedOriginalFilesAndRestore',"旧数据已自动整理完成，原文件与恢复点已保留"));
- }finally{monthlyBusy=false;}
+  release();await activateMonthly(folder,folderPath);notify(storageMessage('storage.legacyDataWasConvertedOriginalFilesAndRestore',"旧数据已自动整理完成，原文件与恢复点已保留"));
+ }finally{release();}
 }
 async function monthlyPersistDraft(){
  clearTimeout(monthlyDraftTimer);monthlyDraftTimer=null;if(!monthly||readOnly||!dir||monthlyRejectedDraft)return;const key=cacheKey,sequence=++monthlyDraftSequence;
@@ -125,8 +146,9 @@ function monthlyEmergencyCache(){if(!monthly||readOnly||monthlyRejectedDraft||!a
 function monthlyCache(){if(readOnly||monthlyRejectedDraft)return;monthlyDraftSequence++;clearTimeout(monthlyDraftTimer);monthlyDraftTimer=setTimeout(()=>void monthlyPersistDraft(),180);updateStatus();}
 async function flushMonthly(){
  clearTimeout(saveTimer);clearTimeout(autoEndTimer);if(!anyDirty()||saving||storageLoading||readOnly||needsPermission||monthlyRejectedDraft||storageError())return;
- saving=true;savingVisible=true;updateStatus();const wasBusy=monthlyBusy;monthlyBusy=true;
+ const release=monthlyHold();saving=true;savingVisible=true;
  try{
+  updateStatus();
   for(let attempt=0;attempt<3;attempt++){
    await monthlyRefreshDisk();if(!anyDirty()){await monthlyPersistDraft();break;}
    const snapshot=monthlyBundle(),version=changeNumber,versions=Object.fromEntries(Object.entries(auxState).map(([k,s])=>[k,s.version]));
@@ -135,7 +157,7 @@ async function flushMonthly(){
    const meta=monthly.manifest.metadata;if(meta.externalUpdates)data.externalUpdates=C.clone(meta.externalUpdates);data.revision=meta.revision;data.commitId=meta.commitId;data.updatedAt=meta.updatedAt;monthlyBaseBundle=C.clone(snapshot);if(meta.externalUpdates)monthlyBaseBundle.data.externalUpdates=C.clone(meta.externalUpdates);Object.assign(monthlyBaseBundle.data,{revision:meta.revision,commitId:meta.commitId,updatedAt:meta.updatedAt});baseToken=String(monthly.manifest.revision);dirty=changeNumber!==version;for(const [k,s]of Object.entries(auxState)){s.dirty=s.version!==versions[k];s.error='';}lastSavedAt=monthly.manifest.updatedAt;monthlyEpoch++;retryCount=0;await monthlyPersistDraft();try{syncChannel?.postMessage({monthlyCommit:true,datasetId:data.datasetId,revision:monthly.manifest.revision});}catch{}break;
   }
  }catch(e){const err=S.friendly(e);saveError=err.message;conflictPending=err.code==='CONFLICT';needsPermission=err.code==='PERMISSION';await monthlyPersistDraft();notice(storageMessage('storage.monthlySaveDidNotFinishDetail',"按月保存未完成：{detail}",{detail:err.message}),'error','storage',storageMessage('storage.resolveSaveIssues',"处理保存问题"));}
- finally{monthlyBusy=wasBusy;saving=false;savingVisible=false;updateStatus();if(anyDirty()&&!storageError())scheduleSave();}
+ finally{saving=false;savingVisible=false;release();updateStatus();if(anyDirty()&&!storageError())scheduleSave();}
 }
 function showMonthlyIssues(){
  if(monthlyMergeConflict)return showMonthlyMergeConflict();
@@ -146,13 +168,13 @@ function showMonthlyStatus(){
  openDialog(storageMessage('storage.dataAndSaving',"数据与保存"),'',`<div class="file-current"><div class="storage-row"><span>${storageH('storage.saveLocation',"保存位置")}</span><button type="button" class="text-button" data-storage="folder">${storageH('storage.change',"更换…")}</button></div><strong>${esc(folderLabel())}</strong></div><div class="storage-row"><span>${storageH('storage.saveStatus',"保存状态")}</span><strong>${esc($('saveText').textContent)}</strong></div><div class="storage-row"><span>${storageH('storage.history',"历史版本")}</span><button type="button" class="text-button" data-storage="history">${storageH('storage.viewHistory',"查看历史版本")}</button></div>${backupControls()}<div class="storage-row" id="storagePending" hidden><span id="storagePendingText">${storageH('storage.pendingUpdates',"待处理更新")}</span><button type="button" class="text-button" data-storage="updates">${storageH('storage.view',"查看")}</button></div><details class="storage-details"><summary>${storageH('storage.moreSettingsAndMaintenance',"更多设置与维护")}</summary><div class="storage-row"><span>${storageH('storage.recordStartDate',"记录起始日")}</span><button type="button" class="text-button" data-storage="start">${esc(data.startDate)} · ${storageH('storage.edit',"修改")}</button></div><div class="storage-row"><span>${storageH('storage.cleanUnreferencedVersionsWithoutDeletingHistoricalSnapshots',"清理未引用版本，不删除历史快照")}</span><button type="button" class="text-button" data-storage="clean">${storageH('storage.cleanIntermediateFiles',"整理中间文件")}</button></div><div class="storage-row"><span>${storageH('storage.forIncorrectStatisticsOriginalRecordsAreNotChanged',"统计异常时使用，不改原始记录")}</span><button type="button" class="text-button" data-storage="reindex">${storageH('storage.rebuildStatistics',"重建统计")}</button></div>${maintenanceControls()}<details class="storage-details"><summary>${storageH('storage.storageInformation',"存储说明")}</summary><p class="field-note">${storageH('storage.dataIsSavedByMonthPastMonthsLoad',"按月保存，历史月份按需加载。{manifest} 引用月份、配置和统计索引；浏览器 IndexedDB 仅用于恢复草稿。旧格式文件为迁移前副本，不再更新。每 10 次提交自动整理未引用中间版本，历史快照不自动删除。",{manifest:monthly.layout.manifest})}</p></details></details><p class="field-note">${storageH('storage.whenBackingUpOrMovingIncludeTheEntire',"备份或移动时，请携带整个数据目录。")}</p>`,[{text:storageMessage('storage.done',"完成"),primary:true,action:closeDialog}],'connection');
  attachBackupActions();
  const pending=$('storagePending');
- const actions={folder:showFileSetup,history:showMonthlyHistory,start:editRecordStart,updates:()=>{closeDialog();showMonthlyUpdates();},clean:async()=>{if(!guard())return;await monthlyBeforeSwitch();const preview=await monthly.collectGarbage();confirmation(storageMessage('storage.cleanIntermediateVersions',"整理中间版本"),storageMessage('storage.cleanApproximatelyFilesFilesSizeMbNotReferenced',"预计清理 {files} 个未被当前版本及任何历史快照引用的文件，约 {size} MB。不会删除历史快照或旧格式备份。",{files:preview.files,size:(preview.bytes/1024/1024).toFixed(2)}),()=>monthlyTask(async()=>{await monthlyBeforeSwitch();await monthly.collectGarbage({dryRun:false});},()=>{closeDialog();notify(storageMessage('storage.unreferencedIntermediateVersionsWereCleanedUp',"已整理未引用的中间版本"));}));},reindex:()=>{if(!guard())return;confirmation(storageMessage('storage.rebuildStatistics',"重建统计"),storageMessage('storage.rebuildStatisticsFromOriginalClockEntriesAndSaved',"将依据原始打卡和已保存规则重建统计索引，不修改原始记录。正常使用无需执行。"),()=>monthlyTask(async()=>{await monthlyBeforeSwitch();await monthly.save(monthlyBundle(),{forceReindex:true,progress:monthlyProgress});monthlyAdopt(await monthly.load([...monthlyLoaded]));monthlyEpoch++;},()=>{closeDialog();renderAll();notify(storageMessage('storage.allMonthsWereVerifiedAndStatisticsRebuilt',"已校验各月份并重建统计"));}));}};
+ const actions={folder:showFileSetup,history:showMonthlyHistory,start:editRecordStart,updates:()=>{closeDialog();showMonthlyUpdates();},clean:async()=>{if(!guard())return;await monthlyBeforeSwitch();const preview=await monthly.collectGarbage();confirmation(storageMessage('storage.cleanIntermediateVersions',"整理中间版本"),storageMessage('storage.cleanApproximatelyFilesFilesSizeMbNotReferenced',"预计清理 {files} 个未被当前版本及任何历史快照引用的文件，约 {size} MB。不会删除历史快照或旧格式备份。",{files:preview.files,size:(preview.bytes/1024/1024).toFixed(2)}),()=>monthlyTask(async()=>{await monthlyBeforeSwitch({nested:true});await monthly.collectGarbage({dryRun:false});},()=>{closeDialog();notify(storageMessage('storage.unreferencedIntermediateVersionsWereCleanedUp',"已整理未引用的中间版本"));}));},reindex:()=>{if(!guard())return;confirmation(storageMessage('storage.rebuildStatistics',"重建统计"),storageMessage('storage.rebuildStatisticsFromOriginalClockEntriesAndSaved',"将依据原始打卡和已保存规则重建统计索引，不修改原始记录。正常使用无需执行。"),()=>monthlyTask(async()=>{await monthlyBeforeSwitch({nested:true});await monthly.save(monthlyBundle(),{forceReindex:true,progress:monthlyProgress});monthlyAdopt(await monthly.load([...monthlyLoaded]));monthlyEpoch++;},()=>{closeDialog();renderAll();notify(storageMessage('storage.allMonthsWereVerifiedAndStatisticsRebuilt',"已校验各月份并重建统计"));}));}};
  $('dialogBody').onclick=e=>{const action=e.target.closest('[data-storage]')?.dataset.storage;if(actions[action])Promise.resolve().then(actions[action]).catch(e=>notify(storageMessage('storage.theOperationDidNotFinishDetail',"操作未完成：{detail}",{detail:e.message})));};
  void (async()=>{try{let count=0;const d=await monthlyOptionalDir(monthlyUpdateDir());if(d)for await(const [name,h]of d.entries()){if(h.kind==='file'&&/^[-a-zA-Z0-9]{8,80}\.json$/.test(name)&&!await monthlyHasReceipt(name.slice(0,-5)))count++;}if(!pending.isConnected)return;pending.hidden=!count&&!monthlyUpdateProblem;if(!pending.hidden){if(monthlyUpdateProblem)storageLabel($('storagePendingText'),'storage.reportUpdatesNeedReview','日报更新需要核对');else storageLabel($('storagePendingText'),'storage.pendingUpdatesCount','待处理更新 {count} 项',{count});}}catch(e){if(pending.isConnected){pending.hidden=false;storageLabel($('storagePendingText'),'storage.updateChecksAreUnavailableCheckFilePermissions',"更新检查暂不可用，请检查文件权限");}}})();
 }
 async function showMonthlyHistory(){
  const list=await monthly.history();openDialog(storageMessage('storage.historyMonthlyStorage',"历史版本 · 按月存储"),storageMessage('storage.completeLogicalSnapshots',"完整逻辑快照"),`<p class="field-note">${storageH('storage.eachManifestReferencesAllMonthsAndConfigurationAt',"每份清单引用当时的全部月份和配置；未修改月份复用原版本。迁移前旧历史仍保留在原目录，可用旧版 HTML 和完整备份回滚。")}</p><div class="history-list" style="max-height:50vh">${list.map((v,i)=>`<div class="assist-history"><button class="history-item" data-monthly-restore="${i}"><span>${esc(fmtStamp(v.createdAt))}</span><span>${v.kind==='migration'?storageH('storage.initialMigrationSnapshot',"迁移初始版本"):v.kind==='restore'?storageH('storage.beforeRestore',"恢复前"):storageH('storage.beforeTheFirstDailySave',"每日首次保存前")}</span></button><button class="button" data-compare="${i}">${ah('compare')}</button></div>`).join('')||`<p>${storageH('storage.noHistoricalVersionsYet',"暂无历史版本")}</p>`}</div>`,[{text:storageMessage('storage.close',"关闭"),action:closeDialog}]);
- $('dialogBody').onclick=e=>{const compare=e.target.closest('[data-compare]');if(compare){void showSnapshotDiff(list[+compare.dataset.compare]);return;}const b=e.target.closest('[data-monthly-restore]');if(!b)return;if(!guard())return;const v=list[+b.dataset.monthlyRestore];confirmation(storageMessage('storage.restoreCompleteHistoricalVersion',"恢复整套历史版本"),storageMessage('storage.theCurrentStateIsSavedFirstThenEvery',"会先保存当前状态，再校验历史版本引用的所有文件；任一文件缺失则停止恢复。"),()=>monthlyTask(async()=>{await monthlyBeforeSwitch();await monthly.restore(v);await activateMonthly(folder,folderPath);}), storageMessage('storage.restore',"恢复"));};
+ $('dialogBody').onclick=e=>{const compare=e.target.closest('[data-compare]');if(compare){void showSnapshotDiff(list[+compare.dataset.compare]);return;}const b=e.target.closest('[data-monthly-restore]');if(!b)return;if(!guard())return;const v=list[+b.dataset.monthlyRestore];confirmation(storageMessage('storage.restoreCompleteHistoricalVersion',"恢复整套历史版本"),storageMessage('storage.theCurrentStateIsSavedFirstThenEvery',"会先保存当前状态，再校验历史版本引用的所有文件；任一文件缺失则停止恢复。"),()=>monthlyTask(async()=>{await monthlyBeforeSwitch({nested:true});await monthly.restore(v);await activateMonthly(folder,folderPath);}), storageMessage('storage.restore',"恢复"));};
 }
 let monthlyHourMemo=null;
 function monthlyEntries(){

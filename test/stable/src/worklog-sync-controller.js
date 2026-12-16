@@ -58,10 +58,10 @@ function showMonthlyMergeConflict(){
 }
 async function monthlyResolveMerge(choice){
  const c=monthlyMergeConflict;if(!c)return;if(readOnly||saving||monthlyBusy)throw Error(storageT('storage.savingOrReadOnlyPleaseWait',"正在保存或当前只读，请稍后"));
- monthlyBusy=true;try{
+ const release=monthlyHold();try{
   await c.store.assertHead();if(await M.readText(folder,c.store.layout.manifest)!==c.store.text||!WS.equal(WS.content(monthlyBundle()),WS.content(c.local)))throw Error(storageT('storage.contentChangedAgainDuringReviewReopenTheFiles',"核对期间内容又发生变化，请重新打开文件核对，未覆盖任何内容。"));
-  const r=WS.merge(c.base,c.local,c.remote,choice);monthlyValidateBundle(r.bundle);monthlyRebaseUndo(c.base,c.remote);monthly=c.store;monthlyAdopt(r.bundle,c.remote);monthlySetDirtyFromBase();monthlyMergeConflict=null;saveError='';conflictPending=false;closeDialog();await monthlyPersistDraft();await flush();renderAll();
- }finally{monthlyBusy=false;}
+  const r=WS.merge(c.base,c.local,c.remote,choice);monthlyValidateBundle(r.bundle);monthlyRebaseUndo(c.base,c.remote);monthly=c.store;monthlyAdopt(r.bundle,c.remote);monthlySetDirtyFromBase();monthlyMergeConflict=null;saveError='';conflictPending=false;closeDialog();await monthlyPersistDraft();await flushMonthly();renderAll();
+ }finally{release();}
 }
 async function monthlyOptionalDir(name){try{return await folder.getDirectoryHandle(name);}catch(e){if(e.name==='NotFoundError')return null;throw e;}}
 async function monthlyReceipt(q,receipt){
@@ -91,7 +91,7 @@ async function monthlyApplyOne(q,text,decision){
  r.bundle.data.externalUpdates={...(r.bundle.data.externalUpdates||{}),[q.id]:receipt};
  // The receipt marker and content share the SAME manifest transaction. A crash before
  // the optional receipt file is written cannot replay the update after a later edit.
- const oldBase=monthlyBaseBundle;monthlyAdopt(r.bundle,oldBase);dirty=true;changeNumber++;await monthlyPersistDraft();await flush();
+ const oldBase=monthlyBaseBundle;monthlyAdopt(r.bundle,oldBase);dirty=true;changeNumber++;await monthlyPersistDraft();await flushMonthly();
  if(storageError()||anyDirty())throw Error(storageError()||storageT('storage.theUpdateWasNotCommittedARecoveryDraft',"更新尚未提交，已保留恢复草稿"));
  monthlyRebaseUndo(before,monthlyBundle());await monthlyReceipt(q,receipt);monthlyUpdateProblem=null;monthlyUpdateNotified='';return true;
 }
@@ -101,18 +101,18 @@ function showMonthlyUpdates(){
 }
 async function monthlyResolveUpdate(decision){
  const p=monthlyUpdateProblem;if(!p||readOnly||saving||monthlyBusy||monthlyUpdateBusy)return;
- monthlyUpdateBusy=true;monthlyBusy=true;try{await monthlyBeforeSwitch();await monthlyRefreshDisk();if(anyDirty())await flush();if(storageError())throw Error(storageError());
+ monthlyUpdateBusy=true;const release=monthlyHold();try{await monthlyBeforeSwitch({nested:true});await monthlyRefreshDisk();if(anyDirty())await flushMonthly();if(storageError())throw Error(storageError());
   // Conflict review may happen after the polling loop has evicted the request months.
   // Reload the exact target scope (including cross-month merges) before probing or applying.
   await monthlySwitch([...new Set([...monthlyLoaded,...p.q.changes.map(c=>c.date.slice(0,7))])],{preserveSelection:true});
   const d=await folder.getDirectoryHandle(monthlyUpdateDir()),h=await d.getFileHandle(p.q.id+'.json');if(await (await h.getFile()).text()!==p.text)throw Error(storageT('storage.thePendingUpdateChangedReviewItAgain',"待应用更新已变化，请重新核对"));
   if(decision==='incoming'){const probe=WS.applyRequest(monthlyBundle(),p.q);if(!WS.equal(probe.conflicts,p.conflicts)){monthlyUpdateProblem={...p,conflicts:probe.conflicts};throw Error(storageT('storage.theConflictsChangedCloseThisDialogAndReview',"冲突内容已变化，请关闭并重新核对更新"));}}
   const ok=await monthlyApplyOne(p.q,p.text,decision);if(ok){closeDialog();$('notice').hidden=true;renderAll();notify(decision==='skip'?storageMessage('storage.currentContentWasKeptAndTheUpdateSkipped',"已保留当前内容并跳过更新"):storageMessage('storage.confirmedUpdateApplied',"已应用确认更新"));}
- }finally{monthlyBusy=false;monthlyUpdateBusy=false;}
+ }finally{monthlyUpdateBusy=false;release();}
 }
 async function monthlyCheckUpdates(){
  if(!monthly||readOnly||monthlyUpdateBusy||monthlyBusy||saving||storageLoading||needsPermission||monthlyRejectedDraft||monthlyReadError||storageError()||inlineEdit||projectRichEditor||$('dialog').open||document.activeElement?.closest('input,textarea,[contenteditable="true"]'))return;
- monthlyUpdateBusy=true;monthlyBusy=true;const scope=[...monthlyLoaded];let changed=false;
+ monthlyUpdateBusy=true;const release=monthlyHold(),scope=[...monthlyLoaded];let changed=false;
  try{
   changed=await monthlyRefreshDisk();
   const d=await monthlyOptionalDir(monthlyUpdateDir());if(!d){if(changed){await monthlyPersistDraft();renderAll();if(anyDirty())scheduleSave();}return;}
@@ -129,7 +129,7 @@ async function monthlyCheckUpdates(){
   if(!storageError()&&!anyDirty()&&!WS.equal([...monthlyLoaded].sort(),scope.sort()))await monthlySwitch(scope,{preserveSelection:true});
   if(changed){await monthlyPersistDraft();renderAll();if(anyDirty())scheduleSave();notify(storageMessage('storage.latestFilesAndConfirmedUpdatesSynced',"已同步最新文件／确认更新"));}
  }catch(e){const err=S.friendly(e);saveError=err.message;conflictPending=err.code==='CONFLICT';await monthlyPersistDraft();notice(err.message,'error','storage',storageMessage('storage.reviewUpdateConflicts',"核对冲突"));}
- finally{monthlyBusy=false;monthlyUpdateBusy=false;updateStatus();}
+ finally{monthlyUpdateBusy=false;release();updateStatus();}
 }
 setInterval(()=>{if(!document.hidden)void monthlyCheckUpdates();},10000);
 window.addEventListener('focus',()=>void monthlyCheckUpdates());

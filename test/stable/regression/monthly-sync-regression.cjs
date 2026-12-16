@@ -2,6 +2,24 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 const source=require('../tools/paths.cjs').readApplication(),fixture=fs.readFileSync(path.join(__dirname,'persistence-regression.cjs'),'utf8').match(/const bridge = String.raw`([\s\S]*?)`;\r?\nconst html/)[1],bridge=fs.readFileSync(path.join(__dirname,'monthly-regression.cjs'),'utf8').match(/const bridge=String.raw`([\s\S]*?)`;\r?\n\(async/)[1];
 const extra=String.raw`
 window.st={
+ async overlap(fail=false){
+  await this.init();await this.edit(now,'Synthetic pending edit');
+  const optional=monthlyOptionalDir,store=monthly,save=store.save;
+  let scanned,resumeScan,finishSave;
+  const entered=new Promise(resolve=>scanned=resolve),pause=new Promise(resolve=>resumeScan=resolve),write=new Promise(resolve=>finishSave=resolve);
+  monthlyOptionalDir=async name=>{scanned();await pause;return optional(name);};
+  store.save=async function(...args){await write;return save.apply(this,args);};
+  try{
+   const check=monthlyCheckUpdates();await entered;
+   if(fail)this.fail();
+   const pending=flush();
+   const raced=saving;
+   $('sideProjects').click();$('sideHours').click();
+   resumeScan();await check;
+   finishSave();await pending;await new Promise(resolve=>requestAnimationFrame(resolve));
+   return {raced,busy:monthlyBusy,allowed:!storageError()&&guard(),mode:viewMode,dirty:anyDirty(),saved:(await this.row(now)).work};
+  }finally{resumeScan();finishSave();monthlyOptionalDir=optional;store.save=save;}
+ },
  async init(){closeDialog();await mt.setup();await mt.migrate();closeDialog();},
  async queue(date,work,project='外部项目'){const s=await M.Store.open(testFolder,monthlyHooks()),b=await s.load([date.slice(0,7)]),r=b.data.records.find(r=>r.id==='d:'+date),q={version:1,id:C.uid(),datasetId:b.data.datasetId,changes:[{date,before:r?{work:r.work,project:r.project,...(r.workRich?{workRich:r.workRich}:{})}:null,after:{work,project},merges:b.data.merges.filter(g=>g.rowIds.includes('d:'+date))}]};const d=await testFolder.getDirectoryHandle(monthly.layout.inbox,{create:true});d.children.set(q.id+'.json',new MemoryFile(q.id+'.json',JSON.stringify(q)));return q.id;},
  async tick(){closeDialog();document.activeElement?.blur();await monthlyCheckUpdates();return this.state();},
@@ -32,6 +50,11 @@ window.st={
  async maybePartialGroup(){await monthlySwitch(['2025-12']);return this.queue('2025-12-31','不允许单改跨年合并','跨年项目');}
 };`;
 (async()=>{const browser=await connectTestBrowser();const errors=[];let checks=0;const pass=t=>{checks++;console.log('PASS:',t);};try{const page=await browser.newPage();page.on('pageerror',e=>errors.push(e.message));await page.route('https://sync.test/**',r=>r.fulfill({contentType:'text/html',body:source.replace('await bootFiles();',()=>fixture+bridge+extra)}));await page.goto('https://sync.test/');await page.waitForFunction(()=>!!window.st);
+const overlap=await page.evaluate(()=>st.overlap());
+assert.deepEqual(overlap,{raced:false,busy:false,allowed:true,mode:'hours',dirty:false,saved:'Synthetic pending edit'});pass('focus check and autosave serialize, unlock, and honor only the last view request');
+const failed=await page.evaluate(()=>st.overlap(true));
+assert.deepEqual(failed,{raced:false,busy:false,allowed:false,mode:'month',dirty:true,saved:'original'});
+await page.evaluate(()=>st.retry());assert.equal((await page.evaluate(()=>st.row('2026-11-13'))).work,'Synthetic pending edit');pass('failed save cancels deferred navigation, retains the draft and permits a safe retry');
 await page.evaluate(()=>st.init());let id=await page.evaluate(()=>st.queue('2026-11-13','1. 外部日报：通过率 100.00%（3/3）'));await page.evaluate(()=>st.auto());let state=await page.evaluate(()=>st.tick());assert.equal(state.error,'');assert.equal((await page.evaluate(()=>st.row('2026-11-13'))).work,'1. 外部日报：通过率 100.00%（3/3）');let disk=await page.evaluate(()=>st.disk());assert.equal(disk.hours.records['2026-11-13'].end,'18:00:00');assert.equal((await page.evaluate(id=>st.receipt(id),id)).status,'applied');pass('open page applies inbox update and preserves simultaneous automatic attendance');
 let revision=state.revision;await page.evaluate(()=>st.tick());assert.equal((await page.evaluate(()=>st.state())).revision,revision);pass('repeated polling is idempotent');
 await page.evaluate(()=>st.edit('2026-11-13','用户后续修改'));await page.evaluate(()=>mt.commit());await page.evaluate(id=>st.removeReceipt(id),id);await page.evaluate(()=>st.tick());assert.equal((await page.evaluate(()=>st.row('2026-11-13'))).work,'用户后续修改');assert.equal((await page.evaluate(id=>st.receipt(id),id)).status,'applied');pass('atomic manifest receipt survives missing acknowledgment and prevents replay over later user edits');

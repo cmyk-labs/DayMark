@@ -1,15 +1,15 @@
 /* Shared rich text, kept in the standalone HTML by the build script. */
-.rt-content{white-space:normal;overflow-wrap:anywhere;line-height:var(--leading,1.8);color:var(--text);text-align:left;font-size:var(--reading,15px)}
+.rt-content{white-space:normal;overflow-wrap:anywhere;line-height:var(--leading,1.7);color:var(--text);text-align:left;font-size:var(--reading,14px)}
 .rt-content p{margin:0 0 7px;white-space:pre-wrap}
 .rt-content p:last-child,.rt-content ol:last-child,.rt-content ul:last-child{margin-bottom:0}
 .rt-content h4{font-size:15px;line-height:1.7;font-weight:700;margin:12px 0 6px;white-space:pre-wrap;color:var(--text)}
 .rt-content h4:first-child{margin-top:0}
 .rt-content ol,.rt-content ul{padding-left:25px;margin:0 0 8px}
-.rt-content li{padding-left:3px;margin:0 0 7px;white-space:pre-wrap}
+.rt-content li{padding-left:3px;margin:0 0 5px;white-space:pre-wrap}
 .rt-content li:last-child{margin-bottom:0}
 .rt-content li::marker{color:var(--text-3);font-variant-numeric:tabular-nums}
 .rt-content li>ol,.rt-content li>ul{margin:6px 0 0}
-.rt-content strong,.rt-content b{font-weight:650}
+.rt-content strong,.rt-content b{font-weight:600}
 .rt-content a{color:var(--primary-ink);text-decoration:underline;text-underline-offset:3px;cursor:pointer}.rt-editor a{cursor:text}
 .rt-content code{font-family:Consolas,'Cascadia Code',monospace;font-size:.92em;padding:2px 5px;border:1px solid var(--border);border-radius:4px;background:var(--surface-2);color:var(--text)}
 .rt-content s{text-decoration-thickness:1px;text-decoration-color:var(--text-3)}
