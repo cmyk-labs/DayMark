@@ -37,6 +37,14 @@ try{
  altered(notes,s=>s.replace(/compare\/v[\d.]+\.\.\./,'compare/'+tag+'...'),()=>checkRelease('reject-self-comparison','Previous release must precede'));
  altered(notes,s=>'TODO\n'+s,()=>checkRelease('reject-unfinished-release','Unfinished release notes'));
  altered(notes,s=>s+'\nC:/Users/example/private\n',()=>run('reject-private-release',false,'Local machine path'));
+ // Check the editable example only. Private profiles have no required syntax.
+ const template=fs.readFileSync(path.join(temp,'USER.example.md'),'utf8');
+ assert.doesNotMatch(template,/^[ \t]*\|?[ \t]*:?-{3,}:?[ \t]*\|/m,'Keep the profile template free of Markdown tables');
+ assert.match(template,/^项目1：\s*$/m);
+ assert.match(template,/^项目2：\s*$/m);
+ assert.match(template,/^- 项目目录：未授权$/m);
+ assert.match(template,/^- AI 会话：未授权$/m);
+ report.checks.push({name:'editable-profile-template',passed:true});
  const absent=run('no-profile');assert.equal(absent.privateProfilePresent,false);
  fs.writeFileSync(path.join(temp,'USER.md'),'# Synthetic profile\n\n## 风格覆盖\n每项尽量一句话；保留默认编号、标题和必要指标。\n\n## 授权\n没有外部目录访问授权。\n');
  const custom=run('custom-profile');assert.equal(custom.privateProfilePresent,true);assert.equal(custom.profileContentRead,false);assert.equal(custom.requiredClauses,absent.requiredClauses);
