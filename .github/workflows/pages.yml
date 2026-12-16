@@ -4,7 +4,10 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  workflow_call:
+  # Publish from the default branch. The Pages environment does not accept tags.
+  workflow_run:
+    workflows: ["Release Single-HTML Asset"]
+    types: [completed]
 
 permissions:
   contents: read
@@ -17,6 +20,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     name: Build In-Memory Demo Sandbox
     runs-on: ubuntu-latest
     steps:

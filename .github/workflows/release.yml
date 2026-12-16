@@ -56,11 +56,3 @@ jobs:
             test/temp/release/DayMark.html
             test/temp/release/SHA256SUMS.txt
             test/temp/release/latest.json
-
-  deploy:
-    needs: release
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-    uses: ./.github/workflows/pages.yml
