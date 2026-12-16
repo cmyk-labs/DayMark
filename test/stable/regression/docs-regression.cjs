@@ -11,6 +11,32 @@ try{
  for(const f of publicFiles)copy(f);
  fs.mkdirSync(path.join(temp,'test/temp'),{recursive:true});
  for(const file of publicFiles.filter(f=>f.endsWith('.md'))){const body=fs.readFileSync(path.join(root,file),'utf8');const refs=[...Array.from(body.matchAll(/\[[^\]\n]+\]\(([^)\n]+)\)/g),m=>m[1]),...Array.from(body.matchAll(/\b(?:href|src|srcset)="([^"]+)"/g),m=>m[1])];for(const raw of refs){if(/^(?:https?:|mailto:|#|data:)/.test(raw))continue;const clean=raw.split('#')[0].split('?')[0];if(!clean)continue;const rel=path.posix.normalize(path.posix.join(path.posix.dirname(file),clean));if(!fs.existsSync(path.join(temp,rel)))copy(rel);}for(const m of body.matchAll(/^node (test\/[a-zA-Z0-9_./-]+\.cjs)(?:\s|$)/gm))if(!fs.existsSync(path.join(temp,m[1])))copy(m[1]);}
+ // Exercise the release CLI in the isolated fixture. No tag, GitHub connection or release is created.
+ copy('test/stable/tools/check-release.cjs');
+ copy('test/stable/tools/paths.cjs');
+ const tag='v'+JSON.parse(fs.readFileSync(path.join(temp,'package.json'),'utf8')).version;
+ const notes='docs/releases/'+tag+'.md';
+ fs.writeFileSync(path.join(temp,'DayMark.html'),'<meta name="daymark-version" content="'+tag+'">');
+ function checkRelease(name,expected,releaseTag=tag){
+  const result=spawnSync(process.execPath,[path.join(temp,'test/stable/tools/check-release.cjs')],{
+   cwd:temp,encoding:'utf8',env:{...process.env,RELEASE_TAG:releaseTag}
+  });
+  assert.equal(result.status,expected?1:0,result.stderr);
+  if(expected)assert.ok(result.stderr.includes(expected),result.stderr);
+  report.checks.push({name,passed:true,expectedSuccess:!expected});
+ }
+ checkRelease('reject-missing-release','Missing release notes');
+ copy(notes);
+ checkRelease('accept-release');
+ checkRelease('reject-tag-mismatch','Git tag and package.json differ','v0.0.0-invalid');
+ altered('DayMark.html',s=>s.replace(tag,'v0.0.0-invalid'),()=>checkRelease('reject-html-version','DayMark.html and package.json differ'));
+ altered(notes,s=>s.split('## English')[0],()=>checkRelease('reject-single-language','Chinese and English sections'));
+ altered(notes,s=>s.replace('### 升级与数据兼容','### Other'),()=>checkRelease('reject-missing-upgrade','Missing content'));
+ altered(notes,s=>s.replace('### Validation and known limitations','### Other'),()=>checkRelease('reject-missing-validation','Missing content'));
+ altered(notes,s=>s.replace('/'+tag+'/SHA256SUMS.txt','/other/SHA256SUMS.txt'),()=>checkRelease('reject-other-checksum','Missing versioned link'));
+ altered(notes,s=>s.replace(/compare\/v[\d.]+\.\.\./,'compare/'+tag+'...'),()=>checkRelease('reject-self-comparison','Previous release must precede'));
+ altered(notes,s=>'TODO\n'+s,()=>checkRelease('reject-unfinished-release','Unfinished release notes'));
+ altered(notes,s=>s+'\nC:/Users/example/private\n',()=>run('reject-private-release',false,'Local machine path'));
  const absent=run('no-profile');assert.equal(absent.privateProfilePresent,false);
  fs.writeFileSync(path.join(temp,'USER.md'),'# Synthetic profile\n\n## 风格覆盖\n每项尽量一句话；保留默认编号、标题和必要指标。\n\n## 授权\n没有外部目录访问授权。\n');
  const custom=run('custom-profile');assert.equal(custom.privateProfilePresent,true);assert.equal(custom.profileContentRead,false);assert.equal(custom.requiredClauses,absent.requiredClauses);

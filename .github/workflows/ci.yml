@@ -28,6 +28,9 @@ jobs:
       - name: Verify public documentation & .gitignore boundaries
         run: npm run check:docs
 
+      - name: Verify versioned release notes offline
+        run: npm run check:release
+
       - name: Verify standalone live-demo build
         run: npm run build:demo
 

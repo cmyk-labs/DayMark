@@ -65,6 +65,7 @@ try {
 - 运行器显示本轮 `test/temp/run-regressions/<运行标识>/artifacts/`，逐项写入 `results.json` 和各脚本的 `run.log`。单跑脚本按脚本名隔离。`WORKLOG_TEST_OUTPUT` 可指定本轮专属临时输出目录。失败先看对应日志，检查是否超时或租约异常，报告实际执行范围。
 - 交付前仅清理本轮无用的截图、旧日志和候选副本。保留必要诊断，禁止清空 `test/temp/`、删除其他任务材料或运行中的管理状态。
 - `npm run check:docs` 离线检查公开文档、相对链接、命令、关键条款、路径及 Git 忽略规则。工具不会判断业务事实或替代人工隐私审查。
+- 发布检查用 `npm run check:release`，无需网络或浏览器。改发布工具或说明规范时运行 `npm run test:docs`，覆盖缺稿、版本错配、单语缺失和附件链接错误。基准查询及验收步骤见 [发布流程](development.md)。
 
 ## 4. AI 补日报流程验收矩阵
 

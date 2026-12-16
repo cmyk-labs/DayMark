@@ -15,48 +15,38 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 22
 
-      - name: Verify tag matches DayMark.html and package.json version
+      - name: Check version, bilingual notes and previous published release
         env:
           RELEASE_TAG: ${{ github.ref_name }}
-        run: |
-          node -e '
-            const fs = require("node:fs"), assert = require("node:assert/strict");
-            const tag = process.env.RELEASE_TAG;
-            const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
-            const html = fs.readFileSync("DayMark.html", "utf8");
-            const meta = html.match(/<meta\s+name="daymark-version"\s+content="([^"]+)"/)?.[1];
-            assert.equal("v" + pkg.version, tag, "package.json version must match git tag");
-            assert.equal(meta, tag, "DayMark.html daymark-version meta must match git tag");
-            console.log("Verified release version:", tag);
-          '
+        run: npm run release:review
 
-      - name: Run build parity & documentation boundary checks
+      - name: Verify build, public documentation and offline regressions
         run: |
           npm run build:check
           npm run check:docs
+          npm test -- offline
 
       - name: Generate SHA256SUMS.txt
         run: |
           sha256sum DayMark.html > SHA256SUMS.txt
-          cat SHA256SUMS.txt
+          sha256sum --check SHA256SUMS.txt
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           name: "DayMark ${{ github.ref_name }}"
-          generate_release_notes: true
+          body_path: docs/releases/${{ github.ref_name }}.md
+          generate_release_notes: false
+          fail_on_unmatched_files: true
           files: |
             DayMark.html
             SHA256SUMS.txt
-          body: |
-            ### Quick Download / 单文件直接下载
-
-            - **Single-file app / 单文件主程序**: Download **`DayMark.html`** below, place it in a dedicated local folder, and open it in desktop Google Chrome or Microsoft Edge (no Node.js or installation required).
-            - **SHA-256 Checksum / 完整性校验**: Verify against `SHA256SUMS.txt`.
-            - **Online Sandbox / 在线体验**: [https://cmyk-labs.github.io/DayMark/](https://cmyk-labs.github.io/DayMark/)

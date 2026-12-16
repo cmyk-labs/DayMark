@@ -13,6 +13,7 @@ DayMark 交付根目录 `DayMark.html`，浏览器直接打开。JS、CSS、图�
 | 测试和界面验收 | 按 [测试规范](docs/testing.md) 选择受影响场景，可用 `npm test -- --list` 预览。浏览器只用项目专用 Chrome。 |
 | 存储、同步、迁移、草稿、恢复或业务计算 | 加读 [存储规范](docs/storage.md)。涉及存储、同步、迁移、兼容、草稿或恢复时必跑 `npm test -- storage`，再补对应场景。 |
 | 文档和开发工具 | 查 [开发规范](docs/development.md) 与受影响分册。运行 `npm run check:docs`，改检查器或规则时加跑 `npm run test:docs`。 |
+| 版本发布 | 按 [发布流程](docs/development.md) 对照上一正式版，维护双语发布说明并运行 `npm run check:release`。用户验收并明确授权前，不打标签、不推送、不发布。 |
 
 修复缺陷先复现，尽量补能捕获原问题的回归。改后运行相关检查，界面看实际截图。失败要定位原因，修复后复测。交付说明变更路径、验证结果、未验证项和待用户决定的事项。不可把历史结果、计划或工具退出成功当作业务完成。
 

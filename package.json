@@ -18,6 +18,8 @@
     "build": "node test/stable/tools/build-rich.cjs && node test/stable/tools/build-monthly.cjs && node test/stable/tools/build-i18n.cjs && node test/stable/tools/build-about.cjs",
     "build:check": "node test/stable/tools/build-rich.cjs --check && node test/stable/tools/build-monthly.cjs --check && node test/stable/tools/build-i18n.cjs --check && node test/stable/tools/build-about.cjs --check",
     "build:demo": "node test/stable/tools/build-demo.cjs",
+    "check:release": "node test/stable/tools/check-release.cjs",
+    "release:review": "node test/stable/tools/check-release.cjs --review",
     "check:docs": "node test/stable/tools/check-docs.cjs",
     "browser:start": "node test/stable/tools/test-browser-server.cjs start",
     "browser:status": "node test/stable/tools/test-browser-server.cjs status",

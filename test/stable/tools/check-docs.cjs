@@ -3,6 +3,13 @@
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict'),{execFileSync}=require('node:child_process');
 const root=process.argv[2]?path.resolve(process.argv[2]):path.resolve(__dirname,'../../..');
 const publicDocs=['README.md','README.zh-CN.md','AGENTS.md','USER.example.md','assets/README.md','licenses/README.md','docs/quickstart.md','docs/report-style.md','docs/ai-workflow.md','docs/storage.md','docs/development.md','docs/testing.md','test/stable/README.md','test/stable/fixtures/README.md','test/stable/fixtures/legacy-coverage.md'];
+const releaseDir=path.join(root,'docs/releases');
+if(fs.existsSync(releaseDir)){
+ for(const entry of fs.readdirSync(releaseDir,{withFileTypes:true})){
+  assert.ok(entry.isFile()&&/^v\d+\.\d+\.\d+\.md$/.test(entry.name),'Unexpected release document');
+  publicDocs.push('docs/releases/'+entry.name);
+ }
+}
 for(const meta of ['LICENSE','package.json'])assert.ok(fs.existsSync(path.join(root,meta)),'Missing required open-source file: '+meta);
 const pkg=JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8'));
 assert.equal(pkg.license,'MIT','package.json license must match MIT LICENSE');
@@ -25,7 +32,7 @@ function checkRelRef(file,href){
 }
 for(const [file,body]of Object.entries(text)){
  const isReadme=file==='README.md'||file==='README.zh-CN.md';
- assert.ok(body.startsWith('# ')||(isReadme&&(body.startsWith('<p align="center">')||/^<h1 align="center">[\s\S]*?\S[\s\S]*?<\/h1>/.test(body))&&/^##\s+/m.test(body)),'Missing document heading: '+file);
+ assert.ok((file.startsWith('docs/releases/')&&body.startsWith('## 简体中文'))||body.startsWith('# ')||(isReadme&&(body.startsWith('<p align="center">')||/^<h1 align="center">[\s\S]*?\S[\s\S]*?<\/h1>/.test(body))&&/^##\s+/m.test(body)),'Missing document heading: '+file);
  assert.ok(!localPathPattern.test(body),'Local machine path in public document: '+file);
  if(extraPatterns)assert.ok(!extraPatterns.test(body),'Custom private pattern matched in public document: '+file);
  for(const match of body.matchAll(/\[[^\]\n]+\]\(([^)\n]+)\)/g))checkRelRef(file,match[1]);
