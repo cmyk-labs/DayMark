@@ -7,7 +7,27 @@ for(const name of ['src','tools','regression','performance','fixtures'])assert.o
 const state=require('../tools/test-browser-state.cjs');assert.equal(state.home,path.join(P.tempRoot,'.browser-runtime'));
 assert.equal(fs.existsSync(path.join(P.stableRoot,'tools','backup-current.cjs')),false,'retired backup tool must not remain in tools/');
 for(const file of ['build-rich.cjs','build-monthly.cjs','build-i18n.cjs','build-about.cjs','check-docs.cjs','audit-storage.cjs','publish-approved-days.cjs','publish-approved-project-groups.cjs'])assert.ok(fs.existsSync(path.join(P.stableRoot,'tools',file)));
-const runner=fs.readFileSync(path.join(P.stableRoot,'tools/run-regressions.cjs'),'utf8');assert.ok(runner.includes("path.join(projectRoot,'test/stable/regression')"));assert.ok(!runner.includes('recursive:true}).filter'));
+// Exercise the public selection contract instead of matching the runner's source formatting.
+const {plan,groups}=require('../tools/run-regressions.cjs');
+const entries=fs.readdirSync(__dirname).filter(n=>n.endsWith('-regression.cjs')).sort();
+assert.deepEqual(plan([]),{names:entries,browser:true});
+for(const group of Object.keys(groups))assert.ok(plan([group]).names.length);
+assert.deepEqual(plan(['storage','monthly-regression.cjs','publish-update']).names,
+ ['monthly','monthly-sync','publish-update','monthly-conflict-baseline','persistence','reliability'].map(n=>n+'-regression.cjs'));
+assert.equal(plan(['offline']).browser,false);
+for(const file of ['AGENTS.md','docs/testing.md','test/stable/README.md']){
+ const body=fs.readFileSync(path.join(root,file),'utf8');
+ for(const m of body.matchAll(/(?:^|\x60)npm test -- ([^\x60\r\n]+)/gm))
+  plan(m[1].split(/\s+/).filter(s=>s!=='--list'));
+}
+assert.equal(plan(['docs','test-source-regression.cjs']).browser,false);
+assert.equal(plan(['offline','assistant']).browser,true);
+assert.equal(plan(['offline','chrome-reuse']).browser,true);
+for(const invalid of ['../tools/check-docs.cjs','missing','constructor','', '--typo'])
+ assert.throws(()=>plan(['docs',invalid]),/Unknown regression/);
+const listing=execFileSync(process.execPath,[path.join(P.stableRoot,'tools/run-regressions.cjs'),'--list','storage','monthly'],{encoding:'utf8'});
+assert.match(listing,/6 scripts .*managed Chrome required/);
+console.log('PASS: full discovery, offline and browser groups, legacy filenames, deduplication and invalid targets');
 let scripts=0;for(const dir of ['regression','performance','tools'])for(const name of fs.readdirSync(path.join(P.stableRoot,dir)).filter(n=>n.endsWith('.cjs'))){const file=path.join(P.stableRoot,dir,name),source=fs.readFileSync(file,'utf8');new vm.Script(source,{filename:file});scripts++;for(const m of source.matchAll(/require\(['"](\.[^'"]+\.cjs)['"]\)/g))assert.ok(fs.existsSync(path.resolve(m[1].startsWith('./test/')?root:path.dirname(file),m[1])),'missing dependency '+file+' -> '+m[1]);}
 console.log('PASS: two test partitions, fixed entries, runtime path and '+scripts+' CJS files resolve');
 const label='layout-probe-'+crypto.randomUUID(),old=process.env.WORKLOG_TEST_OUTPUT,temp=fs.mkdtempSync(path.join(os.tmpdir(),'worklog-layout-'));

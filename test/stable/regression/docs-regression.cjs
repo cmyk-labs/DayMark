@@ -1,7 +1,7 @@
 // Tests the documentation checker using only a temporary public-file fixture.
 const fs=require('node:fs'),path=require('node:path'),os=require('node:os'),assert=require('node:assert/strict'),{spawnSync}=require('node:child_process'),vm=require('node:vm');
 const root=path.resolve(__dirname,'../../..'),temp=fs.mkdtempSync(path.join(os.tmpdir(),'worklog-docs-fixture-'));
-const publicFiles=['LICENSE','package.json','README.md','README.zh-CN.md','AGENTS.md','USER.example.md','.gitignore','.gitattributes','assets/README.md','licenses/README.md','docs/quickstart.md','docs/report-style.md','docs/ai-workflow.md','docs/storage.md','docs/development.md','docs/testing.md','test/stable/tools/check-docs.cjs','test/stable/README.md','test/stable/fixtures/README.md','test/stable/fixtures/legacy-coverage.md'];
+const publicFiles=['LICENSE','package.json','README.md','README.zh-CN.md','AGENTS.md','USER.example.md','.gitignore','.gitattributes','assets/README.md','licenses/README.md','docs/quickstart.md','docs/report-style.md','docs/ai-workflow.md','docs/storage.md','docs/development.md','docs/testing.md','test/stable/tools/check-docs.cjs','test/stable/tools/test-browser-server.cjs','test/stable/README.md','test/stable/fixtures/README.md','test/stable/fixtures/legacy-coverage.md'];
 const out=require('../tools/paths.cjs').outputDir(__filename);
 const report={scope:'Offline public-document fixtures, checker negative cases and pure rich-text conversion; no AI model, browser or business writes',checks:[]};
 function copy(rel){const dest=path.join(temp,rel);fs.mkdirSync(path.dirname(dest),{recursive:true});fs.copyFileSync(path.join(root,rel),dest);}
@@ -25,6 +25,9 @@ try{
  altered('.gitignore',s=>s.replace('/test/temp/\n',''),()=>run('reject-unignored-temp',false,'Private file not ignored'));
  const stray=path.join(temp,'test/stray.tmp');fs.writeFileSync(stray,'synthetic');try{run('reject-third-test-entry',false,'test must contain only stable and temp');}finally{fs.unlinkSync(stray);}
  altered('docs/development.md',s=>s+'\nnode test/tools/retired.cjs\n',()=>run('reject-retired-command-path',false,'Missing command target'));
+ altered('docs/testing.md',s=>s+'\nnpm run missing:check\n',()=>run('reject-missing-npm-script',false,'Missing npm script'));
+ altered('AGENTS.md',s=>s.replaceAll('三方合并','合并'),()=>run('reject-missing-merge-protection',false,'Required safety/routing clause'));
+ altered('README.md',s=>s+'\nnpm run browser:start\n',()=>run('reject-duplicate-npm-lifecycle',false,'Duplicated browser lifecycle commands'));
  altered('docs/ai-workflow.md',s=>s.replaceAll('beforeRows','rowBaseline'),()=>run('reject-missing-protocol-clause',false,'Required safety/routing clause'));
  altered('README.md',s=>s+'\nnode test/stable/tools/test-browser-server.cjs start\n',()=>run('reject-duplicate-commands',false,'Duplicated browser lifecycle commands'));
  const p=path.join(temp,'docs/report-style.md');fs.renameSync(p,p+'.hidden');try{run('reject-missing-required-doc',false,'Missing required document');}finally{fs.renameSync(p+'.hidden',p);}
