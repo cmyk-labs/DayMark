@@ -58,3 +58,11 @@
 2. **撰写说明**。每版维护 `docs/releases/vX.Y.Z.md`。先简体中文、再英文，分别写明版本、用户收益、对应版本的程序和校验文件下载链接。按实际变化选写新增、改进、修复，小版本可合并。两种语言均交代升级与数据兼容、验证范围与已知限制。文末保留从上一正式版到本版的完整比较链接。不要粘贴提交日志、内部排查过程、未验证承诺或隐私信息。
 3. **复核候选**。运行 `npm run check:release`、`npm run check:docs` 和相关回归，对照最终候选检查两种语言、下载目标、升级风险与验证证据。首次起草前若上一步提示缺稿，写好后重跑。程序和说明一起交用户验收。
 4. **区分本地与发布**。未获明确授权不创建或推送标签、不发布、不改历史 Release。推送版本标签会触发 `.github/workflows/release.yml`。工作流核对版本和上版基准，验证构建、文档和离线回归后读取该版 Markdown，附加 `DayMark.html` 和 `SHA256SUMS.txt`。发布后需核对页面、下载文件与校验值，不能用本地检查代替。
+
+### 签名更新与隐私验收
+
+- 更新模块由 `test/stable/tools/build-update.cjs` 内嵌 `worklog-update.js` 和 `worklog-update.css`，字典为 `src/i18n/update.json`。开发副本不含发布密钥，不接受在线安装。正式版仅在发布构建时绑定公钥和程序指纹。指纹使用原 HTML 字节，计算时将自身 64 位十六进制字段置零。
+- 首次发布前，在 GitHub 的 `daymark-release` 受保护环境配置 P-256 签名密钥。Secret `DAYMARK_UPDATE_SIGNING_KEY` 使用 PKCS#8 PEM，变量 `DAYMARK_UPDATE_PUBLIC_KEY` 使用对应 SPKI DER 的标准 Base64。建议限制环境为已审核的版本标签，启用人工审核。密钥由维护者在受保护环境生成和备份，不放入工作树、日志、对话、发布文件或测试。后续版本沿用同一密钥，切换密钥需另行设计信任迁移或提示手动安装。
+- 每次发布更新 `test/stable/fixtures/update-summary.json` 中的版本、双语要点和迁移标志。需要迁移时将 `requiresMigration` 设为 `true`，客户端仅提供手动下载。签名步骤同时检查标签、摘要版本、公私钥配对。配置缺失或验证失败时终止发布。使用 Node 原生 ECDSA P-256 / SHA-256，对原始 UTF-8 清单签名，签名为 64 字节 IEEE P1363。
+- Release 附件包含唯一运行文件 `DayMark.html`、`SHA256SUMS.txt`、`latest.json` 和 `latest.sig`。Pages 部署仅复制最新正式 Release 的更新附件，主分支演示包不作为升级来源。需允许发布工作流部署 Pages，核查 Pages 环境保护规则。部署后检查清单签名、版本和文件摘要，并从上一签名版试升级。签名版与源码 HTML 的公钥、指纹字段不同。
+- `npm run check:docs` 同时执行 `npm run check:privacy`。可在已忽略的 `local/privacy-terms.txt` 每行写一个仅本地使用的敏感词，空行和以 # 开头的行忽略。规则检查工作树、暂存差异与候选文件，不输出命中正文。仍须人工检查截图、文件名、提交说明和历史差异。

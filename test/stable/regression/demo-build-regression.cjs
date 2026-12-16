@@ -39,14 +39,35 @@ assert.ok(fs.existsSync(path.join(demoDir, '.nojekyll')), '.nojekyll must be emi
     // 1. Default Chinese sandbox boot
     await page.goto('https://demo.daymark.test/');
     await page.waitForSelector('#demoBanner .demo-badge');
-    assert.equal(await page.locator('#demoBanner .demo-badge').innerText(), '演示沙盒');
+    assert.equal(await page.locator('#demoBanner .demo-badge').innerText(), '在线演示');
     assert.match(await page.locator('#recordsView').innerText(), /官网改版|产品调研/);
     assert.equal(await page.locator('#dialog').isVisible(), false, 'must boot directly without folder setup modal');
 
+    const toggle = async () => {
+      await page.click('#languageToggle');
+      await page.waitForFunction(() => !document.getElementById('main').inert);
+    };
+    await page.waitForFunction(()=>document.getElementById('recordsView').scrollTop > 0,null,{timeout:4000});
+    const task = page.locator('#recordsView .rt-task').last();
+    await task.locator('.rt-check').click();
+    await page.waitForFunction(() => [...document.querySelectorAll('#recordsView .rt-task')].at(-1)?.dataset.checked==='true');
     // Toggle UI language in place -> demo banner updates live
     await page.click('#languageToggle');
     assert.equal(await page.locator('#demoBanner .demo-badge').innerText(), 'LIVE DEMO');
 
+    await page.waitForFunction(() => !document.getElementById('main').inert);
+    assert.match(await page.locator('#recordsView').innerText(), /Interview analysis/);
+    assert.match(page.url(), /lang=en/);
+    assert.ok(await page.locator('#recordsView').evaluate(e=>e.scrollHeight-e.scrollTop-e.clientHeight<5));
+    assert.equal(await page.locator('[data-demo-action=switchSample]').count(),0);
+    assert.equal(await task.getAttribute('data-checked'),'false');
+    assert.ok(await page.locator('#recordsView strong').count()>=30);
+    assert.equal(await page.locator('#recordsView [data-row="d:2026-11-15"]').first().evaluate(el=>/Overtime/.test(el.closest('tr').innerText)),false);
+    await toggle();
+    assert.equal(await task.getAttribute('data-checked'),'true','switching restores edits in this language');
+    await page.click('[data-demo-action="reset"]');
+    await page.waitForFunction(() => !document.getElementById('main').inert);
+    assert.equal(await task.getAttribute('data-checked'),'false','reset restores original content');
     // 2. Direct ?lang=en sandbox boot + views + sample switch
     await page.goto('https://demo.daymark.test/?lang=en');
     await page.waitForSelector('#demoBanner .demo-badge');
@@ -58,10 +79,19 @@ assert.ok(fs.existsSync(path.join(demoDir, '.nojekyll')), '.nojekyll must be emi
     await page.waitForSelector('.project-rail');
     assert.match(await page.locator('.project-rail').innerText(), /Product & Experience/);
 
+    await page.click('#languageToggle');
+    await page.waitForFunction(() => !document.getElementById('main').inert);
+    assert.match(await page.locator('.project-rail').innerText(), /数据分析平台/);
+    assert.match(page.url(), /lang=zh-CN/);
     await page.click('#sideHours');
     await page.waitForSelector('#hoursTodayBar');
     assert.ok(await page.locator('tr[data-hour-date]').count() > 5);
 
+    await toggle();
+    assert.ok(await page.locator('tr[data-hour-date]').count() > 5);
+    await page.click('#sideStats');
+    await toggle();
+    assert.ok(await page.locator('body.is-stats').count());
     await page.click('#archive [data-year="2026"]');
     await page.waitForSelector('.year-overview');
     assert.equal(await page.locator('.month-preview').count(), 12);

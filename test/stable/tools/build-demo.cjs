@@ -22,10 +22,10 @@ assert.ok(source.includes('await bootFiles();'), 'Expected bootFiles() entry in 
 assert.ok(source.includes('<div id="notice" class="notice" hidden></div>'), 'Expected #notice anchor in DayMark.html');
 
 const demoCss = `
-.demo-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px;padding:8px 12px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--surface-2);color:var(--text-2);font-size:12.5px;line-height:1.45}
+.demo-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 12px;padding:8px 12px;border:1px solid var(--border-strong);border-radius:var(--radius);background:var(--primary-soft);color:var(--text-2);font-size:12.5px;line-height:1.45}
 body:not(.is-projects) #main>.demo-banner{flex-shrink:0}
 .demo-banner-lead{display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 280px}
-.demo-badge{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:11px;font-weight:600;letter-spacing:.02em;white-space:nowrap}
+.demo-badge{display:inline-flex;align-items:center;padding:2px 7px;border-radius:999px;background:var(--primary-soft);color:var(--primary-ink);font-size:11px;font-weight:600;letter-spacing:.02em;white-space:nowrap}
 .demo-banner-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .demo-banner-actions .button{height:26px;padding:0 10px;font-size:12px}
 .demo-banner-actions a.button{text-decoration:none;display:inline-flex;align-items:center}
@@ -46,9 +46,11 @@ const demoBootstrap = `
   }
   let activeSampleLang = L.getLanguage() === 'en' ? 'en' : 'zh-CN';
 
+  // Classify English sample labels just like their Chinese equivalents, only in the demo.
+  REST_WORDS.push('Rest day','Leave','Time off');
   const realToday = C.today;
   let pinnedDate = DEMO_DATA[activeSampleLang].today;
-  C.today = date => realToday(date || new Date(pinnedDate + 'T10:30:00Z'));
+  C.today = date => date ? realToday(date) : pinnedDate;
   clockNow = () => '18:36:00';
   ensureYear = async () => {};
   saveBinding = async () => {};
@@ -113,6 +115,16 @@ const demoBootstrap = `
     async removeEntry(name) { this.children.delete(name); }
   }
 
+  function richSample(text) {
+    const rich = R.fromText(text,true);
+    for (const block of rich.blocks) {
+      if (block.kind !== 'ordered' || block.runs.length !== 1) continue;
+      const body = block.runs[0].text, cut = body.indexOf(': ');
+      if (cut > 0 && cut < 48) block.runs = [{text:body.slice(0,cut),bold:true},{text:body.slice(cut)}];
+    }
+    return rich;
+  }
+
   function buildDemoBundle(sampleKey) {
     const spec = DEMO_DATA[sampleKey] || DEMO_DATA['zh-CN'];
     pinnedDate = spec.today;
@@ -121,7 +133,7 @@ const demoBootstrap = `
     d.records = spec.records.map(item => {
       const taskLines = (item.tasks || []).map(t => (t.checked ? '[x] ' : '[ ] ') + t.text);
       const fullWork = [item.work, ...taskLines].filter(Boolean).join('\\n');
-      const rich = fullWork && fullWork !== 'Rest day' && fullWork !== '休息日' ? R.fromText(fullWork, true) : undefined;
+      const rich = fullWork && fullWork !== 'Rest day' && fullWork !== '休息日' ? richSample(fullWork) : undefined;
       return {
         id: item.id || ('d:' + item.date),
         date: item.date,
@@ -151,7 +163,7 @@ const demoBootstrap = `
 
     const rawProjects = {};
     for (const [name, p] of Object.entries(spec.projects || {})) {
-      const descRich = p.description ? R.fromText(p.description, true) : undefined;
+      const descRich = p.description ? richSample(p.description) : undefined;
       rawProjects[name] = {
         groupId: p.groupId,
         color: p.color || 'default',
@@ -159,7 +171,7 @@ const demoBootstrap = `
         description: p.description || '',
         ...(descRich && R.valid(descRich, p.description) ? { descriptionRich: descRich } : {}),
         versions: (p.versions || []).map(v => {
-          const noteRich = v.note ? R.fromText(v.note, true) : undefined;
+          const noteRich = v.note ? richSample(v.note) : undefined;
           return {
             id: v.id,
             title: v.title,
@@ -187,48 +199,109 @@ const demoBootstrap = `
     };
   }
 
-  async function resetDemo(sampleKey = activeSampleLang) {
-    activeSampleLang = sampleKey === 'en' ? 'en' : 'zh-CN';
-    const { spec, bundle } = buildDemoBundle(activeSampleLang);
-    const rootDir = new DemoDirectory('daymark-demo');
-    await M.Store.migrate(rootDir, bundle, monthlyHooks(), { layout: activeSampleLang === 'en' ? 'en' : 'legacy' });
-    now = spec.today;
-    await activateMonthly(rootDir, spec.folderLabel);
-    try { localStorage.removeItem(cacheKey + ':emergency'); } catch {}
+  const sessions = new Map();
+  let switching = false;
+  monthlyEmergencyCache = () => {};
+  let intent;
+  function capturePosition(){
+    const scroller = $('recordsView');
+    const top = scroller.getBoundingClientRect().top;
+    const anchor = [...scroller.querySelectorAll('[data-row]')].find(e => e.getBoundingClientRect().bottom > top + 48);
+    return { id:anchor?.dataset.row, offset:anchor?.getBoundingClientRect().top, scroll:scroller.scrollTop, atEnd:scroller.scrollTop > 0 && scroller.scrollHeight - scroller.clientHeight - scroller.scrollTop < 4 };
+  }
+  for (const event of ['click','keydown']) window.addEventListener(event, e => {
+    if (e.target.closest?.('[data-language-toggle]') && (event==='click'||['Enter',' '].includes(e.key))) intent = capturePosition();
+  }, true);
+  async function resetDemo(sampleKey, reset = false) {
+    const old = activeSampleLang, spec = DEMO_DATA[sampleKey];
+    const keep = !reset && sessions.has(old);
+    const scroller = $('recordsView');
+    const position = intent || capturePosition();
+    intent = null;
+    const mode = viewMode, month = viewMonth, year = viewYear, selected = C.clone(selection);
+    const localized = value => Object.keys(spec.projects)[Object.keys(DEMO_DATA[old].projects).indexOf(value)] || '';
+    const project = localized(selectedProject), filter = localized($('projectFilter').value);
+    const search = $('search').value;
+    if (keep) await monthlyBeforeSwitch();
+    monthlySearchAbort?.abort();
+    monthlySearch = null;
+    $('search').value = '';
+    $('projectFilter').value = '';
+    if (reset) sessions.clear();
+    if (!sessions.has(sampleKey)) {
+      const { bundle } = buildDemoBundle(sampleKey);
+      const rootDir = new DemoDirectory('daymark-demo');
+      await M.Store.migrate(rootDir, bundle, monthlyHooks(), { layout: sampleKey === 'en' ? 'en' : 'legacy' });
+      sessions.set(sampleKey,rootDir);
+    }
+    pinnedDate = now = spec.today;
+    try { localStorage.removeItem('work-journal:monthly:' + (sampleKey==='en'?'11111111-2222-4333-8444-555555555555':'66666666-2222-4333-8444-777777777777') + ':emergency'); } catch {}
+    await activateMonthly(sessions.get(sampleKey), spec.folderLabel);
+    activeSampleLang = sampleKey;
+    if (keep) {
+      await monthlySwitch(monthly.months());
+      selectedProject = project;
+      viewMode = mode; viewYear = year; viewMonth = month;
+      yearsOpen.add(year);
+      if (selected.ids.every(id => C.getRow(data,id))) selection = selected;
+      $('projectFilter').value = filter;
+      $('search').value = search;
+      renderAll();
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const row = position.id && [...scroller.querySelectorAll('[data-row]')].find(e => e.dataset.row === position.id);
+      scroller.scrollTop = position.atEnd ? scroller.scrollHeight : row ? scroller.scrollTop + row.getBoundingClientRect().top - position.offset : position.scroll;
+    } else {
+      // Wait until the header and initial translated view have settled.
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (viewMode === 'month' && viewMonth === now.slice(0,7)) scroller.scrollTop = scroller.scrollHeight;
+      }));
+    }
+    const url = new URL(location.href);
+    url.searchParams.set('lang',sampleKey);
+    if (location.protocol !== 'file:') window.history.replaceState(null,'',url);
     renderDemoBanner();
   }
 
+  async function changeSample(reset = false) {
+    if (switching) return;
+    switching = true;
+    const main = $('main');
+    main.inert = true;
+    try {
+      if (monthlyBusy) await monthlyIdle;
+      do {
+        await resetDemo(L.getLanguage(), reset);
+        reset = false;
+      } while (activeSampleLang !== L.getLanguage());
+    } catch {
+      L.setLanguage(activeSampleLang);
+      notify(activeSampleLang === 'en' ? 'Could not switch samples. Try again.' : '示例切换失败，请重试。');
+    } finally {
+      main.inert = false;
+      switching = false;
+    }
+  }
   function renderDemoBanner() {
     const el = document.getElementById('demoBanner');
     if (!el || el.hidden) return;
     const isEn = L.getLanguage() === 'en';
-    const otherSample = activeSampleLang === 'en' ? 'zh-CN' : 'en';
-    const switchText = isEn
-      ? (otherSample === 'zh-CN' ? 'Load Chinese sample' : 'Load English sample')
-      : (otherSample === 'en' ? '切换英文示例数据' : '切换中文示例数据');
-    el.setAttribute('aria-label', isEn ? 'Live demo sandbox' : '在线演示沙盒');
+    el.setAttribute('aria-label', isEn ? 'Live demo sandbox' : '在线演示');
     el.innerHTML =
       '<div class="demo-banner-lead">' +
-        '<span class="demo-badge">' + (isEn ? 'LIVE DEMO' : '演示沙盒') + '</span>' +
+        '<span class="demo-badge">' + (isEn ? 'LIVE DEMO' : '在线演示') + '</span>' +
         '<span>' + (isEn
-          ? 'Preloaded with synthetic sample records in browser memory — edits reset on reload.'
-          : '已预置纯虚构示例数据，所有编辑仅保存在当前页面内存中（刷新即重置）。') + '</span>' +
+          ? 'Sample data resets on refresh.'
+          : '虚构示例，刷新后重置。') + '</span>' +
       '</div>' +
       '<div class="demo-banner-actions">' +
-        '<button type="button" class="button" data-demo-action="switchSample">' + switchText + '</button>' +
-        '<button type="button" class="button" data-demo-action="reset">' + (isEn ? 'Reset' : '重置数据') + '</button>' +
-        '<a class="button primary" href="' + RELEASE_URL + '" target="_blank" rel="noopener">' + (isEn ? 'Download DayMark.html' : '下载单文件版') + '</a>' +
+        '<button type="button" class="button" data-demo-action="reset">' + (isEn ? 'Reset' : '重置') + '</button>' +
+        '<a class="button primary" href="' + RELEASE_URL + '" target="_blank" rel="noopener">' + (isEn ? 'Download DayMark' : '下载 DayMark') + '</a>' +
       '</div>';
   }
 
   document.getElementById('demoBanner')?.addEventListener('click', e => {
     const action = e.target.closest('[data-demo-action]')?.dataset.demoAction;
-    if (action === 'reset') void resetDemo(activeSampleLang);
-    if (action === 'switchSample') {
-      const next = activeSampleLang === 'en' ? 'zh-CN' : 'en';
-      L.setLanguage(next);
-      void resetDemo(next);
-    }
+    if (action === 'reset') void changeSample(true);
   });
 
   showFileSetup = function showDemoFolderNotice() {
@@ -241,18 +314,23 @@ const demoBootstrap = `
         : '当前在线预览运行在隔离的浏览器内存目录上，无需授予本地磁盘权限即可在任意浏览器中体验工作表、项目归档、工时核算与导出功能。如需正式保存自己的本地数据，请下载单文件版 DayMark.html 并在桌面版 Chrome 或 Edge 中连接本地文件夹。') + '</p>',
       [
         { text: isEn ? 'Close' : '关闭', action: closeDialog },
-        { text: isEn ? 'Reset demo data' : '重置演示数据', action: () => { closeDialog(); void resetDemo(activeSampleLang); } },
+        { text: isEn ? 'Reset demo data' : '重置演示数据', action: () => { closeDialog(); void changeSample(true); } },
         { text: isEn ? 'View GitHub Repo' : '查看 GitHub 仓库', primary: true, action: () => { window.open(REPO_URL, '_blank', 'noopener'); closeDialog(); } }
       ]
     );
   };
 
-  L.subscribe(() => renderDemoBanner());
-  await resetDemo(activeSampleLang);
+  L.subscribe(() => { if (L.getLanguage() !== activeSampleLang) void changeSample(); });
+  await changeSample(true);
 })();
 `;
 
+const marker = 'rows.map(r=>r.work.trim())';
+assert.ok(source.split(marker).length >= 3, 'Review rest-day classification before building the demo');
 let demoHtml = source
+  .replaceAll(marker, "rows.map(r=>demoMarker(r.work))")
+  .replace("r.work.trim()==='休息日'", "demoMarker(r.work)==='休息日'")
+  .replace('function dayType(date,rows){', "function demoMarker(s){const t=s.trim();return t==='Rest day'?'休息日':t==='Leave'?'请假':t==='Time off'?'调休':t;}\nfunction dayType(date,rows){")
   .replace('</style>', () => demoCss + '</style>')
   .replace('<div id="notice" class="notice" hidden></div>', () => demoMarkup)
   .replace('await bootFiles();', () => demoBootstrap);

@@ -102,11 +102,14 @@ See the [storage guide](docs/storage.md) for file organization and recovery deta
 
 <a id="faq"></a>
 
+The demo switches sample projects, entries and tasks with the interface language. Edits stay separate until reset or reload. In the downloaded app, switching languages preserves your original text.
+
 ## Frequently asked questions
 
 - **Can I use it on my phone?** You can explore the online demo. Saving your own records to a local folder requires desktop Chrome or Edge; mobile browsers do not support this local-folder workflow. Demo data resets on reload.
-- **How do I upgrade?** Wait for **Saved**, close the old page, and back up the entire working folder. Replace the old `DayMark.html` with the new version, keeping the complete `daymark-data/` folder. Open the new version, grant access to the original folder again if prompted, and check your records. Do not edit with old and new pages at the same time. See the [upgrade steps](docs/quickstart.md#upgrade).
-- **Do I need an internet connection?** You can record work offline. When a year's Chinese public holiday schedule is missing, DayMark fetches the public schedule without sending your work records. If the request fails, it falls back to weekend rules.
+- **How do I hear about releases?** In a signed copy, click DayMark → Updates to check now or opt into daily checks. On [GitHub](https://github.com/cmyk-labs/DayMark), choose Watch → Custom → Releases for notifications.
+- **How do I upgrade?** Choose **Update now** and reload when prompted. For your first upgrade from an older version or if the browser blocks installation, use the manual steps below. Wait for **Saved**, close the old page, and back up the entire working folder. Replace the old `DayMark.html` with the new version, keeping the complete `daymark-data/` folder. Open the new version, grant access to the original folder again if prompted, and check your records. Do not edit with old and new pages at the same time. See the [upgrade steps](docs/quickstart.md#upgrade).
+- **Do I need an internet connection?** You can record work offline. Manual and optional daily checks request public release metadata from GitHub Pages. The app downloads an update only after approval and does not send your records. When a year's Chinese public holiday schedule is missing, DayMark fetches the public schedule without sending your work records. If the request fails, it falls back to weekend rules.
 
 <a id="ai-workflow"></a>
 

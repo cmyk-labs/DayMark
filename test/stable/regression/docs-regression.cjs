@@ -36,7 +36,7 @@ try{
  altered(notes,s=>s.replace('/'+tag+'/SHA256SUMS.txt','/other/SHA256SUMS.txt'),()=>checkRelease('reject-other-checksum','Missing versioned link'));
  altered(notes,s=>s.replace(/compare\/v[\d.]+\.\.\./,'compare/'+tag+'...'),()=>checkRelease('reject-self-comparison','Previous release must precede'));
  altered(notes,s=>'TODO\n'+s,()=>checkRelease('reject-unfinished-release','Unfinished release notes'));
- altered(notes,s=>s+'\nC:/Users/example/private\n',()=>run('reject-private-release',false,'Local machine path'));
+ altered(notes,s=>s+'\nC:/'+'Users/example/private\n',()=>run('reject-private-release',false,'Local machine path'));
  // Check the editable example only. Private profiles have no required syntax.
  const template=fs.readFileSync(path.join(temp,'USER.example.md'),'utf8');
  assert.doesNotMatch(template,/^[ \t]*\|?[ \t]*:?-{3,}:?[ \t]*\|/m,'Keep the profile template free of Markdown tables');
@@ -50,7 +50,7 @@ try{
  const custom=run('custom-profile');assert.equal(custom.privateProfilePresent,true);assert.equal(custom.profileContentRead,false);assert.equal(custom.requiredClauses,absent.requiredClauses);
  // Optional profile is intentionally not a parser input; wording and authority need human review.
  altered('README.md',s=>s+'\n[broken](does-not-exist.md)\n',()=>run('reject-broken-link',false,'Broken relative link'));
- altered('README.md',s=>s+'\nC:/Users/example/private\n',()=>run('reject-private-path',false,'Local machine path'));
+ altered('README.md',s=>s+'\nC:/'+'Users/example/private\n',()=>run('reject-private-path',false,'Local machine path'));
  altered('.gitignore',s=>s.replace('/USER.md\n',''),()=>run('reject-unignored-profile',false,'Private file not ignored: USER.md'));
  altered('.gitignore',s=>s+'\n/AGENTS.md\n',()=>run('reject-hidden-public-entry',false,'Public file incorrectly ignored: AGENTS.md'));
  altered('.gitignore',s=>s+'\n/DayMark.html\n',()=>run('reject-hidden-program-entry',false,'Public file incorrectly ignored: DayMark.html'));

@@ -550,6 +550,7 @@ function maintenanceControls(){
  ${canBackUp()?`<div class="storage-row"><span>${ah('verifyHint')}</span><button type="button" class="text-button" data-assist="verify">${ah('verify')}</button></div>`:''}
  <div class="assist" id="assistResults"></div>`;
 }
+let activeBackupJobs=0;
 function attachBackupActions(){
  let busy=false;
  const body=$('dialogBody');
@@ -558,7 +559,7 @@ function attachBackupActions(){
   const action=b.dataset.assist;
   if(!['backup','verify','audit'].includes(action))return;
   b.disabled=true;
-  busy=true;
+  busy=true;activeBackupJobs++;
   const status=$('assistStatus'),result=$('assistResults'),store=monthly;
   const token=store.text,active=()=>status.isConnected&&$('dialog').open&&monthly===store&&store.text===token&&!anyDirty();
   try{
@@ -581,7 +582,7 @@ function attachBackupActions(){
    const items=[['size',(report.bytes/1048576).toFixed(2)+' MB'],['unused',(report.unused/1048576).toFixed(2)+' MB'],['history',report.history],['files',report.inv.files.length],['pending',report.pending],['receipts',report.receipts]];
    result.innerHTML=`<div class="assist-metrics">${items.map(([k,v])=>`<div>${ah(k)}<strong>${v}</strong></div>`).join('')}</div>`;
   }catch(error){if(body.isConnected&&error.name!=='AbortError')status.textContent=error.message;}
-  finally{busy=false;b.disabled=false;}
+  finally{activeBackupJobs--;busy=false;b.disabled=false;}
  });
 }
 async function showSnapshotDiff(version){

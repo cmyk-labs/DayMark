@@ -11,7 +11,7 @@ const suffix = '-regression.cjs';
 // Unknown/new tests require managed Chrome until explicitly classified offline.
 const groups = {
   offline: [
-    'docs', 'test-layout', 'test-source', 'storage-tools', 'storage-audit', 'publish-update',
+    'docs', 'release-integrity', 'test-layout', 'test-source', 'storage-tools', 'storage-audit', 'publish-update',
     'publish-project-groups', 'i18n-core', 'i18n-api', 'i18n-export-content', 'rich-i18n',
     'brand-assets', 'layout-graph', 'cutover-model', 'cutover-bytes', 'cutover-fence', 'storage-layout-migration'
   ],
@@ -27,7 +27,7 @@ const groups = {
   shell: ['fixed-layout', 'work-table-layout', 'header-tools-order', 'page-heading', 'archive-toggle', 'sidebar-help', 'sidebar-language-layout'],
   brand: ['about-brand', 'about-effects', 'about-streak-restart', 'brand-assets'],
   i18n: ['i18n-core', 'i18n-api', 'i18n-export', 'i18n-export-content', 'i18n-async-export', 'rich-i18n', 'bilingual-ui', 'bilingual-layout'],
-  tooling: ['test-layout', 'test-source', 'chrome-reuse', 'docs', 'demo-build']
+  tooling: ['test-layout', 'test-source', 'chrome-reuse', 'docs', 'demo-build', 'program-update']
 };
 
 function plan(args) {

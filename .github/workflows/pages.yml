@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
@@ -31,6 +32,22 @@ jobs:
         run: |
           npm run build:check
           node test/stable/tools/build-demo.cjs --out dist-demo
+
+      - name: Keep the updater on the latest published release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          # The last unsigned release predates the update feed.
+          if [[ "$tag" == v1.1.9 ]]; then exit 0; fi
+          mkdir -p "dist-demo/updates/$tag"
+          gh release download "$tag" --dir dist-demo/updates -p latest.json -p latest.sig
+          gh release download "$tag" --dir "dist-demo/updates/$tag" -p DayMark.html
+          cd dist-demo/updates
+          test "$(jq -r .version latest.json)" = "$tag"
+          echo "$(jq -r .sha256 latest.json)  $tag/DayMark.html" | sha256sum --check
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

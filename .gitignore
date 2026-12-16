@@ -43,3 +43,4 @@ Thumbs.db
 /test/monthly-realdata-dryrun-result.json
 /test/清理执行记录-*.json
 /双周报告
+/.daymark-updates/

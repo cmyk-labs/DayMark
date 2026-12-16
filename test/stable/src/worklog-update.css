@@ -1,0 +1,27 @@
+.dm-update{width:min(490px,calc(100% - 24px));padding:24px;max-height:calc(100dvh - 32px);overflow:auto;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:16px}
+.dm-update h2{font-size:19px;margin:0 0 6px}
+.dm-update p,.dm-update li{line-height:1.65;overflow-wrap:anywhere}
+.dm-update ul{padding-inline-start:20px;font-size:14px}
+.dm-update li+li{margin-top:6px}
+.dm-update a.button{text-decoration:none;display:inline-flex;align-items:center}
+.dm-update .field-note{font-size:13px;color:var(--text-2);margin:8px 0}
+.dm-versions{color:var(--primary-ink);margin:0 0 16px;font-size:14px;font-weight:600}
+.dm-auto,.dm-update-actions,.dm-opt-in{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dm-auto{margin:18px 0 0;font-size:14px}
+.dm-update-actions{justify-content:flex-end;margin-top:20px}
+.dm-update-actions:empty,.dm-update-state:empty{display:none}
+.dm-update-state{font-size:14px;margin-bottom:0}
+.dm-opt-in{flex:none;margin:0 0 12px;padding:8px 12px;background:var(--primary-soft);font-size:13px;border-radius:10px}
+.dm-opt-in span{flex:1 1 240px}
+#updateAbout{font-size:12px;min-height:28px;height:28px;background:transparent;color:var(--text-2);padding:0 8px;border:0;box-shadow:none}
+#updateAbout:hover{background:var(--primary-soft);color:var(--primary-ink)}
+.dm-update-badge{font-size:11px;background:var(--primary-soft);color:var(--primary-ink);border-radius:6px;padding:4px 6px;white-space:nowrap;margin-right:8px}
+.brand-row:has(.dm-update-badge:not([hidden])){flex-wrap:wrap}
+.brand-row:has(.dm-update-badge:not([hidden])) .brand{min-width:130px;padding-inline:12px}
+@media(max-width:540px){.dm-update{padding:18px}.dm-update-actions .button{padding:0 9px;font-size:13px}}
+.dm-link{font-size:13px;color:var(--primary-ink);text-decoration:none}
+.dm-link:hover{text-decoration:underline}
+.dm-auto{border-top:1px solid var(--border);padding-top:14px}
+.dm-update .dm-update-actions button:first-child:not(.primary){margin-inline-end:auto}
+#updateRetry{margin-left:auto;background:transparent;border:0;color:var(--primary-ink);box-shadow:none;font-size:12px;height:auto;min-height:0;padding:4px}
+.dm-auto-label{display:flex;align-items:center;gap:8px}

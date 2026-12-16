@@ -101,6 +101,7 @@ async function activateMonthly(project,parentName){
   }
   // The folder is loaded: retire the previous connection's banner before issuing any new warnings below.
   $('notice').hidden=true;
+  if(pickedFolder){pickerStart=pickedFolder;pickedFolder=null;}
   try{await saveBinding({handle:project,start:pickerStart,parentName:folderPath,datasetId:data.datasetId});}catch{notice(storageMessage('storage.theBrowserDidNotRememberThisFolderSelect',"浏览器未记住目录，下次需要重新选择。"));}
   closeDialog();renderAll();if(readOnly)notice(storageMessage('storage.anotherWindowIsEditingThisWindowIsRead',"另一窗口正在编辑，当前只读；切换月份时读取正式文件。"),'normal',null);
   else if(saveError)showMonthlyIssues();else{if(anyDirty())scheduleSave();maybeAutoStart();}
