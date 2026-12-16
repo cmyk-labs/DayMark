@@ -11,6 +11,7 @@
 | `test/stable/src/worklog-rich.js`、`worklog-rich.css` | 富文本数据模型、工具栏编辑器与样式 | `build-rich.cjs` |
 | `test/stable/src/worklog-monthly.js`、`worklog-monthly-controller.js` | 按月不可变对象存储引擎、按需加载、统计索引与草稿管理 | `build-monthly.cjs` |
 | `test/stable/src/worklog-sync.js`、`worklog-sync-controller.js` | 外部局部更新请求校验、三方合并与回执协调 | `build-monthly.cjs` |
+| `test/stable/src/worklog-help.js`、`worklog-help.css`、`src/i18n/manual.json` | 内置使用说明的章节结构、目录与搜索、排版和双语内容 | `build-i18n.cjs` |
 | `test/stable/src/worklog-i18n.js`、`worklog-language-ui.js`、`src/i18n/*.json` | 显式多语言绑定 API、原位语言切换与分域中英词典 | `build-i18n.cjs` |
 | `test/stable/src/worklog-about.js`、`worklog-about.css` | 关于弹窗局部交互动效与销毁生命周期（不接触业务数据） | `build-about.cjs` |
 | `test/stable/src/worklog-assistant.js`、`worklog-assistant.css` | 统计工作区、筛选、模板、按范围预览、快照差异和备份核验 | `build-monthly.cjs` |

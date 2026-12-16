@@ -10,4 +10,11 @@ let after;if(matches.length)after=before.replace(/<script id="worklog-i18n-modul
 const ui=fs.readFileSync(path.join(root,'test/stable/src/worklog-language-ui.js'),'utf8');assert.ok(!/<\/script/i.test(ui),'Language UI source must not contain a closing script tag');const uiTag='<script id="worklog-language-ui-module">',uiBlock=uiTag+'\n'+ui+'\n</script>';
 assert.ok((after.match(/<script id="worklog-language-ui-module">/g)||[]).length<=1,'Duplicate language UI module');
 if(after.includes(uiTag))after=after.replace(/<script id="worklog-language-ui-module">[\s\S]*?<\/script>/,()=>uiBlock);else after=after.replace('<script id="worklog-rich-module">',()=>uiBlock+'\n<script id="worklog-rich-module">');
+// The help document, navigation and styles are also available offline.
+for(const [tag,ext,anchor] of [['script','js',uiTag],['style','css','<style id="worklog-about-style">']]){
+ const code=fs.readFileSync(require.resolve('../src/worklog-help.'+ext),'utf8');
+ const start='<'+tag+' id="worklog-help-'+ext+'">',block=start+'\n'+code+'\n</'+tag+'>';
+ assert.ok(!code.includes('</'+tag)&&after.split(start).length<=2&&after.includes(anchor));
+ after=after.includes(start)?after.replace(new RegExp(start+'[\\s\\S]*?</'+tag+'>'),()=>block):after.replace(anchor,()=>block+'\n'+anchor);
+}
 if(process.argv.includes('--check')){assert.equal(after,before,'Language module differs from source; run build-i18n.cjs');console.log('Language module matches embedded source.');}else{fs.writeFileSync(target,after,'utf8');console.log('Built embedded presentation language module.');}

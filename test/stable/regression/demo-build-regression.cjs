@@ -43,6 +43,12 @@ assert.ok(fs.existsSync(path.join(demoDir, '.nojekyll')), '.nojekyll must be emi
     assert.match(await page.locator('#recordsView').innerText(), /官网改版|产品调研/);
     assert.equal(await page.locator('#dialog').isVisible(), false, 'must boot directly without folder setup modal');
 
+    await page.click('#help');
+    assert.match(await page.locator('#guide-start').innerText(), /虚构示例/);
+    assert.doesNotMatch(await page.locator('#guide-start').innerText(), /新建一个专用文件夹/);
+    assert.match(await page.locator('#guide-updates').innerText(), /在线演示跟随网站更新/);
+    await page.click('#dialogClose');
+
     const toggle = async () => {
       await page.click('#languageToggle');
       await page.waitForFunction(() => !document.getElementById('main').inert);

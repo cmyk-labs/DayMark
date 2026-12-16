@@ -10,23 +10,103 @@ const out=path.resolve(process.env.WORKLOG_TEST_OUTPUT||require('../tools/paths.
  const legacy=await content(page);await page.evaluate(()=>hw.init());const monthly=await content(page);assert.notEqual(legacy,monthly,'both storage-specific help branches exercised');
  const version=await page.locator('meta[name="daymark-version"]').getAttribute('content'),releaseDate=await page.locator('meta[name="daymark-release-date"]').getAttribute('content');assert.match(version,/^v\d+\.\d+\.\d+$/);assert.match(releaseDate,/^\d{4}-\d{2}-\d{2}$/);
  const cleanHelp=async()=>{assert.equal(await page.locator('#dialogLanguageToggle').count(),0,'help has no language button node');assert.equal(await page.locator('[data-language-toggle],.language-toggle').count(),1);assert.equal(await page.locator('.page-heading [data-language-toggle]').count(),0);assert.equal(await page.locator('#languageToggle').evaluate(el=>el===window.helpLanguageButton&&el.parentElement===window.helpLanguageFooter&&el.parentElement===document.querySelector('.sidebar-foot')),true);assert.equal(await page.locator('#dialogEyebrow').innerText(),'');const text=await page.locator('#dialog').innerText();assert.ok(!text.includes(version)&&!text.includes(releaseDate),'version metadata is internal only');assert.equal(await page.locator('[data-i18n="shell.helpAppVersion"],[data-i18n="shell.helpReleaseNotes"]').count(),0);};
- await page.locator('#help').click();await cleanHelp();await page.locator('#dialogClose').click();await page.locator('#languageToggle').click();await page.locator('#help').click();await cleanHelp();const englishHelp=await page.locator('.help-doc').innerText();assert.ok(englishHelp.includes('Independent backup'));assert.ok(englishHelp.includes('do not include browser input'));assert.ok(englishHelp.includes('existing complete data folder'));await page.screenshot({path:path.join(out,'help-en.png')});await page.setViewportSize({width:320,height:568});await page.screenshot({path:path.join(out,'help-mobile-en.png')});assert.equal(await page.locator('#dialogBody').evaluate(e=>e.scrollWidth<=e.clientWidth+1),true);await page.setViewportSize({width:1440,height:960});
+ await page.locator('#help').click();await cleanHelp();await page.locator('#dialogClose').click();await page.locator('#languageToggle').click();await page.locator('#help').click();await cleanHelp();const englishHelp=await page.locator('.help-doc').innerText();assert.ok(englishHelp.includes('Independent backup'));assert.ok(englishHelp.includes('development copy'));assert.ok(englishHelp.includes('do not include browser input'));assert.ok(englishHelp.includes('existing complete data folder'));await page.screenshot({path:path.join(out,'help-en.png'),animations:'disabled'});await page.setViewportSize({width:320,height:568});await page.screenshot({path:path.join(out,'help-mobile-en.png'),animations:'disabled'});assert.equal(await page.locator('#dialogBody').evaluate(e=>e.scrollWidth<=e.clientWidth+1),true);await page.setViewportSize({width:1440,height:960});
  // API mechanism verification while modal: the sole sidebar button is intentionally inert.
  await page.evaluate(()=>hd.open('guide'));assert.equal(await page.locator('#dialogLanguageToggle').count(),0,'other dialogs also have no language entry');await page.evaluate(()=>globalThis.DayMarkLanguageUI.toggle());assert.equal(await page.evaluate(()=>WorklogLocale.getLanguage()),'zh-CN');assert.equal(await page.locator('#dialog').evaluate(el=>el.matches(':modal')),true,'API translation keeps the existing native modal open');await page.locator('#dialogClose').click();
- if(process.env.WORKLOG_TEST_BASELINE){const old=await make(read(process.env.WORKLOG_TEST_BASELINE));assert.equal(legacy,await content(old),'complete legacy help markup and shortcuts unchanged');await old.evaluate(()=>hw.init());assert.equal(monthly,await content(old),'complete monthly help markup and shortcuts unchanged');
-  const entry=async p=>{await p.setViewportSize({width:844,height:390});return p.locator('#help').evaluate(e=>{const r=e.getBoundingClientRect();return {top:r.top,bottom:r.bottom,inside:r.top>=0&&r.bottom<=innerHeight};});};const oldEntry=await entry(old),currentEntry=await entry(page);assert.deepEqual(currentEntry,oldEntry,'pre-existing low-height sidebar entry geometry unchanged');fs.writeFileSync(path.join(out,'low-height-entry-baseline.json'),JSON.stringify({viewport:{width:844,height:390},baseline:oldEntry,current:currentEntry},null,2));await page.setViewportSize({width:1440,height:960});await old.close();console.log('PASS: complete legacy/monthly content and keycaps match baseline');}
+ if(process.env.WORKLOG_TEST_BASELINE){const old=await make(read(process.env.WORKLOG_TEST_BASELINE));await old.evaluate(()=>hw.init());
+  const entry=async p=>{await p.setViewportSize({width:844,height:390});return p.locator('#help').evaluate(e=>{const r=e.getBoundingClientRect();return {top:r.top,bottom:r.bottom,inside:r.top>=0&&r.bottom<=innerHeight};});};const oldEntry=await entry(old),currentEntry=await entry(page);assert.deepEqual(currentEntry,oldEntry,'pre-existing low-height sidebar entry geometry unchanged');fs.writeFileSync(path.join(out,'low-height-entry-baseline.json'),JSON.stringify({viewport:{width:844,height:390},baseline:oldEntry,current:currentEntry},null,2));await page.setViewportSize({width:1440,height:960});await old.close();console.log('PASS: sidebar entry matches baseline');}
  const before=await page.evaluate(async()=>await mt.all());
- const styles=async(p,isHelp)=>p.evaluate(help=>{const pick=s=>{const c=getComputedStyle(document.querySelector(s));return {size:c.fontSize,weight:c.fontWeight,color:c.color,family:c.fontFamily,lineHeight:c.lineHeight};};return {title:pick('#dialogTitle'),heading:pick(help?'.help-group h3':'.hours-guide-section h3'),body:pick(help?'.help-item':'.hours-guide-section dd'),label:pick(help?'.help-item b':'.hours-guide-section dt')};},isHelp);
- for(const viewport of [{width:2560,height:1271},{width:1440,height:960},{width:1000,height:650},{width:760,height:800},{width:390,height:844},{width:320,height:568},{width:844,height:390}]){await page.setViewportSize(viewport);for(const theme of ['light','dark']){
-  await page.evaluate(t=>hw.theme(t),theme);if(viewport.height<500)await page.setViewportSize({...viewport,height:800});await page.evaluate(()=>hd.open('guide'));const reference=await styles(page,false);await page.locator('#dialogClose').click();
-  if(viewport.width<=760){await page.locator('#mobileNav [data-view="more"]').click();await page.locator('#dialogFooter').getByRole('button',{name:'使用说明',exact:true}).click();}else await page.locator('#help').click();
-  if(viewport.height<500)await page.setViewportSize(viewport);await page.waitForFunction(()=>getComputedStyle(document.getElementById('dialog')).transform==='none');assert.deepEqual(await styles(page,true),reference,'help reuses accepted hours-guide typography');
-  await cleanHelp();assert.equal(await page.locator('.help-doc').innerHTML(),monthly);assert.equal(await page.locator('.help-group').count(),5);assert.ok(await page.locator('.help-group').evaluateAll(groups=>groups.every(g=>{const s=getComputedStyle(g);return s.padding==='0px'&&s.borderTopWidth==='0px'&&s.backgroundColor==='rgba(0, 0, 0, 0)';})),'groups use whitespace and indentation, not nested cards');assert.equal(await page.locator('.help-item').count(),21);assert.equal(await page.locator('.help-key').count(),7);assert.equal(await page.locator('#dialogFooter .primary').count(),0);
-  const geometry=await page.evaluate(()=>{const d=document.getElementById('dialog'),b=document.getElementById('dialogBody'),header=d.querySelector('.dialog-header'),footer=document.getElementById('dialogFooter'),r=d.getBoundingClientRect(),f=footer.getBoundingClientRect();return {width:r.width,height:r.height,available:document.documentElement.getBoundingClientRect().width,inside:r.left>=0&&r.top>=0&&r.right<=innerWidth+1&&r.bottom<=innerHeight+1,bodyFits:b.scrollWidth<=b.clientWidth+1,bodyHeight:b.clientHeight,footer:f.bottom<=r.bottom&&f.top>=r.top,headerTop:header.getBoundingClientRect().top,indents:[...d.querySelectorAll('.help-item')].map(p=>p.getBoundingClientRect().left-p.closest('section').querySelector('h3').getBoundingClientRect().left),markers:[...d.querySelectorAll('.help-item')].map(p=>{const c=getComputedStyle(p,'::before');return [c.width,c.left];}),keyIndent:d.querySelector('.help-keys').getBoundingClientRect().left-d.querySelector('.help-keys').closest('section').querySelector('h3').getBoundingClientRect().left,iconsHidden:[...d.querySelectorAll('.help-group h3 .ui-icon')].every(e=>getComputedStyle(e).display==='none')};});
-  assert.ok(geometry.inside&&geometry.bodyFits&&geometry.footer&&geometry.bodyHeight>80,JSON.stringify({viewport,geometry}));assert.ok(Math.abs(geometry.width-Math.min(1040,geometry.available-(viewport.width<=760?24:48)))<1);assert.ok(geometry.indents.every(x=>x===20));assert.ok(geometry.markers.every(x=>x[0]==='3px'&&x[1]==='-12px'));assert.equal(geometry.keyIndent,20);assert.ok(geometry.iconsHidden);
-  await page.screenshot({path:path.join(out,'help-'+viewport.width+'x'+viewport.height+'-'+theme+'.png'),animations:'disabled'});
-  const end=await page.locator('#dialogBody').evaluate(b=>{b.scrollTop=b.scrollHeight;const d=document.getElementById('dialog');return {scrolled:b.scrollTop>0,last:b.lastElementChild.getBoundingClientRect().bottom,footer:document.getElementById('dialogFooter').getBoundingClientRect().top,header:d.querySelector('.dialog-header').getBoundingClientRect().top};});assert.ok(end.scrolled,'long help scrolls internally');assert.ok(end.last<=end.footer+1);assert.equal(end.header,geometry.headerTop,'header and top close remain reachable');await page.screenshot({path:path.join(out,'help-bottom-'+viewport.width+'x'+viewport.height+'-'+theme+'.png'),animations:'disabled'});
-  await page.locator('#dialogFooter').getByRole('button',{name:'关闭',exact:true}).click();assert.equal(await page.locator('#dialog').isVisible(),false);await page.waitForFunction(mobile=>document.activeElement===document.querySelector(mobile?'#mobileNav [data-view="more"]':'#help'),viewport.width<=760);measurements.push({viewport,theme,...geometry});
- }console.log('PASS: typography, hierarchy, full content, scrolling and close/focus at '+viewport.width+'x'+viewport.height);}
+ const reader=page.locator('.help-reader');
+ const jump=async id=>{
+  await page.locator('nav [data-jump="'+id+'"]').click();
+  await page.waitForFunction(id=>document.querySelector('.help-side [aria-current]')?.dataset.jump===id,id);
+  await page.waitForFunction(id=>{
+   const el=document.getElementById('guide-'+id),r=el.parentElement;
+   return Math.abs((id==='start'?0:el.offsetTop)-r.scrollTop)<1 || (el===r.lastElementChild&&r.scrollTop+r.clientHeight+1>=r.scrollHeight);
+  },id);
+ };
+ const shot=name=>page.screenshot({path:path.join(out,name+'.png'),animations:'disabled'});
+ await page.locator('#help').click();
+ await jump('hours');
+ const top=await reader.evaluate(n=>n.scrollTop);
+ await page.locator('#dialogClose').click();
+ await page.locator('#help').click();
+ assert.equal(await reader.evaluate(n=>n.scrollTop),top,'reading position restored');
+ await shot('hours');
+ await jump('data');await shot('data');
+ await reader.evaluate(n=>n.scrollTop=document.getElementById('guide-work').offsetTop);
+ await page.waitForSelector('.help-side [aria-current][data-jump="work"]');
+ await page.click('#guide-work [data-jump="keys"]');
+ await page.waitForSelector('.help-side [aria-current][data-jump="keys"]');
+ const query=page.locator('#guide-query');
+ await query.fill('换电脑');
+ assert.equal(await page.locator('.help-match').count(),1);
+ assert.equal(await page.evaluate(()=>[...CSS.highlights.get('guide-match')][0].toString()),'换电脑');
+ await query.press('Enter');
+ await page.waitForSelector('#guide-faq details[open] .help-match');
+ await shot('search');
+ await query.press('Shift+Enter');
+ assert.equal(await page.locator('#guide-data .help-match').count(),1);
+ await query.fill('no_such_topic');
+ assert.equal(await page.locator('.help-results [role=status]').innerText(),'无匹配内容');
+ await page.click('#guide-clear');assert.equal(await query.inputValue(),'');
+ await page.click('#guide-faq details[open] summary');
+ await jump('start');
+ await page.keyboard.press('Escape');
+ await page.waitForFunction(()=>document.activeElement===document.getElementById('help'));
+ for(const viewport of [{width:2560,height:1271},{width:1440,height:960},{width:1000,height:650},{width:760,height:800},{width:390,height:844},{width:320,height:568},{width:844,height:390}]){
+  const mobile=viewport.width<=760;
+  for(const theme of ['light','dark']){
+   await page.setViewportSize(viewport.height<500?{...viewport,height:800}:viewport);
+   await page.evaluate(t=>hw.theme(t),theme);
+   if(mobile){
+    await page.locator('#mobileNav [data-view="more"]').click();
+    await page.locator('#dialogFooter').getByRole('button',{name:'使用说明',exact:true}).click();
+   }else await page.locator('#help').click();
+   if(viewport.height<500)await page.setViewportSize(viewport);
+   await page.waitForFunction(()=>getComputedStyle(document.getElementById('dialog')).transform==='none');
+   await cleanHelp();
+   assert.equal(await page.locator('.help-group').count(),11);
+   assert.equal(await page.locator('.help-side nav button').count(),11);
+   assert.equal(await page.locator('#guide-faq details').count(),14);
+   assert.equal(await page.locator('.help-doc kbd').count(),15);
+   assert.equal(await page.locator('#guide-picker').isVisible(),mobile);
+   assert.equal(await page.locator('.help-side nav').isVisible(),!mobile);
+   const geometry=await reader.evaluate(r=>{
+    const d=document.querySelector('#dialog'),box=d.getBoundingClientRect(),style=s=>getComputedStyle(r.querySelector(s));
+    return {width:box.width,available:document.documentElement.clientWidth,header:d.querySelector('.dialog-header').getBoundingClientRect().top,
+     footer:document.querySelector('#dialogFooter').getBoundingClientRect().bottom,inside:box.left>=0&&box.top>=0&&box.right<=innerWidth+1&&box.bottom<=innerHeight+1,
+     fits:[r,...d.querySelectorAll('.help-doc,.help-group,.help-table,td,th')].every(e=>e.scrollWidth<=e.clientWidth+1),
+     height:r.clientHeight,indent:['ol','ul'].map(s=>style(s).paddingInlineStart),sizes:['h3','h4','li','table'].map(s=>style(s).fontSize),
+     links:[...d.querySelectorAll('[data-jump]')].every(e=>!!document.getElementById('guide-'+e.dataset.jump)),
+     translated:[...d.querySelectorAll('[data-i18n^="manual."]')].every(e=>!!e.textContent.trim())};
+   });
+   assert.ok(geometry.inside&&geometry.fits&&geometry.height>80&&geometry.footer<=viewport.height+1&&geometry.links&&geometry.translated,JSON.stringify({viewport,geometry}));
+   assert.equal(geometry.width,Math.min(1080,viewport.width-(mobile?24:48)));
+   assert.deepEqual(geometry.indent,['24px','20px']);
+   assert.deepEqual(geometry.sizes,['18px','14px','13px','13px']);
+   const suffix=viewport.width+'x'+viewport.height+'-'+theme;
+   await shot('help-'+suffix);
+   if(mobile){
+    await page.selectOption('#guide-picker','hours');
+    await page.waitForSelector('.help-side [aria-current][data-jump="hours"]',{state:'attached'});
+    await query.fill('午休');assert.equal(await page.locator('#guide-hours tr.help-match').count(),1);await shot('clock-'+suffix);await page.click('#guide-clear');
+   }
+   const end=await reader.evaluate(r=>{
+    r.scrollTo({top:r.scrollHeight,behavior:'instant'});
+    return {scrolled:r.scrollTop>0,last:r.lastElementChild.getBoundingClientRect().bottom,footer:document.getElementById('dialogFooter').getBoundingClientRect().top,header:document.querySelector('#dialog .dialog-header').getBoundingClientRect().top};
+   });
+   assert.ok(end.scrolled&&end.last<=end.footer+1);
+   assert.equal(end.header,geometry.header);
+   await page.waitForSelector('.help-side [aria-current][data-jump="faq"]',{state:'attached'});
+   await shot('help-bottom-'+suffix);
+   await reader.evaluate(r=>r.scrollTop=0);
+   await page.locator('#dialogFooter').getByRole('button',{name:'关闭',exact:true}).click();
+   assert.equal(await page.locator('#dialog').isVisible(),false);
+   await page.waitForFunction(mobile=>document.activeElement===document.querySelector(mobile?'#mobileNav [data-view="more"]':'#help'),mobile);
+   measurements.push({viewport,theme,...geometry});
+  }
+  console.log('PASS: navigation, sizing, table layout, scroll and focus at '+viewport.width+'x'+viewport.height);
+ }
  await page.setViewportSize({width:1440,height:960});await page.locator('#help').click();await page.keyboard.press('Escape');assert.equal(await page.locator('#dialog').isVisible(),false);await page.waitForFunction(()=>document.activeElement===document.getElementById('help'));assert.deepEqual(await page.evaluate(async()=>await mt.all()),before,'reading and closing help does not alter persisted fixture data');assert.deepEqual(errors,[]);fs.writeFileSync(path.join(out,'measurements.json'),JSON.stringify(measurements,null,2));console.log('ALL SIDEBAR HELP CHECKS PASSED');
  }finally{await browser.close();}})().catch(e=>{console.error(e);process.exitCode=1;});
