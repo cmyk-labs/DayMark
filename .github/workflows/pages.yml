@@ -40,10 +40,10 @@ jobs:
           set -euo pipefail
           tag=$(gh api "repos/$GITHUB_REPOSITORY/releases/latest" --jq .tag_name)
           [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          # The last unsigned release predates the update feed.
+          # The previous release predates the update feed.
           if [[ "$tag" == v1.1.9 ]]; then exit 0; fi
           mkdir -p "dist-demo/updates/$tag"
-          gh release download "$tag" --dir dist-demo/updates -p latest.json -p latest.sig
+          gh release download "$tag" --dir dist-demo/updates -p latest.json
           gh release download "$tag" --dir "dist-demo/updates/$tag" -p DayMark.html
           cd dist-demo/updates
           test "$(jq -r .version latest.json)" = "$tag"

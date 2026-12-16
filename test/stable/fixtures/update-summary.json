@@ -6,13 +6,13 @@
       "新增年度统计，点击热力图日期可跳转到当天记录。",
       "搜索可组合日期、项目和关键词，未完成的任务可带到今天。",
       "在保存状态中备份、核验数据并按记录恢复。",
-      "支持选择每日检查，确认后安装经过签名验证的新版。"
+      "可开启每日更新检查，确认后自动备份旧程序并安装新版。"
     ],
     "en": [
       "Explore annual trends and jump from the heatmap to a workday.",
       "Combine search filters and carry unfinished tasks into today.",
       "Verify backups and restore individual records from the save menu.",
-      "Opt in to daily checks and approve verified updates."
+      "Choose daily checks and install updates with a backup of the previous app."
     ]
   }
 }

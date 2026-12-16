@@ -1,10 +1,9 @@
 'use strict';
-const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),crypto=require('node:crypto');
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url');
 const P=require('../tools/paths.cjs'),{connectTestBrowser}=require('../tools/test-browser.cjs');
-const {prepare,publicKey}=require('../tools/sign-release.cjs');
-const key=crypto.generateKeyPairSync('ec',{namedCurve:'prime256v1'}).privateKey;
-const pin=publicKey(key),out=P.outputDir(__filename);
+const {prepare}=require('../tools/prepare-release.cjs');
+const out=P.outputDir(__filename);
 const dir=path.join(out,'synthetic'),file=path.join(dir,'DayMark.html');
 fs.mkdirSync(dir,{recursive:true});
 const html=P.readApplication().replace('await bootFiles();',`
@@ -14,8 +13,8 @@ const html=P.readApplication().replace('await bootFiles();',`
 `);
 const oldVersion=html.match(/name="daymark-version" content="(v[\d.]+)"/)[1],next='v99.0.0';
 const notes={'zh-CN':['测试更新'],en:['Synthetic update']};
-const old=prepare(html,oldVersion,notes,key,pin,false);
-const update=prepare(html.replace(oldVersion,next),next,notes,key,pin,false);
+const old=prepare(html,oldVersion,notes,false);
+const update=prepare(html.replace(oldVersion,next),next,notes,false);
 fs.writeFileSync(file,old.bytes);
 const base='https://cmyk-labs.github.io/DayMark/updates/';
 (async()=>{
@@ -24,11 +23,11 @@ const base='https://cmyk-labs.github.io/DayMark/updates/';
   const page=await browser.newPage({viewport:{width:1280,height:850}}),errors=[],requests=[];
   page.setDefaultTimeout(6000);
   page.on('pageerror',err=>{errors.push(err.message);console.error(err.message)});
-  let tamper='latest.sig';
+  let tamper='latest.json',current=update.manifest;
   await page.route('https://**/*',async route=>{
    const url=route.request().url();
    requests.push(url);
-   const name=url.slice(base.length),body={'latest.json':update.manifest,'latest.sig':update.signature,[next+'/DayMark.html']:update.bytes}[name];
+   const name=url.slice(base.length),body={'latest.json':current,[next+'/DayMark.html']:update.bytes}[name];
    if(!url.startsWith(base)||!body)return route.abort();
    const copy=Buffer.from(body);if(tamper===name)copy[0]^=1;
    await route.fulfill({status:200,headers:{'Access-Control-Allow-Origin':'*'},body:copy});
@@ -77,6 +76,23 @@ const base='https://cmyk-labs.github.io/DayMark/updates/';
   for(const setting of ['dirty','locked']){
    await page.evaluate(s=>fixture[s](true),setting);await page.click('#updateInstall');await waitFor('保存记录');await page.evaluate(s=>fixture[s](false),setting);
   }
+  // A release can be withdrawn after its notification has been cached.
+  current=old.manifest;
+  await page.click('#updateInstall');await waitFor('发布信息已变化');
+  await page.click('#updateRetry');await waitFor('最新版本');
+  assert.equal(await page.locator('#updateInstall').count(),0);
+  assert.equal(await page.isVisible('#updateBadge'),false);
+  current=update.manifest;
+  await page.click('#updateCheck');await page.waitForSelector('#updateInstall');
+  current=JSON.stringify({...JSON.parse(update.manifest),requiresMigration:true});
+  await page.click('#updateInstall');await waitFor('发布信息已变化');
+  assert.equal(await page.evaluate(()=>files.size),1);
+  assert.ok(requests.every(url=>url===base+'latest.json'));
+  await page.click('#updateRetry');
+  await page.waitForSelector('#updateInstall',{state:'detached'});
+  assert.equal(await page.locator('#updateDialog a.button').getAttribute('href'),'https://github.com/cmyk-labs/DayMark/releases/download/'+next+'/DayMark.html');
+  current=update.manifest;
+  await page.click('#updateRetry');await page.waitForSelector('#updateInstall');
   tamper=next+'/DayMark.html';
   await page.click('#updateInstall');await waitFor('验证失败');
   assert.equal(await page.evaluate(()=>files.size),1);
@@ -105,16 +121,16 @@ const base='https://cmyk-labs.github.io/DayMark/updates/';
   await isolated.route('https://program.test/**',route=>route.fulfill({contentType:'text/html',body:'<title>Isolated writer</title>'}));
   await isolated.goto('https://program.test/');
   await isolated.addScriptTag({content:fs.readFileSync(require.resolve('../src/worklog-update.js'),'utf8')});
-  const disk=await isolated.evaluate(async({before,after,version,key})=>{
+  const disk=await isolated.evaluate(async({before,after,version})=>{
    const root=await navigator.storage.getDirectory(),file=await root.getFileHandle('DayMark.html',{create:true});
    const stream=await file.createWritable();await stream.write(before);await stream.close();
    const self=before.match(/name="daymark-self" content="([0-9a-f]{64})"/)[1];
-   await DayMarkUpdater.replaceProgram(root,{version,key,self},new TextEncoder().encode(after),()=>{},()=>{});
+   await DayMarkUpdater.replaceProgram(root,{version,self},new TextEncoder().encode(after),()=>{},()=>{});
    const previous=await (await root.getDirectoryHandle('.daymark-updates')).getFileHandle('previous.html');
    return (await (await file.getFile()).text())===after && (await (await previous.getFile()).text())===before;
-  },{before:old.bytes.toString(),after:update.bytes.toString(),version:oldVersion,key:pin});
+  },{before:old.bytes.toString(),after:update.bytes.toString(),version:oldVersion});
   assert.equal(disk,true);
   await isolated.close();
-  console.log('PASS: signed file URL, opt-in, cooldown, tamper, edits, locks, rollback, install, reload');
+  console.log('PASS: packaged file URL, opt-in, cooldown, tamper, edits, locks, rollback, install, reload');
  } finally {await browser.close();fs.unlinkSync(file)}
 })().catch(e=>{console.error(e);process.exitCode=1});

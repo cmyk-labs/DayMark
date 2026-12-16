@@ -1,4 +1,4 @@
-// Distributed inside DayMark.html. Only the release pipeline binds the trusted key.
+// Only the packaged HTML has a nonzero fingerprint. The source checkout stays read-only.
 (() => {
 'use strict';
 const origin = 'https://cmyk-labs.github.io/DayMark/updates/';
@@ -7,8 +7,6 @@ const app = 'DayMark.html', limit = 16 * 1024 * 1024;
 const versionPattern = /^v(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})\.(0|[1-9]\d{0,5})$/;
 const utf8 = new TextEncoder();
 const decode = bytes => new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(bytes);
-const base64 = s => Uint8Array.from(atob(s),ch => ch.charCodeAt(0));
-const algorithm = {name:'ECDSA',hash:'SHA-256'};
 const fail = code => { throw new Error(code); };
 async function hash(bytes) {
  return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
@@ -36,28 +34,28 @@ async function get(path,max) {
   return new Uint8Array(await new Blob(chunks).arrayBuffer());
  } finally {clearTimeout(timeout);}
 }
-async function verifiedManifest(key,bytes,signature) {
- const publicKey=await crypto.subtle.importKey('spki',base64(key),{name:'ECDSA',namedCurve:'P-256'},false,['verify']);
- if(!await crypto.subtle.verify(algorithm,publicKey,signature,bytes))fail('untrusted');
- const m=JSON.parse(decode(bytes));
- if(m.product!=='DayMark'||!versionPattern.test(m.version)||!Number.isSafeInteger(m.size)||m.size<1||m.size>limit||
-    !/^[a-f0-9]{64}$/.test(m.sha256)||typeof m.requiresMigration!=='boolean'||
-    !['zh-CN','en'].every(lang=>Array.isArray(m.notes?.[lang])&&m.notes[lang].every(s=>typeof s==='string')))fail('untrusted');
+function parseManifest(text) {
+ if(typeof text!=='string'||text.length>65536)fail('untrusted');
+ let m;
+ try {m=JSON.parse(text)}catch{fail('untrusted')}
+ if(m?.product!=='DayMark'||typeof m.version!=='string'||!versionPattern.test(m.version)||!Number.isSafeInteger(m.size)||m.size<1||m.size>limit||
+    typeof m.sha256!=='string'||!/^[a-f0-9]{64}$/.test(m.sha256)||typeof m.requiresMigration!=='boolean'||
+    !['zh-CN','en'].every(lang=>Array.isArray(m.notes?.[lang])&&m.notes[lang].length&&m.notes[lang].every(s=>typeof s==='string'&&s.trim()&&s.length<300)))fail('untrusted');
  return m;
 }
-async function validateFile(bytes,version,key,expected) {
+async function latestRelease(){return parseManifest(decode(await get('latest.json',65536)))}
+async function validateFile(bytes,version,expected) {
  // The fingerprint covers the original bytes, with just its own fixed-width field zeroed.
  const text=decode(bytes);
  const match=text.match(/<meta name="daymark-self" content="([0-9a-f]{64})">/);
  if(!match||text.match(/<meta\s+name="daymark-version" content="(v[\d.]+)">/)?.[1]!==version||
-    !text.includes('<meta name="daymark-key" content="'+key+'">')||
     (expected&&expected!==match[1])||
     await hash(utf8.encode(text.replace(match[0],match[0].replace(match[1],'0'.repeat(64)))))!==match[1])fail('modified');
 }
-async function downloadProgram(m,key){
+async function downloadProgram(m){
  const bytes=await get(m.version+'/'+app,m.size);
  if(bytes.length!==m.size||await hash(bytes)!==m.sha256)fail('untrusted');
- await validateFile(bytes,m.version,key);
+ await validateFile(bytes,m.version);
  return bytes;
 }
 async function read(handle){
@@ -73,7 +71,7 @@ async function write(handle,bytes,check=async()=>{},beforeClose=()=>{}){
 async function replaceProgram(root,config,bytes,stillSafe,progress){
  const file=await root.getFileHandle(app);
  const old=await read(file);
- await validateFile(old,config.version,config.key,config.self);
+ await validateFile(old,config.version,config.self);
  const before=await hash(old),after=await hash(bytes);
  progress('backup');
  const dir=await root.getDirectoryHandle('.daymark-updates',{create:true});
@@ -82,7 +80,7 @@ async function replaceProgram(root,config,bytes,stillSafe,progress){
  if(prior.length){
   const v=decode(prior).match(/<meta\s+name="daymark-version" content="(v[\d.]+)">/)?.[1];
   if(!v)fail('modified');
-  await validateFile(prior,v,config.key);
+  await validateFile(prior,v);
  }
  stillSafe();
  const previousDigest=await hash(prior);
@@ -116,8 +114,8 @@ async function replaceProgram(root,config,bytes,stillSafe,progress){
 function mount({locale,programDirectory,canInstall,hold}){
  const doc=document, el=id=>doc.getElementById(id), msg=k=>locale.t('update.'+k);
  const field=k=>doc.querySelector('meta[name="daymark-'+k+'"]')?.content;
- const config={version:field('version'),key:field('key'),self:field('self')};
- const bound=!!config.key&&config.key!=='unbound';
+ const config={version:field('version'),self:field('self')};
+ const packaged=/^[a-f0-9]{64}$/.test(config.self)&&config.self!=='0'.repeat(64);
  const path=location.pathname.split('/').map(part=>decodeURIComponent(part));
  const native=location.protocol==='file:'&&path.at(-1)===app&&typeof showDirectoryPicker==='function'&&!!navigator.locks;
  const pref='daymark:updates:';
@@ -159,7 +157,7 @@ function mount({locale,programDirectory,canInstall,hold}){
    const notes=link(msg('notes'),releases+'tag/'+manifest.version);notes.className='dm-link';panel.append(list,notes);
    if(native||manifest.requiresMigration)panel.append(node('p',msg(manifest.requiresMigration?'migration':'scope'),'field-note'));
   }
-  if(bound&&!installing&&!applied){
+  if(packaged&&!installing&&!applied){
    const label=node('label','','dm-auto'),check=doc.createElement('input');
    check.type='checkbox';check.id='updateAuto';check.checked=readPref('auto')==='on';
    check.onchange=()=>{save('auto',check.checked?'on':'off');if(check.checked)autoCheck();else sequence++;};
@@ -169,16 +167,16 @@ function mount({locale,programDirectory,canInstall,hold}){
    const last=Number(readPref('last'));
    panel.append(node('p',msg('privacy')+(last?' '+msg('last')+new Date(last).toLocaleString(locale.getLanguage()):''),'field-note'));
   }
-  if(!bound)panel.append(node('p',msg('manual'),'field-note'));
+  if(!packaged)panel.append(node('p',msg('manual'),'field-note'));
   if(available&&!native&&!applied&&!manifest.requiresMigration)panel.append(node('p',msg('unsupported'),'field-note'));
   panel.append(state,footer);
   if(applied){footer.append(button(msg('reload'),()=>location.reload(),true));return}
   if(installing)return;
   if(available)footer.append(button(msg('ignore'),()=>{save('ignore',manifest.version);panel.close();refresh()}));
   footer.append(button(msg(available?'defer':'later'),()=>panel.close()));
-  const manual=!bound||!native||manifest?.requiresMigration||['offline','failed','permission','modified','unchanged','backupError','restored'].includes(status);
-  if(manual&&(available||!bound||status==='offline'))footer.append(link(msg('download'),releases+(available?'download/'+manifest.version:'latest/download')+'/'+app));
-  if(bound){
+  const manual=!packaged||!native||manifest?.requiresMigration||['offline','failed','permission','modified','unchanged','backupError','restored'].includes(status);
+  if(manual&&(available||!packaged||status==='offline'))footer.append(link(msg('download'),releases+(available?'download/'+manifest.version:'latest/download')+'/'+app));
+  if(packaged){
    const b=button(msg('check'),()=>checkNow(false),!available);b.id='updateCheck';b.disabled=checking;if(!available)footer.append(b);
    if(available&&native&&!manifest.requiresMigration){
     const install=button(msg('install'),installNow,true);install.id='updateInstall';install.disabled=checking;footer.append(install);
@@ -193,37 +191,33 @@ function mount({locale,programDirectory,canInstall,hold}){
  window.addEventListener('beforeunload',e=>{if(installing){e.preventDefault();e.returnValue=''}});
  locale.subscribe(refresh);
  async function checkNow(silent){
-  if(checking||installing||applied||!bound)return;
+  if(checking||installing||applied||!packaged)return;
   const id=++sequence;
   checking=true;save('attempt',Date.now());
   status='checking';refresh();
   try{
-   const [json,sig]=await Promise.all([get('latest.json',65536),get('latest.sig',64)]);
-   const next=await verifiedManifest(config.key,json,sig);
+   const next=await latestRelease();
    if(id!==sequence)return;
-   if(manifest&&newer(manifest.version,next.version))fail('untrusted');
-   save('cache',JSON.stringify([decode(json),btoa(String.fromCharCode(...sig))]));
+   // A withdrawn release supersedes cached notices. Installation still requires a newer version.
+   save('cache',JSON.stringify(next));
    manifest=next;save('last',Date.now());status=newer(next.version,config.version)?'':'current';
   } catch(e){status=silent?'':e.message==='untrusted'?'untrusted':'offline';}
   finally{checking=false;if(id!==sequence)status='';refresh();}
  }
- // A notification should survive a reload during the daily cooldown. Never trust
- // browser storage alone, even for the version or release notes.
- async function restoreNotice(){
+ // Cached notes are for display only. Fetch the current release again before installing.
+ function restoreNotice(){
   try{
-   const [text,sig]=JSON.parse(readPref('cache'));
-   if(typeof text!=='string'||text.length>65536||typeof sig!=='string'||sig.length>100)return;
-   const cached=await verifiedManifest(config.key,utf8.encode(text),base64(sig));
+   const cached=parseManifest(readPref('cache'));
    if(!manifest&&!checking&&newer(cached.version,config.version)){manifest=cached;refresh()}
   }catch{} // Missing, expired or invalid local entry.
  }
  function autoCheck(){
-  if(!bound||readPref('auto')!=='on'||doc.hidden)return;
+  if(!packaged||readPref('auto')!=='on'||doc.hidden)return;
   const elapsed=Date.now()-Number(readPref('attempt'));
   if(elapsed>=86400000||elapsed<0)void checkNow(true);
  }
  async function installNow(){
-  if(!native||!bound||!manifest||checking||installing||applied||manifest.requiresMigration||!newer(manifest.version,config.version))return;
+  if(!native||!packaged||!manifest||checking||installing||applied||manifest.requiresMigration||!newer(manifest.version,config.version))return;
   const candidate=manifest;
   const safe=()=>{if(!canInstall())fail('busy')};
   const progress=key=>{status=key;refresh()};
@@ -236,7 +230,9 @@ function mount({locale,programDirectory,canInstall,hold}){
    }else if(await root.requestPermission({mode:'readwrite'})!=='granted')fail('permission');
    if(!root.name||root.name!==path.at(-2)||['daymark-data','工作记录系统'].includes(root.name))fail('modified');
    progress('downloading');
-   const bytes=await downloadProgram(candidate,config.key);
+   const latest=await latestRelease();
+   if(latest.version!==candidate.version||latest.sha256!==candidate.sha256||latest.size!==candidate.size||latest.requiresMigration)fail('changed');
+   const bytes=await downloadProgram(latest);
    await navigator.locks.request('daymark-program-update',{ifAvailable:true},async lock=>{
     if(!lock)fail('busy');
     safe();
@@ -245,10 +241,10 @@ function mount({locale,programDirectory,canInstall,hold}){
     finally{if(!applied)release();}
    });
   }catch(e){
-   status=e.name==='AbortError'?'cancelled':['modified','busy','untrusted','backupError','restored','recover','unchanged','permission'].includes(e.message)?e.message:'failed';
+   status=e.name==='AbortError'?'cancelled':['modified','busy','changed','untrusted','backupError','restored','recover','unchanged','permission'].includes(e.message)?e.message:'failed';
   }finally{installing=false;refresh()}
  }
- if(bound){
+ if(packaged){
   if(!readPref('auto')){
    const prompt=node('div','','dm-opt-in');
    prompt.append(node('span',msg('ask')),button(msg('no'),()=>choose(false)),button(msg('enable'),()=>choose(true),true));
@@ -256,12 +252,12 @@ function mount({locale,programDirectory,canInstall,hold}){
    el('main').prepend(prompt);
    locale.subscribe(()=>{if(prompt.isConnected){const [text,no,yes]=prompt.children;text.textContent=msg('ask');no.textContent=msg('no');yes.textContent=msg('enable')}});
   }
-  void restoreNotice();autoCheck();setInterval(autoCheck,3600000);doc.addEventListener('visibilitychange',autoCheck);
+  restoreNotice();autoCheck();setInterval(autoCheck,3600000);doc.addEventListener('visibilitychange',autoCheck);
  }
  return {about(){
   const b=button('',show);b.id='updateAbout';
   el('dialog').querySelector('.dialog-header').prepend(b);refresh();
  }};
 }
-globalThis.DayMarkUpdater=Object.freeze({mount,verifiedManifest,replaceProgram,newer,validateFile,downloadProgram});
+globalThis.DayMarkUpdater=Object.freeze({mount,parseManifest,replaceProgram,newer,validateFile,downloadProgram});
 })();

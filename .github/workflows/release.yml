@@ -10,7 +10,6 @@ permissions:
 
 jobs:
   release:
-    environment: daymark-release
     permissions:
       contents: write
     name: Verify & Publish DayMark.html Release
@@ -38,13 +37,11 @@ jobs:
           npm run check:docs
           npm test -- offline
 
-      - name: Prepare the signed single-file release
+      - name: Prepare the single-file release and update metadata
         env:
           RELEASE_TAG: ${{ github.ref_name }}
-          DAYMARK_UPDATE_SIGNING_KEY: ${{ secrets.DAYMARK_UPDATE_SIGNING_KEY }}
-          DAYMARK_UPDATE_PUBLIC_KEY: ${{ vars.DAYMARK_UPDATE_PUBLIC_KEY }}
         run: |
-          node test/stable/tools/sign-release.cjs
+          node test/stable/tools/prepare-release.cjs
           cd test/temp/release
           sha256sum --check SHA256SUMS.txt
 
@@ -59,7 +56,6 @@ jobs:
             test/temp/release/DayMark.html
             test/temp/release/SHA256SUMS.txt
             test/temp/release/latest.json
-            test/temp/release/latest.sig
 
   deploy:
     needs: release
