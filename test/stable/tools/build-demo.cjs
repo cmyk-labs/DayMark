@@ -67,7 +67,7 @@ const demoBootstrap = `
     async requestPermission() { return 'granted'; }
     async getFile() {
       const text = this.text;
-      return { size: new Blob([text]).size, lastModified: Date.now(), text: async () => text };
+      return { arrayBuffer: async () => new TextEncoder().encode(text).buffer, size: new Blob([text]).size, lastModified: Date.now(), text: async () => text };
     }
     async createWritable(options) {
       if (this.writer && options?.mode === 'exclusive') throw new DOMException('busy', 'NoModificationAllowedError');

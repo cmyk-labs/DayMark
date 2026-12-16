@@ -94,6 +94,7 @@ node test/stable/regression/reliability-regression.cjs
 | 顶部与侧栏布局、标题栏、使用说明与关于弹窗 | `fixed-layout`、`work-table-layout`、`header-tools-order`、`page-heading`、`archive-toggle`、`sidebar-help`、`sidebar-language-layout`、`about-brand`、`about-effects`、`about-streak-restart`、`brand-assets` |
 | 多语言词典、原位切换、布局无溢出与导出冻结 | `i18n-core`、`i18n-api`、`i18n-export`、`i18n-export-content`、`i18n-async-export`、`rich-i18n`、`bilingual-ui`、`bilingual-layout` |
 | 目录初始化、旧布局兼容、只读审计与围栏模型 | `connection`、`english-root`、`file-entry`、`storage-layout-migration`、`storage-tools`、`storage-audit`、`layout-graph`、`cutover-model`、`cutover-bytes`、`cutover-fence`、`cutover-client` |
+| 工作助手、筛选导出、汇总编辑保护、历史局部恢复、备份验证 | `assistant`（合成内存目录，模拟剪贴板失败） |
 | 构建／测试入口解析与文档边界 | `test-layout`、`test-source`、`chrome-reuse`、`docs` |
 
 测试主程序默认由 `test/stable/tools/paths.cjs` 唯一定位根目录 `DayMark.html`；验证未发布的候选副本时通过 `WORKLOG_TEST_SOURCE` 指向候选路径。注意：脚本合成的 `CompositionEvent` 仅验证输入法事件保护分支，不等同于操作系统真实输入法候选窗体验；内存句柄与临时 OPFS 测试也不等同于物理磁盘断电恢复。

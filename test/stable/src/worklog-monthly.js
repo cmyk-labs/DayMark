@@ -154,6 +154,17 @@ class Store{
   if(json(directories.sort())!==json(latestDirectories.sort())||json(latest.sort((a,b)=>a.path.localeCompare(b.path)))!==json(files.map(({path,sha256})=>({path,sha256})).sort((a,b)=>a.path.localeCompare(b.path))))throw fail(storageText('storage.inventoryChanged',"迁移清单在读取期间发生变化"),'CONFLICT');
   return {version:1,datasetId:this.manifest.datasetId,revision:this.manifest.revision,sourceLayout:this.layout.id,targetLayout:destination.id,headSha256:await digest(this.text),directories:directories.map(path=>({path,targetPath:mapPath(path+'/').slice(0,-1)})),files:files.map(file=>({...file,targetPath:mapPath(file.path)})),canCommit:false,blockers:['PAGE_WRITE_AUTHORITY','OLD_TAB_AND_EXTERNAL_WRITER_FENCE','ATOMIC_ROOT_BINDING_CUTOVER','REHASH_INDEX_AND_HISTORY_REFERENCES']};
  }
+ async readSnapshot(version,{current=false}={}){
+  await this.assertHead();
+  const v=current?{manifest:this.manifest}:(await this.history()).find(s=>s.name===version.name);
+  if(!v||json(v.manifest)!==json(version.manifest))throw fail(storageText('storage.invalidSnapshot',"历史快照无效"));
+  const s=validateRoot(v.manifest);
+  const index=validateIndex(await get(this.dir,s.index),s.datasetId),config=await get(this.dir,s.config);
+  this.hooks.validateConfig(config);
+  if(!s.months||Object.keys(s.months).length!==Object.keys(index.months).length||Object.entries(index.months).some(([m,item])=>json(s.months[m])!==json(item.file)))throw fail(storageText('storage.monthInventoryDiffers',"清单月份目录不一致"));
+  const reader=new Store(this.dir,s,index,config,json(s),this.hooks,this.layout);
+  const result=await reader.load(reader.months());await this.assertHead();return result;
+ }
  async restore(version){validateRoot(version.manifest);if(version.manifest.datasetId!==this.manifest.datasetId)throw fail(storageText('storage.theHistoricalVersionBelongsToAnotherDataset',"历史版本属于另一份数据"));const candidate=version.manifest,index=validateIndex(await get(this.dir,candidate.index),candidate.datasetId),config=await get(this.dir,candidate.config);this.hooks.validateConfig(config);const check=new Store(this.dir,candidate,index,config,json(candidate),this.hooks,this.layout);for(const m of check.months())await check.load([m]);const next={...candidate,revision:this.manifest.revision+1,updatedAt:new Date().toISOString()};next.metadata={...next.metadata,revision:next.revision,commitId:C.uid(),updatedAt:next.updatedAt};const ledger=mergeUpdateLedgers([this.manifest,candidate,...(await this.history()).map(v=>v.manifest)]);if(Object.keys(ledger).length)next.metadata.externalUpdates=ledger;const text=json(next);await writeAtomic(await fileAt(this.dir,this.layout.manifest),text,this.text,async()=>{await this.assertHead();await this.snapshot('restore');await this.assertHead();});this.manifest=next;this.index=index;this.config=config;this.text=text;this.cache.clear();}
  static async migrate(dir,bundle,hooks,{progress,beforeCommit,layout:layoutId='legacy'}={}){
   const layout=layoutOf(layoutId);await assertLayoutDirectories(dir,layout);
