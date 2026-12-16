@@ -1,48 +1,48 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><meta charset="UTF-8"><meta name="daymark-version" content="v1.3.0"><meta name="daymark-release-date" content="2026-12-16"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title data-i18n="shell.appName">DayMark</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='3' y1='2' x2='29' y2='30' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%235b90f6'/%3E%3Cstop offset='1' stop-color='%232a59d6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M10.5 7.5h7.6l4.4 4.4v11.6a1.5 1.5 0 0 1-1.5 1.5H10.5A1.5 1.5 0 0 1 9 23.5V9a1.5 1.5 0 0 1 1.5-1.5Z' fill='%23fff'/%3E%3Cpath d='M18.1 7.5v3.4a1 1 0 0 0 1 1h3.4Z' fill='%23c4d7ff'/%3E%3Cpath d='m12.4 17.7 2.5 2.5 4.8-4.9' fill='none' stroke='%232a59d6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"><script>try{const t=localStorage.getItem('work-journal:theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch{}</script><style>
+<head><meta charset="UTF-8"><meta name="daymark-version" content="v1.4.0"><meta name="daymark-release-date" content="2026-12-16"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title data-i18n="shell.appName">DayMark</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='3' y1='2' x2='29' y2='30' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%235b90f6'/%3E%3Cstop offset='1' stop-color='%232a59d6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M10.5 7.5h7.6l4.4 4.4v11.6a1.5 1.5 0 0 1-1.5 1.5H10.5A1.5 1.5 0 0 1 9 23.5V9a1.5 1.5 0 0 1 1.5-1.5Z' fill='%23fff'/%3E%3Cpath d='M18.1 7.5v3.4a1 1 0 0 0 1 1h3.4Z' fill='%23c4d7ff'/%3E%3Cpath d='m12.4 17.7 2.5 2.5 4.8-4.9' fill='none' stroke='%232a59d6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"><script>try{const t=localStorage.getItem('work-journal:theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch{}</script><style>
 /* ===== Design tokens ===== */
 :root,:root[data-theme="light"]{
   color-scheme:light;
-  --bg:#f5f6f8;--surface:#ffffff;--surface-2:#f8f9fb;--surface-3:#eff1f4;--sidebar-bg:#ffffff;
-  --border:#e5e7eb;--border-strong:#d2d7df;--grid:#eef0f3;
-  --text:#252a34;--text-2:#515965;--text-3:#717986;--text-4:#848c98;
-  --primary:#397cf6;--primary-solid:#2869e8;--primary-hover:#205bd0;--primary-soft:#edf4ff;--primary-soft-2:#dceaff;--primary-ink:#2864cf;--on-primary:#fff;
+  --bg:#f6f7f9;--surface:#fff;--surface-2:#f7f8fa;--surface-3:#edf0f4;--sidebar-bg:#fff;--floating:#fff;
+  --border:#e3e7ed;--border-strong:#d4dae2;--grid:#e9edf2;
+  --text:#202630;--text-2:#495363;--text-3:#626e80;--text-4:#7a8594;
+  --primary:#4079ee;--primary-solid:#2463dc;--primary-hover:#205bd0;--primary-soft:#edf3ff;--primary-soft-2:#dceaff;--primary-ink:#215cc6;--on-primary:#fff;
   --purple:#9270e8;--purple-soft:#f1ebff;--purple-ink:#7250b7;--mint:#36a98b;--mint-soft:#e7f7f1;--mint-ink:#207d65;--coral:#ed8b75;--coral-soft:#fff0eb;
   --hours-total-bg:#f2f7ff;--hours-total-border:#e2ebfc;--hours-ot-bg:#f8f9fb;--hours-ot-border:#e5e7eb;
   --ring:rgba(76,125,240,.23);--sel-bg:#eaf0ff;--sel-line:#4c7df0;--hover-bg:#f2f6ff;
-  --today-bg:#fffcf8;--today-date-bg:#fffcf8;--today-header-bg:#fffaf3;--today-line:#ff963f;--today-ink:#a84c10;--today-tag:#ffead6;
-  --rest-bg:#f8f9fa;--rest-date-bg:#f2f3f5;--rest-hover:#eef0f3;--rest-tag-bg:#fff0ed;--rest-tag-ink:#a85145;--overtime-bg:#f1ebff;--overtime-ink:#7250b7;--leave-bg:#fff2e5;--leave-ink:#a7671d;--vacation-bg:#e7f7f1;--vacation-ink:#207d65;
+  --today-bg:#fffdfa;--today-date-bg:#fffcf8;--today-header-bg:#ffffff;--today-line:#ff963f;--today-ink:#a84c10;--today-tag:#ffead6;
+  --rest-bg:#f8f9fa;--rest-date-bg:#f6f7f9;--rest-hover:#eef0f3;--rest-tag-bg:#fff0ed;--rest-tag-ink:#a85145;--overtime-bg:#f1ebff;--overtime-ink:#7250b7;--leave-bg:#fff2e5;--leave-ink:#a7671d;--vacation-bg:#e7f7f1;--vacation-ink:#207d65;
   --success:#27835d;--warning:#c18323;--warning-ink:#946019;--warning-bg:#fff6e5;--warning-border:#efdaad;
   --danger:#d45059;--danger-ink:#b63646;--danger-bg:#fff0f1;--danger-border:#f2cdd2;
   --mark-bg:#ffe8a3;--mark-ink:#654619;--toast-bg:#29364d;--toast-ink:#f8faff;
-  --shadow-sm:0 2px 4px rgba(57,77,123,.025),0 6px 22px rgba(57,77,123,.04);
+  --shadow-sm:0 2px 6px #172b4d0a;
   --shadow-md:0 16px 48px -12px rgba(48,65,110,.22),0 3px 10px rgba(48,65,110,.06);
   --backdrop:rgba(37,49,76,.28);
-  --chip-s:65%;--chip-l:95%;--chip-bd:88%;--chip-ts:48%;--chip-tl:37%;
+  --chip-s:52%;--chip-l:95%;--chip-bd:93%;--chip-ts:48%;--chip-tl:32%;
   --select-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
 }
 @media screen{:root[data-theme="dark"]{
   color-scheme:dark;
-  --bg:#17191e;--surface:#202329;--surface-2:#262a32;--surface-3:#30353e;--sidebar-bg:#1c1f25;
-  --border:#343943;--border-strong:#4b5360;--grid:#30353e;
-  --text:#edf0f5;--text-2:#c2c7d0;--text-3:#a1a9b6;--text-4:#8a93a1;
-  --primary:#85acff;--primary-solid:#426ed6;--primary-hover:#527ee2;--primary-soft:#26385b;--primary-soft-2:#304772;--primary-ink:#acc8ff;--on-primary:#fff;
+  --bg:#161719;--surface:#1e2023;--surface-2:#24272b;--surface-3:#2e3238;--sidebar-bg:#1b1c1f;--floating:#26282c;
+  --border:#30343a;--border-strong:#474d56;--grid:#2e3238;
+  --text:#e8e9eb;--text-2:#c0c5ce;--text-3:#a1a8b4;--text-4:#9099a9;
+  --primary:#719eff;--primary-solid:#325fca;--primary-hover:#3967d4;--primary-soft:#25334e;--primary-soft-2:#304772;--primary-ink:#a6c4ff;--on-primary:#fff;
   --purple:#b79af4;--purple-soft:#332a4f;--purple-ink:#ccb7fa;--mint:#68d2b2;--mint-soft:#203e3e;--mint-ink:#89dfc3;--coral:#efa38e;--coral-soft:#443239;
   --hours-total-bg:#253246;--hours-total-border:#344662;--hours-ot-bg:#262a32;--hours-ot-border:#343943;
   --ring:rgba(133,172,255,.3);--sel-bg:#2a3c60;--sel-line:#85acff;--hover-bg:#25334e;
-  --today-bg:#252628;--today-date-bg:#252628;--today-header-bg:#292723;--today-line:#ffac65;--today-ink:#ffb97e;--today-tag:#483326;
-  --rest-bg:#23262c;--rest-date-bg:#282c33;--rest-hover:#30353e;--rest-tag-bg:#443039;--rest-tag-ink:#f1b4a8;--overtime-bg:#332a4f;--overtime-ink:#ccb7fa;--leave-bg:#443526;--leave-ink:#f1c48e;--vacation-bg:#203e3e;--vacation-ink:#89dfc3;
+  --today-bg:#242321;--today-date-bg:#252628;--today-header-bg:#1e2023;--today-line:#ffac65;--today-ink:#ffb97e;--today-tag:#483326;
+  --rest-bg:#212327;--rest-date-bg:#222428;--rest-hover:#30353e;--rest-tag-bg:#443039;--rest-tag-ink:#f1b4a8;--overtime-bg:#332a4f;--overtime-ink:#ccb7fa;--leave-bg:#443526;--leave-ink:#f1c48e;--vacation-bg:#203e3e;--vacation-ink:#89dfc3;
   --success:#68d2a8;--warning:#e6b363;--warning-ink:#efcb93;--warning-bg:#3b3229;--warning-border:#64503a;
   --danger:#f18e9b;--danger-ink:#ffb2bf;--danger-bg:#432b3a;--danger-border:#664052;
   --mark-bg:#695322;--mark-ink:#fff0c3;--toast-bg:#e9eef8;--toast-ink:#1b2539;
   --shadow-sm:0 3px 14px rgba(5,10,23,.12);
   --shadow-md:0 18px 50px -12px rgba(3,7,20,.55),0 3px 10px rgba(3,7,20,.2);
   --backdrop:rgba(7,12,26,.58);
-  --chip-s:35%;--chip-l:25%;--chip-bd:34%;--chip-ts:65%;--chip-tl:81%;
+  --chip-s:26%;--chip-l:22%;--chip-bd:26%;--chip-ts:58%;--chip-tl:80%;
   --select-arrow:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238f9bab' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E");
 }}
-:root{--radius:14px;--sidebar:var(--preferred-sidebar,248px);--font:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+:root{--radius:12px;--control-radius:8px;--reading:15px;--leading:1.8;--ease:.12s ease-out;--sidebar:var(--preferred-sidebar,248px);--font:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",system-ui,sans-serif}
 
 /* ===== Base ===== */
 *{box-sizing:border-box}
@@ -63,16 +63,16 @@ svg{display:block}
 kbd{display:inline-block;min-width:20px;padding:0 5px;border:1px solid var(--border);border-bottom-width:2px;border-radius:5px;background:var(--surface-2);color:var(--text-2);font:600 11px/17px var(--font);text-align:center;white-space:nowrap}
 input:focus,select:focus,textarea:focus{outline:none;box-shadow:none}
 @keyframes rise{from{opacity:0;transform:translate(-50%,8px)}}
-@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.985)}}
+@keyframes pop{from{opacity:0;transform:translateY(4px) scale(.99)}}
 
 /* ===== Buttons ===== */
-.button{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 13px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text-2);font-size:13px;font-weight:500;white-space:nowrap;height:36px;border-radius:10px;border-color:var(--border-strong);transition:background-color .16s,border-color .16s,color .16s,transform .12s,box-shadow .16s}
+.button{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 13px;border:1px solid var(--border-strong);background:var(--surface);color:var(--text-2);font-size:13px;font-weight:500;white-space:nowrap;height:36px;border-radius:var(--control-radius);transition:background-color var(--ease),border-color var(--ease),color var(--ease),transform .08s}
 .button .ui-icon{color:var(--text-3)}
 .button:hover:not(:disabled){background:var(--surface-2);border-color:var(--text-4);color:var(--text)}
 .button:active:not(:disabled){background:var(--surface-3);transform:translateY(1px)}
 .button:disabled{color:var(--text-4);border-color:var(--border)}
 .button:disabled .ui-icon{color:var(--text-4)}
-.button.primary{background:var(--primary-solid);border-color:var(--primary-solid);color:var(--on-primary);box-shadow:0 3px 8px color-mix(in srgb,var(--primary) 20%,transparent)}
+.button.primary{background:var(--primary-solid);border-color:var(--primary-solid);color:var(--on-primary)}
 .button.primary .ui-icon{color:currentColor}
 .button.primary:hover:not(:disabled){background:var(--primary-hover);border-color:var(--primary-hover);color:var(--on-primary)}
 .button.primary:disabled{background:var(--surface-3);border-color:var(--border);color:var(--text-4);box-shadow:none}
@@ -80,7 +80,7 @@ input:focus,select:focus,textarea:focus{outline:none;box-shadow:none}
 .button.danger:hover:not(:disabled){background:var(--danger-bg);border-color:var(--danger);color:var(--danger-ink)}
 .button.danger:disabled{color:var(--text-4);border-color:var(--border);background:var(--surface-2)}
 .button.icon-only{padding:0;width:36px}
-.icon-button{display:inline-grid;place-items:center;width:30px;height:30px;color:var(--text-3);transition:background-color .15s,color .15s;border-radius:9px}
+.icon-button{display:inline-grid;place-items:center;width:30px;height:30px;color:var(--text-3);transition:background-color .15s,color .15s;border-radius:var(--control-radius)}
 .icon-button .ui-icon{width:18px;height:18px}
 .icon-button:hover:not(:disabled){background:var(--surface-3);color:var(--text)}
 .icon-button:disabled{opacity:.4}
@@ -97,7 +97,7 @@ input:focus,select:focus,textarea:focus{outline:none;box-shadow:none}
 .sidebar-width-reset:hover::after,.sidebar-width-reset:focus-visible::after{visibility:visible}
 .brand{display:flex;align-items:center;padding:0 20px;flex-shrink:0;color:var(--text);font-weight:700;height:76px;gap:10px;font-size:18px;letter-spacing:.01em}
 .brand-mark svg{filter:drop-shadow(0 2px 4px rgba(42,90,214,.25));width:34px;height:34px}
-.side-today{display:flex;align-items:center;flex-shrink:0;color:var(--text);font-weight:600;text-align:left;transition:border-color .15s,background-color .15s;height:46px;margin:0 12px 8px;padding:0 12px;border:1px solid transparent;border-radius:12px;background:transparent;box-shadow:none;font-size:14px;gap:11px}
+.side-today{display:flex;align-items:center;flex-shrink:0;color:var(--text);font-weight:600;text-align:left;transition:border-color .15s,background-color .15s;height:46px;margin:0 12px 5px;padding:0 12px;border:1px solid transparent;border-radius:var(--control-radius);background:transparent;box-shadow:none;font-size:14px;gap:11px}
 .side-today .ui-icon{color:var(--text-3);width:18px;height:18px}
 .side-today small{margin-left:auto;font-size:12px;font-weight:400;color:var(--text-3);font-variant-numeric:tabular-nums}
 .side-today:hover{border-color:transparent;background:var(--surface-3)}
@@ -154,7 +154,7 @@ input:focus,select:focus,textarea:focus{outline:none;box-shadow:none}
 .workspace{margin-left:var(--sidebar)}
 #main{margin:0 auto;padding:0 30px 72px;max-width:1600px}
 .page-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:84px;padding-top:0}
-.heading-main{display:flex;align-items:center;gap:12px;min-width:0;flex-wrap:wrap}
+.heading-main{display:flex;align-items:center;gap:8px 12px;min-width:0;flex-wrap:wrap}
 .period-nav{display:flex;align-items:center;flex-shrink:0}
 #periodTitle{min-width:0;text-align:left}
 #periodRange{padding:0 4px;font-size:15px;font-weight:500;color:var(--text-2);white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -172,13 +172,12 @@ body.is-hours #headerSupportTools{display:flex}
 @media(min-width:761px){body:is(.is-hours,.is-projects) .heading-actions{column-gap:18px}}
 body.is-hours .hours-head-tools{display:flex}
 body.is-hours .toolbar-wrap,body.is-hours #headingSub{display:none!important}
-body.is-hours #main{max-width:1160px}
+body.is-hours #main{max-width:1320px}
 body.is-hours .page-heading{min-height:80px}
-body.is-hours .save-status{min-width:132px;padding:0 14px 0 12px;border-color:var(--border);background:var(--surface);font-size:12.5px}
 body.is-hours .heading-actions{flex-wrap:wrap;justify-content:flex-end}
 .date-jump{position:relative}
 .date-jump input{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none;border:0;padding:0}
-.save-status{display:inline-flex;align-items:center;gap:8px;min-width:132px;height:34px;padding:0 14px 0 12px;border:1px solid var(--border);border-radius:17px;background:var(--surface);font-size:12.5px;color:var(--text-2);white-space:nowrap;transition:border-color .15s,background-color .15s}
+.save-status{display:inline-flex;align-items:center;gap:8px;min-width:0;height:34px;padding:0 12px;border:1px solid var(--border);border-radius:17px;background:var(--surface);font-size:13px;color:var(--text-2);white-space:nowrap;transition:border-color .15s,background-color .15s}
 button.save-status:hover{border-color:var(--border-strong);background:var(--surface-2)}
 .status-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;background:var(--success);box-shadow:0 0 0 3px color-mix(in srgb,var(--success) 18%,transparent)}
 .save-status.pending .status-dot{background:var(--text-4);box-shadow:0 0 0 3px color-mix(in srgb,var(--text-4) 20%,transparent)}
@@ -194,7 +193,7 @@ button.save-status:hover{border-color:var(--border-strong);background:var(--surf
 .close-notice{display:grid;place-items:center;width:26px;height:26px;border-radius:6px;flex-shrink:0}
 .close-notice:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
 .toolbar-wrap{position:sticky;top:0;z-index:15;background:var(--bg);padding:0 0 14px;container:record-toolbar / inline-size}
-.toolbar{display:flex;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);padding:9px;gap:8px}
+.toolbar{display:flex;align-items:center;padding:9px;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm)}
 .record-actions,.record-filters{display:flex;align-items:center;gap:8px;min-width:0}.record-actions{flex-shrink:0}.record-filters{flex:1;margin-left:auto;justify-content:flex-end}
 .record-filters .search-wrap{min-width:140px}.record-filters select{min-width:0}.record-filters #manageProjects{flex-shrink:0}
 @container record-toolbar (max-width:980px){.toolbar{flex-wrap:wrap}.record-actions,.record-filters{width:100%}.record-filters{flex-basis:100%;margin-left:0}.record-filters .search-wrap{max-width:none;margin-left:0}}
@@ -202,19 +201,20 @@ button.save-status:hover{border-color:var(--border-strong);background:var(--surf
 .toolbar-divider{width:1px;height:20px;margin:0 4px;background:var(--border);flex-shrink:0}
 .search-wrap{position:relative;flex:1;min-width:180px;max-width:320px;margin-left:auto}
 .search-wrap>.ui-icon{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text-4);pointer-events:none}
-.search-wrap input{width:100%;padding:0 34px 0 32px;border:1px solid var(--border-strong);font-size:13px;transition:border-color .15s,box-shadow .15s;height:36px;border-radius:10px;background:var(--surface-2)}
+.search-wrap input{width:100%;text-overflow:ellipsis;padding:0 34px 0 32px;border:1px solid var(--border-strong);font-size:13px;transition:border-color .15s,box-shadow .15s;height:36px;border-radius:var(--control-radius);background:var(--surface)}
 .search-wrap input::placeholder{color:var(--text-4)}
 .search-wrap kbd{position:absolute;right:8px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--text-4)}
 .search-wrap input:focus+kbd,.search-wrap input:not(:placeholder-shown)+kbd{display:none}
-.toolbar select{max-width:200px;padding:0 30px 0 11px;border:1px solid var(--border-strong);background:var(--surface) var(--select-arrow) no-repeat right 9px center/15px;appearance:none;font-size:13px;color:var(--text-2);cursor:pointer;transition:border-color .15s,box-shadow .15s;height:36px;border-radius:10px}
+.toolbar select{max-width:200px;padding:0 30px 0 11px;border:1px solid var(--border-strong);background:var(--surface) var(--select-arrow) no-repeat right 9px center/15px;appearance:none;font-size:13px;color:var(--text-2);cursor:pointer;transition:border-color .15s,box-shadow .15s;height:36px;border-radius:var(--control-radius)}
 .toolbar select:hover,.search-wrap input:hover{border-color:var(--text-4)}
 .viewbar{display:flex;align-items:center;gap:12px;min-height:32px;margin:-2px 0 10px;font-size:13px;color:var(--text-3)}
 #viewDescription:empty{display:none}
-.tip{display:flex;align-items:center;gap:8px;color:var(--primary-ink);font-size:12.5px;border-radius:9px;padding:6px 10px;background:color-mix(in srgb,var(--primary-soft) 65%,var(--surface))}
+.tip{display:flex;align-items:center;gap:8px;color:var(--text-3);font-size:13px;padding:4px 0}
+.tip .ui-icon{color:var(--text-3)}
 .tip .text-button{margin-left:6px;font-size:12.5px}
 
 /* ===== Month cards & grid ===== */
-.month-card{margin-bottom:14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:clip;scroll-margin-top:72px}
+.month-card{margin-bottom:14px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:clip;scroll-margin-top:72px}
 .month-heading{display:flex;align-items:center;gap:10px;width:100%;height:50px;padding:0 16px 0 18px;background:var(--surface);text-align:left;transition:background-color .15s}
 .month-heading:hover{background:var(--surface-2)}
 .month-card.expanded .month-heading{border-bottom:1px solid var(--border)}
@@ -228,16 +228,16 @@ button.save-status:hover{border-color:var(--border-strong);background:var(--surf
 .log-table{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0}
 .log-table:not(.hours-table) col.date-col{width:clamp(132px,14cqw,180px)}
 .log-table col.project-col{width:clamp(140px,18cqw,240px)}
-.log-table th{position:sticky;top:var(--toolbar-height,58px);z-index:10;padding:0 16px;background:var(--surface-2);border-bottom:1px solid var(--border);text-align:left;font-size:12.5px;font-weight:600;color:var(--text-3);height:44px;letter-spacing:.025em;border-right:0}
+.log-table th{position:sticky;top:var(--toolbar-height,58px);z-index:10;padding:0 16px;background:var(--surface-2);border-bottom:1px solid var(--border);text-align:left;font-size:13px;font-weight:600;color:var(--text-2);height:40px;letter-spacing:.025em;border-right:0}
 .log-table th:last-child{border-right:0}
-.log-table td{border-bottom:1px solid var(--grid);vertical-align:top;border-right:1px solid color-mix(in srgb,var(--grid) 65%,transparent)}
+.log-table td{border-bottom:1px solid var(--grid);vertical-align:top;border-right:1px solid color-mix(in srgb,var(--grid) 23%,transparent)}
 .log-table td[data-col="project"]{border-right:0}
 .log-table td.edge-bottom{border-bottom:0}
-.date-cell{user-select:none;padding:12px 16px;background:color-mix(in srgb,var(--surface-2) 65%,var(--surface))}
+.date-cell{user-select:none;padding:12px 16px;background:var(--surface)}
 .date-main{display:flex;flex-wrap:wrap;align-items:center;gap:2px 6px;min-height:24px;white-space:nowrap}
 .date-main>*{flex-shrink:0}
-.day-number{min-width:20px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;font-size:16px}
-.day-week{font-size:12px;color:var(--text-3)}
+.day-number{min-width:20px;font-weight:700;color:var(--text);font-variant-numeric:tabular-nums;font-size:19px;line-height:24px;letter-spacing:-.025em}
+.day-week{font-size:13px;color:var(--text-3)}
 .today-tag{background:var(--today-tag);font-weight:600;line-height:18px;border-radius:6px;padding:1px 7px;font-size:11.5px;color:var(--today-ink)}
 /* A shared date cell is presentation only; every record keeps its own editable cells. */
 .log-table .multi-record .date-cell{padding-top:12px;padding-bottom:12px}
@@ -267,14 +267,14 @@ button.save-status:hover{border-color:var(--border-strong);background:var(--surf
 .day-tag.makeup{box-shadow:inset 0 0 0 1px var(--border-strong);color:var(--text-3)}
 .day-tag.overtime{background:var(--overtime-bg);color:var(--overtime-ink)}
 .future-row .day-number{color:var(--text-2)}
-.today-row .date-cell{background:var(--today-bg);box-shadow:inset 3px 0 var(--today-line)}
+.today-row .date-cell{background:var(--today-date-bg);box-shadow:inset 3px 0 var(--today-line)}
 .today-row .day-number,.today-row .day-week{color:var(--text)}
 .cell{position:relative;background:var(--surface);cursor:cell;user-select:none;touch-action:pan-y;outline:none;padding:12px 18px}
 .cell:hover{background:var(--hover-bg)}
 .today-row .cell{background:var(--today-bg)}
 .today-row .cell:hover{background:color-mix(in srgb,var(--today-bg) 55%,var(--hover-bg))}
 .blank-row .date-cell,.blank-row .cell{padding-top:6px;padding-bottom:6px}
-.cell-content{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;color:var(--text);line-height:25px}
+.cell-content{white-space:pre-wrap;overflow-wrap:anywhere;font-size:var(--reading);color:var(--text);line-height:var(--leading)}
 .cell-placeholder{display:block;font-size:13px;line-height:24px;color:var(--text-4)}
 .cell:not(.selected):not(:hover) .cell-placeholder{visibility:hidden}
 .cell .calendar-placeholder{visibility:visible!important}
@@ -381,7 +381,7 @@ mark{padding:0 1px;border-radius:3px;background:var(--mark-bg);color:var(--mark-
 .toast{position:fixed;bottom:84px;left:calc(var(--sidebar) + (100vw - var(--sidebar)) / 2);transform:translateX(-50%);max-width:min(560px,80vw);padding:10px 16px;border-radius:10px;background:var(--toast-bg);color:var(--toast-ink);font-size:13px;box-shadow:var(--shadow-md);z-index:90;animation:rise .18s ease-out}
 
 /* ===== Dialog ===== */
-dialog{width:min(600px,calc(100vw - 40px));max-height:88vh;padding:0;border:1px solid var(--border);background:var(--surface);color:var(--text);box-shadow:var(--shadow-md);border-radius:18px}
+dialog{width:min(600px,calc(100vw - 40px));max-height:88vh;padding:0;border:1px solid var(--border);background:var(--floating);color:var(--text);box-shadow:var(--shadow-md);border-radius:16px}
 dialog[open]{animation:pop .16s ease-out}
 dialog::backdrop{background:var(--backdrop);backdrop-filter:blur(2px)}
 .dialog-header{display:flex;justify-content:space-between;gap:12px;padding:22px 20px 14px 24px;align-items:center}
@@ -389,7 +389,7 @@ dialog::backdrop{background:var(--backdrop);backdrop-filter:blur(2px)}
 .dialog-eyebrow:empty{display:none}
 h2{margin:0;font-size:17px;font-weight:700;color:var(--text)}
 #dialogBody{max-height:calc(88vh - 140px);overflow:auto;padding:6px 24px 24px}
-.dialog-footer{display:flex;justify-content:flex-end;gap:8px;border-top:1px solid var(--border);background:var(--surface-2);padding:14px 24px;flex-wrap:wrap}
+.dialog-footer{display:flex;justify-content:flex-end;gap:8px;border-top:1px solid var(--border);background:var(--floating);padding:14px 24px;flex-wrap:wrap}
 .dialog-footer:empty{display:none}
 .dialog-footer>.button.danger:not(.primary){margin-right:auto}
 .hours-guide{margin:8px 0 4px;padding-left:24px;color:var(--text-2);font-size:14px;line-height:1.85}
@@ -501,21 +501,21 @@ dialog.wide{width:min(940px,calc(100vw - 40px))}
 
 /* ===== 工时 / 项目 ===== */
 .punch-pair{display:flex;align-items:center;gap:8px}
-.button.punched{background:var(--mint-soft);color:var(--mint-ink);border-color:color-mix(in srgb,var(--mint) 18%,transparent)}
+.button.punched{background:color-mix(in srgb,var(--mint-soft) 60%,transparent);color:var(--mint-ink);border-color:transparent}
 .button.punched .ui-icon{color:var(--mint-ink)}
-.side-today.active{border-color:color-mix(in srgb,var(--primary) 14%,transparent);background:var(--primary-soft);color:var(--primary-ink)}
+.side-today.active{background:var(--primary-soft);color:var(--primary-ink)}
 .side-today.active .ui-icon{color:var(--primary)}
 .side-projects{margin-top:0}
 .side-projects .ui-icon{color:var(--text-3)}
 .side-projects.active .ui-icon{color:var(--primary)}
-.hours-panel{flex-shrink:0;margin:0 12px 8px;border:1px solid var(--border);padding:12px 10px 10px;border-radius:14px;background:var(--surface);border-color:var(--border)}
+.hours-panel{flex-shrink:0;margin:0 12px 8px;border:1px solid transparent;border-top-color:var(--border);padding:12px 10px 10px;transition:background-color var(--ease)}
 .hours-head{display:flex;align-items:center;justify-content:space-between;height:22px;font-weight:600;font-size:12.5px;letter-spacing:0;color:var(--text-2)}
 .hours-head .icon-button{width:22px;height:22px}
 .hours-head .icon-button .ui-icon{width:15px;height:15px}
 .hours-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
 .hours-grid b{display:block;color:var(--text);text-align:center;font-variant-numeric:tabular-nums;font-size:19px;font-weight:700;line-height:1.45}
 .hours-grid small{display:block;color:var(--text-3);text-align:center;font-size:12px}
-.hours-ot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--grid);color:var(--text-3);font-size:11.5px;margin-top:10px;padding-top:8px;gap:6px;white-space:nowrap}
+.hours-ot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));color:var(--text-3);font-size:11.5px;margin-top:10px;padding-top:9px;gap:6px;white-space:nowrap}
 .hours-ot>span{display:flex;align-items:baseline;justify-content:center;gap:2px}
 .hours-ot .ot-compact{display:none}
 .hours-ot b{font-size:12.5px;line-height:1.35;font-weight:650;font-variant-numeric:tabular-nums;color:var(--text-2)}
@@ -523,20 +523,21 @@ dialog.wide{width:min(940px,calc(100vw - 40px))}
 @container daymark-sidebar (max-width:226px){.hours-ot b{font-size:11.5px}}
 @container daymark-sidebar (min-width:295px) and (max-width:302px){.hours-ot b{font-size:11.5px}}
 .hours-panel{cursor:pointer}
-.side-punch-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--grid);gap:6px;margin-top:10px;padding-top:10px}
+.side-punch-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:10px;padding-top:11px}
 .side-punch-actions .button{justify-content:center;min-width:0;padding:0 3px;gap:3px;white-space:nowrap;height:40px;font-size:12px;font-variant-numeric:tabular-nums}
 .side-punch-actions .ui-icon{width:13px;height:13px;flex-shrink:0}
 .side-punch-offset{font-size:10px;line-height:1;flex-shrink:0}
 @container daymark-sidebar (max-width:294px){.hours-ot .ot-full{display:none}.hours-ot .ot-compact{display:inline}}
 @container daymark-sidebar (max-width:260px){.side-punch-actions .has-day-offset{padding:0 1px;gap:2px}.side-punch-actions .has-day-offset .ui-icon{display:none}}
-.hours-panel:hover{border-color:var(--border-strong)}
+.hours-panel:hover{background:var(--surface-2)}
 .hours-only{display:none}
 body.is-hours .hours-only{display:flex}
 .hours-page{display:flex;flex-direction:column;gap:18px}
 .hours-today-bar,.hours-overview{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
-.hours-today-bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 24px;background:var(--today-header-bg);border-color:color-mix(in srgb,var(--today-line) 12%,var(--border));box-shadow:var(--shadow-sm)}
+.hours-today-bar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 24px;background:linear-gradient(105deg,color-mix(in srgb,var(--today-tag) 48%,var(--surface)),var(--today-header-bg) 48%);box-shadow:var(--shadow-sm)}
 .hours-today-bar .eyebrow,.hours-today-bar .today-reading>b{color:var(--text)}
 .hours-today-bar .eyebrow{display:inline-flex;align-items:center;gap:7px;padding:3px 0;border-radius:6px;background:transparent;color:var(--today-ink)}
+.hours-today-bar .eyebrow{font-weight:600;font-size:13px}
 .hours-today-bar .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--today-line)}
 .hours-today-info{display:flex;align-items:center;gap:36px;flex-wrap:wrap}
 .eyebrow{font-size:12px;color:var(--text-3)}
@@ -554,8 +555,8 @@ body.is-hours .hours-only{display:flex}
 .hours-stat-detail{margin-top:10px;font-size:12px;color:var(--text-3);display:flex;gap:6px 16px;flex-wrap:wrap}
 .hours-stat-detail b{font-weight:600;color:var(--overtime-ink)}
 .hours-month-summary{padding:12px 22px 4px;display:flex;align-items:baseline;gap:6px 18px;flex-wrap:wrap;font-size:12px;color:var(--text-3);font-variant-numeric:tabular-nums}
-.hours-month-summary strong{font-size:14px;font-weight:600;color:var(--text)}
-.hours-month-summary b{color:var(--text-2);font-weight:600}
+.hours-month-summary strong{font-size:13px;font-weight:550;color:var(--text-2)}
+.hours-month-summary b{color:var(--text-2);font-weight:500}
 .hours-range{font-size:12px;color:var(--text-3);font-variant-numeric:tabular-nums}
 .hours-export-all{margin-left:auto}
 .hours-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:0;gap:18px}
@@ -564,7 +565,7 @@ body.is-hours .hours-only{display:flex}
 .hours-summary-group.is-history{border-color:color-mix(in srgb,var(--primary) 38%,var(--border))}
 .hours-group-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:26px;font-weight:600;color:var(--text-2);margin-bottom:14px;font-size:14px}
 .hours-group-heading strong{font-weight:650;color:var(--text)}
-.hours-group-heading span{font-size:12px;font-weight:400;color:var(--text-3);margin-left:8px;font-variant-numeric:tabular-nums}
+.hours-period-heading>span{font-size:12px;font-weight:400;color:var(--text-3);font-variant-numeric:tabular-nums}
 .hours-hist-badge{display:inline-block;margin-left:6px;padding:0 6px;border-radius:5px;background:var(--primary-soft);color:var(--primary-ink);font-style:normal;font-size:11px;font-weight:600;line-height:18px;vertical-align:1px}
 .hours-card-nav{display:inline-flex;align-items:center;gap:3px;flex-shrink:0}
 .hours-card-nav .text-button{font-size:12px;padding:2px 5px}
@@ -573,7 +574,7 @@ body.is-hours .hours-only{display:flex}
 .hours-card-meta{display:flex;align-items:center;gap:6px 16px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid var(--grid);font-size:12px;color:var(--text-3);font-variant-numeric:tabular-nums}
 .hours-card-meta b{color:var(--text-2);font-weight:600}
 .hours-card-meta .is-warn{color:var(--warning-ink);font-weight:500}
-.hours-tabs{display:inline-flex;align-items:center;padding:3px;border-radius:10px;background:var(--surface-2);border:1px solid var(--border);gap:2px}
+.hours-tabs{display:inline-flex;align-items:center;padding:3px;border-radius:10px;background:var(--surface-3);border:1px solid transparent;gap:2px}
 .hours-tab{height:30px;padding:0 12px;border-radius:7px;font-size:13px;font-weight:550;color:var(--text-3);transition:background-color .14s,color .14s,box-shadow .14s;white-space:nowrap}
 .hours-tab:hover:not(.active){color:var(--text)}
 .hours-tab.active{background:var(--surface);color:var(--primary-ink);font-weight:650;box-shadow:0 1px 3px rgba(15,23,42,.08)}
@@ -595,7 +596,7 @@ body.is-hours .hours-only{display:flex}
 .hours-stat.is-overtime{background:var(--hours-ot-bg);border-color:var(--hours-ot-border)}
 .hours-stat small{font-size:12.5px;color:var(--text-2)}
 .hours-figure{display:flex;align-items:baseline;gap:8px;margin-top:8px;font-variant-numeric:tabular-nums}
-.hours-figure b{line-height:1.2;letter-spacing:-.5px;font-size:30px;font-weight:700;color:var(--primary-ink)}
+.hours-figure b{line-height:1.2;letter-spacing:-.5px;font-size:30px;font-weight:700;color:var(--text)}
 .hours-figure span{font-size:12px;color:var(--text-3)}
 .hours-overtime b{color:var(--text)}
 .hours-footnote{padding:0 22px 16px;font-size:12px;color:var(--text-3)}
@@ -618,9 +619,9 @@ body.is-hours .hours-only{display:flex}
 .hours-table{min-width:640px;table-layout:fixed}
 .hours-date-col{width:260px}
 .hours-table th,.hours-table td{text-align:center;font-variant-numeric:tabular-nums}
-.hours-table th{position:static;font-size:12px;font-weight:500;background:var(--surface-2);color:var(--text-3)}
+.hours-table th{position:static;font-size:13px;font-weight:500;background:var(--surface-2);color:var(--text-3)}
 .hours-table th,.hours-table td{border-right:0}
-.hours-table td{font-size:14px;color:var(--text-2);vertical-align:middle;border-bottom:1px solid var(--grid);background:var(--surface);height:54px;padding:14px 22px}
+.hours-table td{font-size:14px;color:var(--text-2);vertical-align:middle;border-bottom:1px solid var(--grid);background:var(--surface);height:48px;padding:11px 22px;font-variant-numeric:tabular-nums}
 .hours-table th{padding:10px 22px}
 .hours-table th:first-child,.hours-table td:first-child{text-align:left}
 .hours-table th:last-child,.hours-table td:last-child{text-align:center}
@@ -672,9 +673,9 @@ body.is-hours .hours-only{display:flex}
 .day-hours:hover{color:var(--primary-ink)}
 .project-page{display:grid;align-items:start;grid-template-columns:var(--project-rail-width,290px) minmax(0,1fr);gap:14px}
 .project-rail,.project-detail{min-width:0}
-.project-rail-wrap,.project-detail{border:1px solid var(--border);border-radius:14px;background:var(--surface);box-shadow:0 2px 4px #172b4d03,0 7px 22px #172b4d07}
-:root[data-theme="dark"] .project-rail-wrap,:root[data-theme="dark"] .project-detail{box-shadow:0 3px 12px #0002}
-.project-content-panel{padding:14px 16px;background:var(--surface-2);border-radius:10px;min-height:52px}
+.project-rail-wrap,.project-detail{border:1px solid var(--border);border-radius:var(--radius);background:var(--surface)}
+.project-rail-wrap{background:transparent;border-color:transparent}
+.project-content-panel{padding:4px 0;background:transparent;min-height:52px}
 .project-content-panel>.history-note{margin:0;padding:0;border:0;border-radius:0;background:transparent}
 .project-rail{overflow:auto;scrollbar-gutter:stable;padding:16px 12px;max-height:calc(100vh - 130px)}
 .project-item{display:flex;width:100%;text-align:left;color:var(--text-2);gap:8px;min-height:36px;padding:5px 7px;border:1px solid transparent;border-radius:6px;align-items:center;transition:background-color .15s,border-color .15s}
@@ -700,9 +701,9 @@ body.is-hours .hours-only{display:flex}
 .section-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
 .section-head h3{margin:0;font-weight:600;color:var(--text-2);font-size:15px}
 .section-head .button,.section-head>span{margin-left:auto;color:var(--text-3);font-size:12.5px}
-.version-row{display:flex;gap:12px;align-items:flex-start;position:relative;margin-left:7px;padding:10px 0 18px 22px;border-bottom:0;border-left:2px solid var(--border)}
+.version-row{display:flex;gap:12px;align-items:flex-start;position:relative;margin-left:7px;padding:10px 0 18px 22px;border-bottom:0;border-left:1px solid var(--border)}
 .version-row>div{flex:1;min-width:0}
-.version-row b{display:block;font-size:14px;color:var(--text)}
+.version-row b{display:block;font-size:15px;color:var(--text)}
 .version-row span{font-size:12px;color:var(--text-3);font-variant-numeric:tabular-nums}
 .version-row p{margin:4px 0 0;white-space:pre-wrap;color:var(--text-2)}
 .version-row .text-button{flex-shrink:0}
@@ -728,26 +729,23 @@ body.resizing-project-rail,body.resizing-project-rail *{cursor:col-resize!import
 @media(max-width:1100px){.project-rail-resize{display:none}}
 
 /* ===== Shared blue accents and semantic states ===== */
-#sideProjects{--nav-color:var(--primary);--nav-soft:var(--primary-soft);--nav-ink:var(--primary-ink)}
-#sideHours{--nav-color:var(--primary);--nav-soft:var(--primary-soft);--nav-ink:var(--primary-ink)}
-#sideProjects>.ui-icon,#sideHours>.ui-icon{color:var(--text-3)}
-#sideProjects.active,#sideHours.active{background:var(--nav-soft);color:var(--nav-ink);border-color:color-mix(in srgb,var(--nav-color) 18%,transparent)}
-#sideProjects.active>.ui-icon,#sideHours.active>.ui-icon{color:var(--nav-ink)}
-.side-today.active::after{content:"";width:6px;height:6px;border-radius:50%;margin-left:auto;background:currentColor}
-#sideToday.active::after{display:none}
+#sideProjects,#sideHours,#sideStats{gap:10px}
+.side-today:not(.active)>.ui-icon{color:var(--text-3)}
+.side-today.active:hover{background:var(--primary-soft-2)}
+.sidebar .side-today .ui-icon{width:18px;height:18px}
+.side-today:focus-visible,.month-link:focus-visible{outline-offset:-2px}
+.side-today:active,.icon-button:active:not(:disabled){background:var(--surface-3)}
 .hours-overview{border:0;background:transparent}
 .hours-stat.is-overtime small{color:var(--text-2)}
-.hours-summary-group:first-child .hours-group-heading::before{content:"";width:8px;height:8px;border-radius:3px;margin-right:2px;background:var(--primary)}
-.hours-summary-group:last-child .hours-group-heading::before{content:"";width:8px;height:8px;border-radius:3px;background:var(--primary);margin-right:2px}
 .hours-group-heading>div{flex:1}
-.hours-summary-group:last-child .hours-stat:not(.is-overtime){background:var(--hours-total-bg)}
-.hours-summary-group:last-child .hours-stat:not(.is-overtime) .hours-figure b{color:var(--primary-ink)}
+.hours-stat small{font-weight:400}
+.hours-page .hours-month-summary{line-height:1.6}
 .project-item>.ui-icon{width:16px;height:16px;flex-shrink:0;color:var(--text-3)}
 .project-item+.project-item{margin-top:2px}
 .project-summary{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px;margin:0 0 22px;padding-bottom:18px;border-bottom:1px solid var(--grid);font-size:12px;color:var(--text-3)}
 .project-summary span{display:flex;align-items:center;gap:5px}
 .project-summary .ui-icon{width:14px;height:14px;color:var(--text-3)}
-.version-row::before{content:"";position:absolute;left:-6px;top:16px;width:10px;height:10px;border:2px solid var(--surface);border-radius:50%;background:var(--text-4);box-shadow:0 0 0 2px var(--surface-3)}
+.version-row::before{content:"";position:absolute;left:-5.5px;top:17px;width:10px;height:10px;border:2px solid var(--surface);border-radius:50%;background:var(--text-4);box-shadow:0 0 0 1px var(--surface-3)}
 .version-row:last-child{padding-bottom:4px}
 .version-row b{color:var(--text)}
 body.is-projects .hours-head-tools{display:flex}
@@ -785,6 +783,28 @@ body.is-hours .save-status.error,body.is-projects .save-status.error{background:
 .empty-symbol::after{content:"";position:absolute;width:9px;height:9px;right:-4px;top:3px;border-radius:3px;background:var(--today-line);transform:rotate(15deg)}
 .empty-symbol{position:relative}
 .mobile-nav,.hours-sort-mobile{display:none}
+@media screen and (min-width:761px){
+ .record-actions>.icon-only{background:transparent;border-color:transparent}
+ .record-actions>.icon-only:hover:enabled{background:var(--surface-3);color:var(--text)}
+ .record-actions .button,.header-tools-group .button{font-size:14px;padding-inline:10px}
+ .record-actions>.icon-only,.header-tools-group>.icon-only{padding:0}
+ .record-actions>.primary{padding-inline:14px}
+ .toolbar .search-wrap input,.toolbar select{font-size:14px}
+ .toolbar .record-actions{gap:6px}
+ @container record-toolbar (min-width:1100px){.record-filters .search-wrap{max-width:348px}}
+ .log-table:not(.hours-table):not(.mobile-records) .date-cell .day-hours{line-height:1.6;letter-spacing:-.02em}
+ .log-table:not(.hours-table) .cell[data-col="work"]{padding-inline:16px}
+ .log-table:not(.hours-table) .cell.project-cell{padding-inline:16px}
+ .log-table:not(.hours-table) .cell:hover:not(.selected):not(.editing){box-shadow:inset 0 0 0 1px var(--border)}
+ .year-overview .month-preview{box-shadow:none}
+}
+@media screen and (prefers-reduced-motion:no-preference){
+ @keyframes reveal-view{from{opacity:.72}to{opacity:1}}
+ body.is-projects #recordsView{animation:reveal-view .14s ease-out}
+ body.is-hours #recordsView{animation:reveal-view .14s ease-out}
+ body.is-stats .stats-page,.year-overview{animation:reveal-view .14s ease-out}
+ .status-dot{transition:background-color .18s,box-shadow .18s}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
 /* ===== Narrow desktop windows ===== */
@@ -921,7 +941,7 @@ body.is-hours .save-status.error,body.is-projects .save-status.error{background:
 @media print{.mobile-nav{display:none!important}}
 
 @media print{
-  .sidebar,.toolbar-wrap,.heading-actions,.viewbar,.selection-bar,.context-menu,.notice,.toast,.mobile-period,.period-nav .icon-button,#sideToday{display:none!important}
+  .sidebar,.toolbar-wrap,.heading-actions,#reviewHint,.viewbar,.selection-bar,.context-menu,.notice,.toast,.mobile-period,.period-nav .icon-button,#sideToday{display:none!important}
   html,body{background:#fff}
   .workspace{margin:0}
   #main{padding:0;max-width:none}
@@ -958,7 +978,7 @@ body.is-hours .save-status.error,body.is-projects .save-status.error{background:
 
 </style><style id="worklog-rich-styles">
 /* Shared rich text, kept in the standalone HTML by the build script. */
-.rt-content{white-space:normal;overflow-wrap:anywhere;line-height:1.8;color:var(--text);text-align:left;font-size:14px}
+.rt-content{white-space:normal;overflow-wrap:anywhere;line-height:var(--leading,1.8);color:var(--text);text-align:left;font-size:var(--reading,15px)}
 .rt-content p{margin:0 0 7px;white-space:pre-wrap}
 .rt-content p:last-child,.rt-content ol:last-child,.rt-content ul:last-child{margin-bottom:0}
 .rt-content h4{font-size:15px;line-height:1.7;font-weight:700;margin:12px 0 6px;white-space:pre-wrap;color:var(--text)}
@@ -984,9 +1004,9 @@ body.is-hours .save-status.error,body.is-projects .save-status.error{background:
 :root[data-theme="dark"] .rt-content [data-highlight="yellow"]{background-color:#675328!important;color:#fff0c3}
 :root[data-theme="dark"] .rt-content [data-highlight="blue"]{background-color:#28486c!important;color:#dcecff}
 :root[data-theme="dark"] .rt-content [data-highlight="green"]{background-color:#285442!important;color:#dbf5e8}
-.rt-shell{border:1px solid var(--border);border-radius:12px;background:var(--surface);min-width:0;position:relative;font-weight:400;text-align:left;box-shadow:0 2px 8px #172b4d04}
-.rt-shell:not(.rt-expanded):focus-within{border-color:var(--border);box-shadow:0 2px 8px #172b4d04}
-.rt-toolbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:9px 12px;background:var(--surface-2);border-bottom:1px solid var(--border);border-radius:12px 12px 0 0;position:relative;z-index:3;white-space:normal}
+.rt-shell{border:1px solid var(--border);border-radius:12px;background:var(--surface);min-width:0;position:relative;font-weight:400;text-align:left}
+.rt-shell:not(.rt-expanded):focus-within{border-color:var(--sel-line);box-shadow:0 0 0 2px var(--ring)}
+.rt-toolbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 10px;background:var(--surface);border-bottom:1px solid var(--border);border-radius:12px 12px 0 0;position:relative;z-index:3;white-space:normal}
 .rt-group,.rt-actions{display:flex;align-items:center;gap:3px}.rt-actions{margin-left:auto;gap:8px}
 .rt-toolbar button,.rt-toolbar summary{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:450;line-height:1.4;min-height:32px;padding:0 8px;border-radius:6px;color:var(--text-2);cursor:pointer;white-space:nowrap;transition:background .12s,color .12s}
 .rt-toolbar .rt-icon-button,.rt-palette>summary,.rt-more>summary{width:32px;padding:0;flex:none}
@@ -1027,7 +1047,8 @@ body.is-hours .save-status.error,body.is-projects .save-status.error{background:
 .rt-expanded{position:fixed!important;inset:60px max(16px,calc((100vw - 1050px)/2)) 24px;z-index:1000;background:var(--surface);box-shadow:0 0 0 100vmax var(--backdrop),var(--shadow-md);display:flex;flex-direction:column}
 body.cell-editing:has(.rt-shell) #editBar{display:none!important}
 .rt-expanded .rt-editor{flex:1;min-height:0;max-height:none;padding:22px 30px}
-.project-description-view{padding:14px 16px;border:0;border-radius:10px;background:var(--surface-2);min-height:52px;margin-bottom:18px;cursor:text}
+.project-description-view{padding:4px 0;border:0;background:transparent;min-height:52px;margin-bottom:18px;cursor:text}
+.project-description-view:hover{background:color-mix(in srgb,var(--surface-2) 65%,transparent)}
 .project-description-view:focus-visible{outline:1px solid var(--text-3);outline-offset:2px}
 .project-description-head{display:flex;align-items:center;justify-content:space-between;margin:8px 0}
 .project-description-head .field-label{margin:0}
@@ -1041,19 +1062,19 @@ body.cell-editing:has(.rt-shell) #editBar{display:none!important}
 </style>
 <style id="worklog-year-project-layout">
 .year-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:2px 2px 18px}
-.month-preview{display:flex;flex-direction:column;gap:12px;min-width:0;text-align:left;padding:18px 20px;border:1px solid var(--border);border-radius:12px;background:var(--surface);box-shadow:var(--shadow-sm);color:var(--text);transition:border-color .15s,background .15s}
+.month-preview{display:flex;flex-direction:column;gap:12px;min-width:0;text-align:left;padding:18px 20px;border:1px solid var(--border);border-radius:12px;background:var(--surface);color:var(--text);transition:border-color .15s,background .15s}
 .month-preview-title{font-size:16px;font-weight:600;color:var(--text);padding:0;text-align:left}.month-preview-title:hover{text-decoration:underline;text-underline-offset:3px}
 .month-preview-title:focus-visible,.mini-day:focus-visible{outline:1px solid var(--text-3);outline-offset:2px}
 .month-preview-head{display:flex;align-items:center;justify-content:space-between;min-height:24px}.month-preview-head strong{font-size:16px}
 .month-preview.current-month{border-color:color-mix(in srgb,var(--primary) 45%,var(--border))}
 .mini-calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:20px repeat(6,25px);gap:2px;text-align:center;font-variant-numeric:tabular-nums}
-.mini-week{font-size:11px;color:var(--text-3)}.mini-day{position:relative;align-self:center;justify-self:center;width:23px;height:23px;line-height:23px;border-radius:6px;font-size:12px;color:var(--text-2)}
+.mini-week{font-size:12px;color:var(--text-3)}.mini-day{position:relative;align-self:center;justify-self:center;width:23px;height:23px;line-height:23px;border-radius:6px;font-size:13px;color:var(--text-2)}
 .mini-day[data-state]{--day-dot:var(--text-3)}.mini-day[data-state="work"]{--day-dot:var(--primary)}.mini-day[data-state="overtime"]{--day-dot:var(--overtime-ink)}.mini-day[data-state="rest"],.mini-day[data-state="leave"],.mini-day[data-state="review"]{--day-dot:var(--warning)}.mini-day[data-state="vacation"]{--day-dot:var(--vacation-ink)}.mini-day[data-state="holiday"]{--day-dot:var(--rest-tag-ink)}
 .mini-day[data-state]:not([data-state="none"]):not(.mini-today)::after{content:"";position:absolute;width:4px;height:4px;border-radius:50%;background:var(--day-dot);bottom:0;left:50%;transform:translateX(-50%)}.mini-day.is-hollow::after{background:var(--surface)!important;box-shadow:inset 0 0 0 1px var(--day-dot)}.mini-day.is-rest{color:var(--text-4)}.mini-day:hover{background:var(--surface-3)}
 .year-calendar-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 2px 14px;color:var(--text-3);font-size:12px;line-height:1.7}.year-calendar-legend>span{display:inline-flex;align-items:center;gap:6px}.year-dot{width:5px;height:5px;border-radius:50%;background:var(--primary)}.year-dot.rest{background:var(--warning)}.year-dot.vacation{background:var(--vacation-ink)}.year-dot.overtime{background:var(--overtime-ink)}.year-dot.holiday{background:var(--rest-tag-ink)}.year-dot.pending{background:transparent;box-shadow:inset 0 0 0 1px var(--text-3)}
 .year-month-status{display:block;min-height:20px}.year-month-error{color:var(--warning-ink);overflow-wrap:anywhere}
 .mini-day.mini-today{outline:1px solid var(--primary);background:var(--primary-soft);color:var(--primary-ink);font-weight:600}
-.month-preview-meta{font-size:12px;color:var(--text-3)}.quiet-month .mini-day{color:var(--text-4)}
+.month-preview-meta{font-size:12px;color:var(--text-3)}.quiet-month{background:color-mix(in srgb,var(--surface) 54%,var(--bg))}.quiet-month .mini-day{color:var(--text-4)}
 .project-rail-controls{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .project-toolbar-actions{display:flex;align-items:center;gap:0;margin-left:auto;flex-shrink:0}
 .project-status-filter{position:relative;display:inline-flex;flex:0 0 auto;margin:0;color:var(--text-2);font-size:12px}.project-status-filter select{position:absolute;inset:0;width:100%;min-width:0;height:100%;appearance:none;border:1px solid var(--border);border-radius:6px;padding:3px 8px;background:var(--surface);color:transparent;font-size:12px}.project-status-filter option{color:var(--text-2);background:var(--surface)}
@@ -1115,10 +1136,19 @@ body.cell-editing:has(.rt-shell) #editBar{display:none!important}
 .project-section>.section-head{min-height:32px;margin-bottom:10px}
 .project-section>.section-head>.project-icon-button{margin-left:auto}
 .related-chevron .ui-icon{display:block;width:14px;height:14px}.related-toggle{min-height:32px}
-.project-summary{margin-bottom:20px}.project-description-head{min-height:32px}
-.project-description-head .field-label{font-size:14px;font-weight:600}
-.project-detail .project-section{margin-top:24px}
+.project-summary{margin-bottom:20px;font-size:13px}.project-description-head{min-height:32px}
+.project-description-head .field-label,.project-section .section-head h3{font-size:16px;font-weight:600;color:var(--text)}
+.project-detail .project-section{margin-top:22px;border-top:1px solid var(--grid);padding-top:16px}.version-row:first-child::before{background:var(--primary);box-shadow:0 0 0 2px var(--primary-soft)}
 .project-version-actions{display:flex;gap:2px;flex:0 0 auto!important}
+@media (hover:hover) and (pointer:fine) and (min-width:761px){
+ .project-version-actions{opacity:0;transition:opacity var(--ease)}
+ .version-row:is(:hover,:focus-within) .project-version-actions{opacity:1}
+ .version-row:hover::before{background:var(--primary)}
+ .project-description-head .project-icon-button{opacity:0;transition:opacity var(--ease)}
+ .project-description-head:is(:hover,:focus-within) .project-icon-button,.project-detail:has(#projectDesc:is(:hover,:focus)) .project-description-head .project-icon-button{opacity:1}
+}
+.project-detail-head #projectStatus{border-color:transparent;background-color:var(--surface-2);border-radius:var(--control-radius)}
+.project-detail-head #projectStatus:hover{border-color:var(--border-strong)}
 .version-row>div:first-child{flex:1 1 0;min-width:0}.version-row .rt-content{overflow-wrap:anywhere}
 .project-danger-zone{border-top:1px solid var(--border);margin-top:24px;padding-top:16px}
 .project-danger-zone h3{margin:0 0 6px;font-size:13px;color:var(--danger-ink)}
@@ -1159,7 +1189,7 @@ body.cell-editing:has(.rt-shell) #editBar{display:none!important}
  .project-group-row{grid-template-columns:16px minmax(0,1fr);gap:4px 8px}
  .project-group-actions{grid-column:2;min-height:40px}.project-inline-edit>.project-form-error{grid-column:2}
  .project-dialog input.project-inline-name{height:32px;min-height:32px}
- .project-rail-wrap,.project-detail{border-radius:12px;box-shadow:0 2px 8px #172b4d06}
+ .project-rail-wrap,.project-detail{border-radius:var(--radius)}
  .version-row>div:first-child{flex-basis:calc(100% - 100px)}.project-version-actions{flex-basis:auto!important}
 }
 @container(max-width:240px){.project-rail{padding-left:8px;padding-right:8px}.project-rail-controls{gap:4px}}
@@ -1191,32 +1221,44 @@ body.cell-editing:has(.rt-shell) #editBar{display:none!important}
  .hours-table-wrap{flex:1;min-height:0;overflow:auto;scrollbar-gutter:stable;overscroll-behavior:contain;scroll-padding-top:44px;border-radius:0 0 var(--radius) var(--radius)}
  .hours-table th{position:sticky;top:0;z-index:10}.hours-records>.empty{overflow:auto;min-height:0}
 }
+@media screen and (min-width:761px) and (min-height:640px){
+ body:not(.is-projects) #recordsView:has(>.single-month){flex:0 1 auto;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius)}
+ #recordsView>.single-month{border:0;margin:0}
+}
 @media(max-height:639px) and (min-width:761px){.toolbar-wrap{position:static}.log-table th{top:0}}
 /* Hours workbench: neutral actions, explicit filter rows and stable live controls. */
 .hours-page .ui-icon,.hours-dialog .ui-icon,.hours-head-tools .ui-icon{stroke-width:1.75}
-.hours-today-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding:16px 18px}
+.hours-today-bar{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:16px;padding:12px 18px}
 .hours-today-info{gap:24px;min-width:0}.today-reading>b{font-size:32px}.today-times{gap:20px}.today-actions{justify-content:flex-end;align-self:center}
-.hours-summary{gap:14px}.hours-summary-group,.hours-summary-group+.hours-summary-group{padding:14px 16px;border:1px solid var(--border);border-radius:14px;box-shadow:0 3px 12px #172b4d04}
+.hours-summary{gap:12px}.hours-summary-group,.hours-summary-group+.hours-summary-group{padding:12px 16px;border:1px solid var(--border);border-radius:var(--radius)}
 .hours-summary-group.is-history{border-color:var(--border)}
-.hours-summary-group:first-child .hours-group-heading::before,.hours-summary-group:last-child .hours-group-heading::before{display:none}
-.hours-group-heading{gap:8px;flex-wrap:wrap;margin-bottom:10px}.hours-group-heading>.hours-period-heading{flex:1 0 126px;min-width:126px}.hours-period-heading>strong{white-space:nowrap}
+.hours-page .hours-card-meta{font-size:12.5px}
+.hours-group-heading{gap:8px;flex-wrap:wrap;margin-bottom:8px}.hours-group-heading>.hours-period-heading{flex:1 0 126px;min-width:126px}.hours-period-heading>strong{white-space:nowrap;font-size:14px;color:var(--text)}
 .hours-period-heading>span{display:block;margin:3px 0 0;line-height:1.5}.hours-group-heading>.hours-card-nav{flex:0 0 auto;gap:4px;margin-left:auto;flex-wrap:wrap}
+@media(min-width:1101px){
+ .hours-today-info{gap:clamp(30px,4vw,80px)}
+ .today-times{gap:clamp(28px,4vw,72px);padding-left:clamp(30px,4vw,80px);border-left:1px solid var(--border)}
+ .today-times b{margin-top:4px;font-size:19px;color:var(--text)}
+ .hours-period-heading{display:flex;align-items:baseline;gap:3px 12px;flex-wrap:wrap}.hours-period-heading>span{margin:0}
+ .hours-overview>summary{font-size:13px;font-weight:500;color:var(--text-2)}
+}
 .hours-hist-badge{background:var(--surface-3);color:var(--text-2);font-weight:500}.hours-card-nav .text-button{min-height:32px;padding:3px 6px}
-.hours-stat,.hours-stat.is-overtime{background:var(--surface-2);padding:10px 12px;border-radius:10px}.hours-figure{margin-top:6px}.hours-figure b{font-size:26px;color:var(--text)}
-.hours-summary-group:last-child .hours-stat:not(.is-overtime){background:var(--surface-2)}.hours-summary-group:last-child .hours-stat:not(.is-overtime) .hours-figure b{color:var(--text)}
-.hours-card-meta{margin-top:10px;padding-top:8px;gap:4px 14px}.hours-total-val{color:var(--text)}
+.hours-metrics{gap:10px}.hours-stat{padding:8px 12px;border-radius:var(--control-radius)}.hours-figure{margin-top:3px}.hours-figure b{font-size:25px}
+.hours-stat.is-overtime .hours-figure b{font-weight:600;color:var(--text)}
+@media(max-width:480px){.hours-stat{padding:8px}.hours-figure{gap:4px}}
+.hours-card-meta{margin-top:8px;padding-top:0;border-top:0;gap:4px 16px}.hours-total-val{color:var(--text)}
 .hours-icon-button{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;min-width:32px;flex:none;border-radius:6px;color:var(--text-2)}
 .hours-icon-button>.ui-icon{width:16px;height:16px}.hours-icon-button.is-prev>.ui-icon{transform:rotate(180deg)}
 .hours-icon-button:hover:not(:disabled){background:var(--surface-3);color:var(--text)}.hours-icon-button:disabled{color:var(--text-4);opacity:.55;cursor:not-allowed}
 .hours-step-pair{display:inline-flex;align-items:center;gap:2px;flex:0 0 auto;white-space:nowrap}
-.hours-records-head{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:14px 16px}
+.hours-records-head{display:flex;flex-direction:column;align-items:stretch;gap:8px;padding:12px 16px}
 .hours-view-row,.hours-filter-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
 .hours-view-row>.hours-records-actions{margin-left:auto;width:auto;flex:none;gap:8px}
 .hours-controls{display:flex;align-items:center;gap:10px;flex:0 1 auto;min-width:0;max-width:100%;padding:0}
 .hours-scope-control{display:inline-flex;align-items:center;gap:8px;flex:none}.hours-control-label{font-size:12px;color:var(--text-3);white-space:nowrap}
 .hours-scope-switch{flex:none}.hours-scope-btn{height:28px}.hours-tab.active{color:var(--text)}
 .hours-month-picker{gap:6px;min-width:0;max-width:100%}.hours-month-picker select{height:32px;border-radius:6px;min-width:0;max-width:100%}
-.hours-period-fields{display:inline-flex;align-items:center;gap:6px;max-width:100%;flex:none}#hoursYear{width:100px}#hoursMonthSelect{width:90px}#hoursWeekSelect{width:230px;max-width:100%}
+.hours-period-fields{display:inline-flex;align-items:center;gap:6px;max-width:100%;flex:none}#hoursYear{width:100px}#hoursMonthSelect{width:96px}#hoursWeekSelect{width:230px;max-width:100%}
 .hours-month-picker>.text-button{min-height:32px;white-space:nowrap}
 .hours-filter-actions{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap}.hours-filter-actions:empty{display:none}
 .hours-filter-actions .needs-attention{color:var(--warning-ink)!important;font-size:12px;min-height:30px;padding:3px 9px;border:1px solid var(--warning-border);border-radius:6px;background:var(--warning-bg);white-space:nowrap}
@@ -1275,7 +1317,7 @@ body.cell-editing:has(.rt-shell) #editBar{display:none!important}
 /* Hours refinements: compact mobile controls without changing calculation or storage. */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .hours-sort{display:inline-flex;align-items:center;gap:4px}.hours-sort-mark{display:inline-flex}.hours-sort-mark .ui-icon{width:14px;height:14px;transform:rotate(90deg)}.hours-sort-mark.is-ascending .ui-icon{transform:rotate(-90deg)}
-.hours-overview>summary{display:flex;align-items:center;gap:8px;list-style:none;min-height:36px}.hours-overview>summary::-webkit-details-marker{display:none}.hours-overview>summary>.ui-icon{width:14px;height:14px;flex:none}.hours-overview[open]>summary>.ui-icon{transform:rotate(90deg)}
+.hours-overview>summary{display:flex;align-items:center;gap:8px;list-style:none;min-height:32px}.hours-overview>summary::-webkit-details-marker{display:none}.hours-overview>summary>.ui-icon{width:14px;height:14px;flex:none}.hours-overview[open]>summary>.ui-icon{transform:rotate(90deg)}
 .hours-overview-brief{display:flex;flex-wrap:wrap;gap:4px 14px;min-width:0}.hours-overview-brief b{color:var(--text-2);font-weight:600;white-space:nowrap}.hours-overview[open] .hours-overview-brief{display:none}
 .hours-figure,.today-reading{flex-wrap:wrap}
 .hours-filter-actions .needs-attention[aria-pressed="true"]{background:var(--warning-bg);border-width:2px;font-weight:600}
@@ -1305,6 +1347,17 @@ body.cell-editing:has(.rt-shell) #editBar{display:none!important}
 }
 @media(min-width:560px) and (max-width:760px){
  .hours-records-head{grid-template-columns:auto minmax(0,1fr) auto}.hours-view-row>.hours-records-actions{grid-column:3}.hours-controls>.hours-month-picker{grid-column:2;grid-row:2;justify-self:end}.hours-filter-actions{grid-row:3}.hours-range-label{flex-basis:auto}
+}
+@media(max-width:760px){
+ .hours-tab{white-space:normal;min-width:0;line-height:1.2;height:auto;padding:4px}
+ #hoursMonthSelect:lang(en){width:92px;padding-inline:7px 21px;background-position:right 4px center}
+ #hoursYear:lang(en){width:70px;padding-inline:7px 21px;background-position:right 4px center}
+}
+@media(max-width:365px){
+ .hours-records-head:lang(en){gap:6px;padding-inline:9px}
+ .hours-scope-btn:lang(en){padding-inline:5px}
+ .hours-records-actions .button:lang(en){padding-inline:6px;font-size:12px}
+ .hours-tab:lang(en){font-size:12px}
 }
 @media(max-width:480px){.year-overview{grid-template-columns:1fr}.mini-calendar{grid-template-rows:20px repeat(6,38px)}.mini-day{width:min(36px,100%);height:36px;line-height:36px;font-size:12px}}
 @media print{body:not(.is-projects){height:auto;overflow:visible}body:not(.is-projects) #main{height:auto;display:block}body:not(.is-projects) #recordsView,.hours-table-wrap{overflow:visible}.hours-page{height:auto}.log-table th{position:static}}
@@ -1337,13 +1390,27 @@ body.cell-editing:has(.rt-shell) #editBar{display:none!important}
 .assist-heat{display:grid;grid-template-rows:repeat(7,1fr);grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;margin-bottom:5px}
 .assist-heat button{aspect-ratio:1;min-width:0;width:100%;background:var(--surface-3);border-radius:3px;padding:0}
 .assist-heat button:first-child{grid-row:var(--offset)}
-.assist-heat [data-level="1"]{background:var(--primary-soft-2)}
-.assist-heat [data-level="2"]{background:#8ab7ff}
-.assist-heat [data-level="3"]{background:var(--primary-solid)}
-.assist-heat button:hover{outline:2px solid var(--text)}
+.assist-heat [data-level="1"]{background:var(--heat-light)}
+.assist-heat [data-level="2"]{background:var(--heat-mid)}
+.assist-heat [data-level="3"]{background:var(--heat-strong)}
+.assist-heat button:is(:hover,:focus-visible):enabled{outline:2px solid var(--text);outline-offset:1px;z-index:1}
+.assist-heat [data-kind="noActivity"],.heat-status>span:nth-child(2) i{background:var(--heat-none)}
+.assist-heat [data-kind="restDays"],.heat-status>span:first-child i{background:var(--heat-rest);box-shadow:inset 0 0 0 1px var(--heat-none)}
+.assist-heat button:disabled,.heat-status>span:nth-child(3) i{background:repeating-linear-gradient(135deg,var(--surface-2) 0 3px,var(--grid) 3px 4px)}
+:root[data-theme=dark] .stats-page{--heat-strong:#6194ff;--heat-mid:#4169b1;--heat-light:#334771}
+.heat-layout{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:stretch;gap:8px;margin-top:14px}
+.heat-weekdays{display:grid;grid-template-rows:repeat(7,1fr);gap:3px;margin:27px 0 8px;align-items:center;font-size:11px;color:var(--text-3)}
+.heat-weekdays span{height:0;line-height:0}
+.heat-weekdays span:nth-child(even){visibility:hidden}
+.heat-caption,.heat-status{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;color:var(--text-3)}
+.heat-caption{justify-content:space-between;margin-top:10px}
+.heat-status{column-gap:12px}.heat-status>span{display:inline-flex;align-items:center;gap:5px}.heat-status i{flex:none;width:11px;height:11px;border-radius:3px}
+#heatReadout{font-weight:500;color:var(--text-2)}
+.stats-box:has(.heat-layout)>small{margin-top:3px}
+@media(max-width:620px){.heat-caption{align-items:flex-start;flex-direction:column}.heat-status{gap:5px 10px}}
 .assist-rank{display:grid;grid-template-columns:minmax(0,1fr) auto;margin-bottom:10px;gap:3px}
-.assist-rank div{grid-column:1/-1;background:var(--surface-3)}
-.assist-rank i{display:block;height:5px;border-radius:4px;background:var(--mint)}
+.assist-rank div{grid-column:1/-1;background:var(--surface-3);border-radius:4px}
+.assist-rank i{display:block;height:6px;border-radius:4px;background:var(--mint)}
 @media(max-width:650px){.assist-cols{grid-template-columns:minmax(0,1fr);gap:8px}.assist-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.assist-heat{gap:1px}.assist-heat button{border-radius:1px;min-height:8px}.assist-line .button,.assist .button{white-space:normal;height:auto;min-height:36px}.assist-history{flex-wrap:wrap}.assist-history .history-item{grid-template-columns:1fr}}
 @media(min-width:901px) and (max-height:800px){.sidebar .side-today{margin-bottom:3px}}
 /* Work filters, contextual reminders and in-editor templates */
@@ -1351,8 +1418,8 @@ body.cell-editing:has(.rt-shell) #editBar{display:none!important}
 .search-wrap kbd{right:36px}
 #advancedSearch{position:absolute;right:3px;top:50%;transform:translateY(-50%);width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:var(--text-3)}
 #advancedSearch:hover{background:var(--primary-soft);color:var(--primary-ink)}
-#reviewHint{color:var(--warning-ink);font-size:13px;text-align:left;white-space:normal}
-#viewbar:has(#reviewHint:not([hidden])){flex-wrap:wrap;gap:4px 16px}
+#reviewHint{padding:4px 10px;border-radius:var(--control-radius);background:var(--warning-bg);color:var(--warning-ink);font-size:13px;text-align:left;white-space:normal}
+#reviewHint:hover{box-shadow:inset 0 0 0 1px var(--warning-border)}
 #assistStatus:empty{display:none}
 .rt-record-templates{white-space:normal;text-align:left}
 .rt-record-templates textarea{min-height:96px;line-height:1.5}
@@ -1360,35 +1427,36 @@ body.cell-editing:has(.rt-shell) #editBar{display:none!important}
 .rt-record-templates .assist-controls{grid-template-columns:repeat(auto-fit,minmax(min(100%,152px),1fr))}
 .is-stats .toolbar-wrap,.is-stats .mobile-period,.is-stats #headingSub,.is-stats .date-jump{display:none!important}
 body.is-stats #main{max-width:1420px}
-.stats-page{padding:0 2px 20px;font-size:14px;color:var(--text);font-variant-numeric:tabular-nums;--card-pad:20px;--card-gap:16px}
+.stats-page{padding:0 2px 20px;font-size:14px;color:var(--text);font-variant-numeric:tabular-nums;--card-pad:20px;--card-gap:14px;--heat-none:color-mix(in srgb,var(--text-3) 17%,var(--surface));--heat-rest:color-mix(in srgb,var(--text-3) 6%,var(--surface));--heat-light:color-mix(in srgb,var(--primary) 30%,var(--surface));--heat-mid:color-mix(in srgb,var(--primary) 65%,var(--surface));--heat-strong:var(--primary-solid)}
 .stats-actions,.stats-head,.stats-key{display:flex;align-items:center;gap:12px}
 .stats-actions{margin-bottom:16px;flex-wrap:wrap}
-.stats-actions select{height:36px;padding:0 12px;font-size:15px;color:var(--text);border:1px solid var(--border-strong);background:var(--surface);border-radius:10px;min-width:102px;font-weight:600}
+.stats-actions select{height:36px;padding:0 12px;font-size:15px;color:var(--text);border:1px solid var(--border-strong);background:var(--surface);border-radius:var(--control-radius);min-width:102px;font-weight:600}
 #statsSummary{margin-left:auto}
 .stats-cards,.stats-split{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--card-gap)}
-.stats-cards article,.stats-box{border:1px solid var(--border);background:var(--surface);border-radius:16px;padding:var(--card-pad);min-width:0}
+.stats-cards,.stats-box{border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);min-width:0}
+.stats-box{padding:var(--card-pad)}
+.stats-cards{gap:0;padding-block:18px}
+.stats-cards article{position:relative;padding-inline:var(--card-pad);min-width:0}
+.stats-cards article+article{border-left:1px solid var(--grid)}
+.stats-cards small span{font-weight:700;color:var(--text-2)}
 .stats-cards article>span{display:flex;align-items:center;gap:7px;color:var(--text-2);font-weight:500}
-.stats-cards article>span::before{content:"";width:8px;height:8px;background:var(--primary);border-radius:3px}
-.stats-cards article:nth-child(2)>span::before{background:var(--mint)}
-.stats-cards article:nth-child(3)>span::before{background:var(--purple)}
-.stats-cards article:nth-child(4)>span::before{background:var(--coral)}
-.stats-cards strong{display:block;font-size:30px;line-height:1.25;margin:9px 0 3px;letter-spacing:-.02em}
+.stats-cards strong{display:block;font-size:30px;line-height:1.25;margin:4px 0 3px;letter-spacing:-.02em}
 .stats-page small,#statsPeriod,.stats-key,.stats-months{font-size:12px;color:var(--text-3)}
 .stats-box{margin-top:var(--card-gap)}
 .stats-box h2{font-size:16px;font-weight:650;letter-spacing:0;margin:0;line-height:1.5}
 .stats-box>small{display:block;margin-top:8px}
 .stats-head{justify-content:space-between;flex-wrap:wrap}
 .stats-key{gap:5px}
-.stats-key i{display:block;width:11px;height:11px;border-radius:3px;background:var(--surface-3)}
-.stats-key i:nth-of-type(2){background:var(--primary-soft-2)}
-.stats-key i:nth-of-type(3){background:#8ab7ff}
-.stats-key i:last-of-type{background:var(--primary-solid)}
-.stats-scroll{overflow-x:auto;scrollbar-width:thin;margin-top:16px;padding:3px}
+.stats-key i{display:block;width:11px;height:11px;border-radius:3px;background:var(--heat-none)}
+.stats-key i:nth-of-type(2){background:var(--heat-light)}
+.stats-key i:nth-of-type(3){background:var(--heat-mid)}
+.stats-key i:last-of-type{background:var(--heat-strong)}
+.stats-scroll{overflow-x:auto;scrollbar-width:thin;overscroll-behavior-x:contain;padding:3px}
 .stats-grid{min-width:730px}
 .stats-months,.assist-heat{display:grid;grid-template-columns:repeat(var(--weeks),minmax(0,1fr));gap:3px}
-.stats-months{margin-bottom:6px}
+.stats-months{height:18px;line-height:18px;margin-bottom:6px}
 .assist-heat button{max-height:19px}
-.assist-heat button:disabled{opacity:.35;cursor:default;outline:none}
+.assist-heat button:disabled{opacity:.55;cursor:default;outline:none}
 .stats-split{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
 .stats-split .stats-key i:first-of-type{background:var(--primary)}
 .stats-split .stats-key i:last-of-type{background:var(--coral);margin-left:6px}
@@ -1399,11 +1467,11 @@ body.is-stats #main{max-width:1420px}
 .stats-month b{display:block;background:var(--coral)}
 .stats-month>span{font-size:11px;color:var(--text-2);padding-bottom:3px}
 .stats-month small{position:absolute;top:calc(100% + 8px);font-size:11px}
-.stats-rank{margin-top:15px;max-height:170px;overflow:auto;scrollbar-width:thin;padding-right:5px;overflow-wrap:anywhere}
-.stats-rank .assist-rank{font-size:13px;gap:6px;margin:0 0 14px}
+.stats-rank{margin-top:15px;max-height:184px;overflow:auto;scrollbar-width:thin;padding-right:5px;overflow-wrap:anywhere}
+.stats-rank .assist-rank{font-size:14px;gap:5px;margin:0 0 12px}.stats-rank .assist-rank:last-child{margin-bottom:0}.stats-rank .assist-rank strong{font-weight:600}
 @media(max-width:1060px){.stats-page{--card-pad:14px;--card-gap:10px}.stats-split{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:620px){
- .stats-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stats-cards{grid-template-columns:repeat(2,minmax(0,1fr));padding:0}.stats-cards article{padding:13px}.stats-cards article:nth-child(odd){border-left:0}.stats-cards article:nth-child(n+3){border-top:1px solid var(--grid)}
  .stats-cards strong{font-size:24px}
  .stats-cards article>span{font-size:13px}
  #statsPeriod{order:3;flex-basis:100%}
@@ -1418,7 +1486,7 @@ body.is-stats #main{max-width:1420px}
  .mobile-nav button[data-view="more"]{flex-basis:30px}
 }
 @media(max-width:445px){.mobile-nav button:not([data-view="more"]) .ui-icon{display:none}.mobile-nav button{padding:0 2px}}
-@media(max-width:365px){.search-wrap kbd{display:none}.search-wrap input{padding-right:34px}.stats-cards article{padding:11px}.stats-cards article>span::before{display:none}}
+@media(max-width:365px){.search-wrap kbd{display:none}.search-wrap input{padding-right:34px}.stats-cards article{padding:11px}}
 
 @media(max-width:500px){
  .schedule-fields,.schedule-fields>.date-range{grid-template-columns:minmax(0,1fr)}
@@ -1556,6 +1624,7 @@ Full sources and license notices are also recorded in licenses/.
         <div class="period-nav" id="periodNav"><button class="icon-button" id="prevPeriod" title="上一个月" data-i18n-title="shell.previousMonth" aria-label="上一个月" data-i18n-label="shell.previousMonth"><svg class="ui-icon" aria-hidden="true"><use href="#i-chev-l"/></svg></button><span id="periodRange"></span><button class="icon-button" id="nextPeriod" title="下一个月" data-i18n-title="shell.nextMonth" aria-label="下一个月" data-i18n-label="shell.nextMonth"><svg class="ui-icon" aria-hidden="true"><use href="#i-chev-r"/></svg></button></div>
         <button class="button mobile-period work-only" id="mobilePeriod"><span data-i18n="shell.switchPeriod">切换年月</span></button>
         <p id="headingSub"></p>
+        <button type="button" class="text-button" id="reviewHint" hidden></button>
       </div>
       <div class="heading-actions">
         <div class="hours-head-tools" id="hoursHeadTools" aria-label="页面工具" data-i18n-label="shell.pageTools"><div class="header-tools-group" id="headerActionTools"></div><div class="header-tools-group" id="headerSupportTools"></div></div>
@@ -1581,7 +1650,7 @@ Full sources and license notices are also recorded in licenses/.
       <select id="projectFilter" class="work-only" aria-label="按项目筛选" data-i18n-label="shell.filterProject"><option value="" data-i18n="shell.allProjects">全部项目</option></select><button class="button icon-only work-only" id="manageProjects" title="项目（介绍、状态、版本）" data-i18n-title="shell.projectHint" aria-label="项目" data-i18n-label="shell.projects" disabled><svg class="ui-icon" aria-hidden="true"><use href="#i-tag"/></svg></button>
       </div>
     </section></div>
-    <div class="viewbar" id="viewbar" hidden><button type="button" class="text-button" id="reviewHint" hidden></button><div id="viewDescription"></div><div class="tip" id="usageTip" hidden><svg class="ui-icon" aria-hidden="true"><use href="#i-info"/></svg><span><span data-i18n="shell.usageTip">拖动可选择同列多个单元格 · 右键查看更多操作 · 双击或按 Enter 编辑</span></span><button class="text-button" id="tipDismiss" type="button"><span data-i18n="shell.understood">知道了</span></button></div></div>
+    <div class="viewbar" id="viewbar" hidden><div id="viewDescription"></div><div class="tip" id="usageTip" hidden><svg class="ui-icon" aria-hidden="true"><use href="#i-info"/></svg><span><span data-i18n="shell.usageTip">拖动可选择同列多个单元格 · 右键查看更多操作 · 双击或按 Enter 编辑</span></span><button class="text-button" id="tipDismiss" type="button"><span data-i18n="shell.understood">知道了</span></button></div></div>
     <div id="recordsView"></div>
   </main>
 </div>
@@ -1684,7 +1753,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.Work
 })(globalThis);
 
 WorklogI18n.register({"zh-CN":{"about.tap":"摸鱼一下","about.reward":"摸鱼 +1","about.critical":"暴击 ×{n}","about.criticalSpeech":"暴击，第 {n} 级"},"en":{"about.tap":"Take a tiny break","about.reward":"Break +1","about.critical":"Crit ×{n}","about.criticalSpeech":"Critical hit, level {n}"}});
-WorklogI18n.register({"zh-CN":{"assist.review":"查漏补缺","assist.search":"高级搜索","assist.stats":"年度统计","assist.templates":"记录模板","assist.health":"数据健康","assist.changed":"数据已变化，请重新打开后核对。","assist.searchWait":"请等搜索完成。搜索失败时请重新搜索。","assist.filtered":"筛选结果","assist.loading":"正在读取，请稍候…","assist.replace":"重新生成将替换手动编辑的内容。可在本窗口恢复上次编辑，继续吗？","assist.invalid":"内容无效，请核对名称、日期范围和填写内容。","assist.done":"已完成","assist.open":"待办","assist.project":"项目","assist.any":"全部","assist.date":"日期","assist.start":"开始日期","assist.end":"结束日期","assist.daily":"日常工作","assist.dev":"开发进度","assist.meeting":"会议纪要","assist.fix":"问题排查","assist.release":"项目交付","assist.weekly":"周报汇总","assist.dailyBody":"[[date]] · [[project]]\n1. 今日进展：[[进展]]\n- [ ] [[下一步]]","assist.devBody":"[[date]] · [[project]]\n1. 实现：[[功能]]\n2. 验证：[[验证结果]]\n- [ ] [[待解决问题]]","assist.meetingBody":"[[date]] · [[主题]]\n1. 结论：[[结论]]\n- [ ] [[行动项]]","assist.fixBody":"[[date]] · [[project]]\n1. 现象：[[现象]]\n2. 原因：[[原因]]\n3. 处理：[[结果]]","assist.releaseBody":"[[project]] · [[版本]]\n1. 交付：[[交付内容]]\n2. 验收：[[验收状态]]","assist.weeklyBody":"[[date]] · [[project]]\n1. 本周成果：[[成果]]\n2. 风险：[[风险]]\n- [ ] [[下周计划]]","assist.name":"名称","assist.body":"模板正文","assist.saveTemplate":"保存为自定义模板","assist.remove":"删除","assist.variables":"[[date]] 和 [[project]] 取自当前记录。可使用 [[字段名]] 添加自定义字段。","assist.insert":"插入正文","assist.removeConfirm":"删除选中项？","assist.overwrite":"同名项已存在，确认替换？","assist.added":"已更新，保存进度见页面保存状态。","assist.noText":"缺少正文","assist.noProject":"未关联项目","assist.noClock":"缺少打卡","assist.noStart":"缺少上班卡","assist.noEnd":"缺少下班卡","assist.result":"工作记录","assist.week":"本周","assist.month":"本月","assist.status":"筛选条件","assist.term":"包含关键词","assist.exclude":"排除关键词","assist.type":"日期类型","assist.weekday":"工作日","assist.overtime":"加班","assist.leave":"请假","assist.vacation":"休假","assist.rest":"休息日","assist.holiday":"节假日","assist.saved":"常用筛选","assist.choose":"选择筛选","assist.saveFilter":"保存筛选","assist.ignored":"已忽略","assist.count":"共 {n} 条","assist.locate":"定位记录","assist.finish":"完成","assist.reopen":"重新打开","assist.carry":"带到今天","assist.carryConfirm":"复制任务到今天并保留原任务？","assist.clock":"补卡","assist.undoIgnore":"取消忽略","assist.ignore":"忽略","assist.more":"加载更多","assist.run":"查询","assist.year":"年度","assist.annual":"生成年度总结","assist.active":"实际工作日","assist.inactive":"无有效工作","assist.restDays":"休息及休假日","assist.hours":"总工时 (h)","assist.extra":"加班 (h)","assist.heat":"年度工作热力图","assist.legend":"颜色越深，工时越多。仅有正文的日期为浅蓝色，满 8 小时显示深蓝色。","assist.trend":"每月工时 / 加班（小时）","assist.ranking":"项目参与天数","assist.rankHint":"按项目和日期去重，同日多项目共享工时。","assist.empty":"暂无数据","assist.outside":"请选择当前业务目录以外的独立位置。","assist.badCopy":"备份未通过完整核验，请保留原目录并重新备份。","assist.backupInfo":"检查清单、历史引用和校验值。备份会在所选位置新建目录并逐文件核验。请另存程序文件。验证时请选择副本内的数据目录。","assist.audit":"完整性检查","assist.backup":"创建备份","assist.verify":"验证副本","assist.history":"历史版本","assist.reminder":"本浏览器近 30 天内未记录已核验的备份，建议备份到其他磁盘。","assist.recent":"本浏览器近 30 天内有已核验的备份。","assist.saveFirst":"请先确认页面已保存。","assist.backed":"备份已创建并核验","assist.different":"副本与当前目录有差异，可能是不同时间的版本。","assist.verified":"副本与当前数据目录完全一致。","assist.healthy":"当前清单及历史引用校验通过。","assist.size":"目录大小","assist.unused":"未引用对象","assist.files":"文件数","assist.pending":"待处理请求","assist.receipts":"更新回执","assist.compare":"比较差异","assist.calendar":"日历有变化","assist.catalog":"项目、模板或筛选偏好有变化","assist.rules":"工时规则有变化","assist.merges":"合并关系有变化","assist.counts":"相较历史版本，新增 {a} 条，修改 {b} 条，删除 {c} 条，打卡变更 {d} 天，工时变化 {h} h，项目变更 {p} 个。","assist.before":"历史版本","assist.current":"当前版本","assist.restoreHint":"按记录恢复正文和项目，按日恢复记录和打卡。配置与合并关系保持不变。均先创建恢复前快照。","assist.restoreRow":"恢复这条记录","assist.restoreDate":"恢复这一天","assist.locked":"涉及合并单元格，请使用整套恢复。","assist.rowConfirm":"恢复 {date} 的这条记录？","assist.dayConfirm":"替换 {date} 全部记录和打卡？","assist.nav":"统计","assist.notice":"本月有 {n} 天记录待补全 · 查看","assist.backupLabel":"数据备份","assist.verifyHint":"与当前目录比较","assist.through":"截至 {date}","assist.vs":"较去年同期 {diff}","assist.noPrior":"暂无完整同期记录","assist.monthShort":"{n}月","assist.less":"少","assist.moreWork":"多","assist.total":"总工时","assist.taskFilter":"未完成任务"},"en":{"assist.review":"Review","assist.search":"Advanced search","assist.stats":"Annual statistics","assist.templates":"Templates","assist.health":"Data health","assist.changed":"Data changed. Reopen and review.","assist.searchWait":"Wait for the search to finish. Retry failed searches.","assist.filtered":"Filtered","assist.loading":"Loading…","assist.replace":"Regenerate and replace your edits? You can recover the previous edit in this dialog.","assist.invalid":"Check the name, date range and content.","assist.done":"Completed","assist.open":"Open tasks","assist.project":"Project","assist.any":"All","assist.date":"Date","assist.start":"Start date","assist.end":"End date","assist.daily":"Daily log","assist.dev":"Development","assist.meeting":"Meeting notes","assist.fix":"Investigation","assist.release":"Delivery","assist.weekly":"Weekly report","assist.dailyBody":"[[date]] · [[project]]\n1. Progress: [[Progress]]\n- [ ] [[Next step]]","assist.devBody":"[[date]] · [[project]]\n1. Implementation: [[Feature]]\n2. Verification: [[Result]]\n- [ ] [[Open issue]]","assist.meetingBody":"[[date]] · [[Topic]]\n1. Decisions: [[Decisions]]\n- [ ] [[Action item]]","assist.fixBody":"[[date]] · [[project]]\n1. Symptom: [[Symptom]]\n2. Cause: [[Cause]]\n3. Outcome: [[Outcome]]","assist.releaseBody":"[[project]] · [[Version]]\n1. Delivered: [[Scope]]\n2. Acceptance: [[Status]]","assist.weeklyBody":"[[date]] · [[project]]\n1. Results: [[Results]]\n2. Risks: [[Risks]]\n- [ ] [[Next week]]","assist.name":"Name","assist.body":"Template text","assist.saveTemplate":"Save custom template","assist.remove":"Delete","assist.variables":"Use [[date]] and [[project]] from the current entry, or [[field name]] for a custom field.","assist.insert":"Insert text","assist.removeConfirm":"Delete the selected item?","assist.overwrite":"Replace the item with this name?","assist.added":"Updated. Check the save indicator for progress.","assist.noText":"Missing text","assist.noProject":"No project","assist.noClock":"Missing punches","assist.noStart":"Missing start","assist.noEnd":"Missing end","assist.result":"Work log","assist.week":"This week","assist.month":"This month","assist.status":"Filter","assist.term":"Include keywords","assist.exclude":"Exclude keywords","assist.type":"Day type","assist.weekday":"Workday","assist.overtime":"Overtime","assist.leave":"Leave","assist.vacation":"Vacation","assist.rest":"Rest day","assist.holiday":"Holiday","assist.saved":"Saved filters","assist.choose":"Select a filter","assist.saveFilter":"Save filter","assist.ignored":"Ignored","assist.count":"Results · {n}","assist.locate":"Go to record","assist.finish":"Complete","assist.reopen":"Reopen","assist.carry":"Copy to today","assist.carryConfirm":"Copy this task to today and keep the original?","assist.clock":"Edit time","assist.undoIgnore":"Unignore","assist.ignore":"Ignore","assist.more":"Show more","assist.run":"Show results","assist.year":"Year","assist.annual":"Annual summary","assist.active":"Days worked","assist.inactive":"No work recorded","assist.restDays":"Days off","assist.hours":"Total hours","assist.extra":"Overtime hours","assist.heat":"Activity calendar","assist.legend":"Deeper blue indicates more hours. Light blue shows text only, dark blue shows 8 hours or more.","assist.trend":"Monthly hours / overtime (h)","assist.ranking":"Days per project","assist.rankHint":"Each project counts once per date. Hours are shared across projects.","assist.empty":"No data","assist.outside":"Select a separate location outside the active data folder.","assist.badCopy":"Backup verification failed. Keep the original and retry.","assist.backupInfo":"Check manifest, history and hashes. Backup creates a new folder and verifies every file. Keep the HTML separately. Select the copied data folder to verify.","assist.audit":"Run checks","assist.backup":"Create backup","assist.verify":"Verify copy","assist.history":"History","assist.reminder":"No verified backup recorded in this browser in 30 days. Back up to another drive.","assist.recent":"Verified backup recorded in this browser within 30 days.","assist.saveFirst":"Wait until changes are saved.","assist.backed":"Backup created and verified","assist.different":"Copy differs from the current folder. It may be an earlier version.","assist.verified":"Copy matches the current data folder.","assist.healthy":"Current and historical references verified.","assist.size":"Folder size","assist.unused":"Unreferenced objects","assist.files":"Files","assist.pending":"Pending updates","assist.receipts":"Receipts","assist.compare":"Compare","assist.calendar":"Calendar changed","assist.catalog":"Projects or preferences changed","assist.rules":"Time rules changed","assist.merges":"Merges changed","assist.counts":"Since snapshot · Added {a}, edited {b}, deleted {c}, time changes {d} days, hours change {h} h, changed projects {p}.","assist.before":"Snapshot","assist.current":"Current","assist.restoreHint":"Restore one entry’s text and project, or a day’s rows and punches. Settings and merges are preserved. A snapshot is created first.","assist.restoreRow":"Restore entry","assist.restoreDate":"Restore day","assist.locked":"Merged cells require a full restore.","assist.rowConfirm":"Restore this entry on {date}?","assist.dayConfirm":"Replace all records and punches on {date}?","assist.nav":"Stats","assist.notice":"Review {n} {n|day|days} with missing entries","assist.backupLabel":"Data backup","assist.verifyHint":"Compare with current folder","assist.through":"Through {date}","assist.vs":"vs. last year {diff}","assist.noPrior":"No comparable period","assist.monthShort":"{n}","assist.less":"Less","assist.moreWork":"More","assist.total":"Hours","assist.taskFilter":"Open tasks"}});
+WorklogI18n.register({"zh-CN":{"assist.review":"查漏补缺","assist.search":"高级搜索","assist.stats":"年度统计","assist.templates":"记录模板","assist.health":"数据健康","assist.changed":"数据已变化，请重新打开后核对。","assist.searchWait":"请等搜索完成。搜索失败时请重新搜索。","assist.filtered":"筛选结果","assist.loading":"正在读取，请稍候…","assist.replace":"重新生成将替换手动编辑的内容。可在本窗口恢复上次编辑，继续吗？","assist.invalid":"内容无效，请核对名称、日期范围和填写内容。","assist.done":"已完成","assist.open":"待办","assist.project":"项目","assist.any":"全部","assist.date":"日期","assist.start":"开始日期","assist.end":"结束日期","assist.daily":"日常工作","assist.dev":"开发进度","assist.meeting":"会议纪要","assist.fix":"问题排查","assist.release":"项目交付","assist.weekly":"周报汇总","assist.dailyBody":"[[date]] · [[project]]\n1. 今日进展：[[进展]]\n- [ ] [[下一步]]","assist.devBody":"[[date]] · [[project]]\n1. 实现：[[功能]]\n2. 验证：[[验证结果]]\n- [ ] [[待解决问题]]","assist.meetingBody":"[[date]] · [[主题]]\n1. 结论：[[结论]]\n- [ ] [[行动项]]","assist.fixBody":"[[date]] · [[project]]\n1. 现象：[[现象]]\n2. 原因：[[原因]]\n3. 处理：[[结果]]","assist.releaseBody":"[[project]] · [[版本]]\n1. 交付：[[交付内容]]\n2. 验收：[[验收状态]]","assist.weeklyBody":"[[date]] · [[project]]\n1. 本周成果：[[成果]]\n2. 风险：[[风险]]\n- [ ] [[下周计划]]","assist.name":"名称","assist.body":"模板正文","assist.saveTemplate":"保存为自定义模板","assist.remove":"删除","assist.variables":"[[date]] 和 [[project]] 取自当前记录。可使用 [[字段名]] 添加自定义字段。","assist.insert":"插入正文","assist.removeConfirm":"删除选中项？","assist.overwrite":"同名项已存在，确认替换？","assist.added":"已更新，保存进度见页面保存状态。","assist.noText":"缺少正文","assist.noProject":"未关联项目","assist.noClock":"缺少打卡","assist.noStart":"缺少上班卡","assist.noEnd":"缺少下班卡","assist.result":"工作记录","assist.week":"本周","assist.month":"本月","assist.status":"筛选条件","assist.term":"包含关键词","assist.exclude":"排除关键词","assist.type":"日期类型","assist.weekday":"工作日","assist.overtime":"加班","assist.leave":"请假","assist.vacation":"休假","assist.rest":"休息日","assist.holiday":"节假日","assist.saved":"常用筛选","assist.choose":"选择筛选","assist.saveFilter":"保存筛选","assist.ignored":"已忽略","assist.count":"共 {n} 条","assist.locate":"定位记录","assist.finish":"完成","assist.reopen":"重新打开","assist.carry":"带到今天","assist.carryConfirm":"复制任务到今天并保留原任务？","assist.clock":"补卡","assist.undoIgnore":"取消忽略","assist.ignore":"忽略","assist.more":"加载更多","assist.run":"查询","assist.year":"年度","assist.annual":"生成年度总结","assist.active":"实际工作日","assist.inactive":"无有效工作","assist.restDays":"休息及休假日","assist.hours":"总工时 (h)","assist.extra":"加班 (h)","assist.heat":"年度工作热力图","assist.legend":"蓝色越深，工时越多。浅蓝表示仅有正文，深蓝表示满 8 小时。","assist.trend":"每月工时 / 加班（小时）","assist.ranking":"项目参与天数","assist.rankHint":"同一项目每天只计一次，工时不按项目分摊。","assist.empty":"暂无数据","assist.outside":"请选择当前业务目录以外的独立位置。","assist.badCopy":"备份未通过完整核验，请保留原目录并重新备份。","assist.backupInfo":"检查清单、历史引用和校验值。备份会在所选位置新建目录并逐文件核验。请另存程序文件。验证时请选择副本内的数据目录。","assist.audit":"完整性检查","assist.backup":"创建备份","assist.verify":"验证副本","assist.history":"历史版本","assist.reminder":"本浏览器近 30 天内未记录已核验的备份，建议备份到其他磁盘。","assist.recent":"本浏览器近 30 天内有已核验的备份。","assist.saveFirst":"请先确认页面已保存。","assist.backed":"备份已创建并核验","assist.different":"副本与当前目录有差异，可能是不同时间的版本。","assist.verified":"副本与当前数据目录完全一致。","assist.healthy":"当前清单及历史引用校验通过。","assist.size":"目录大小","assist.unused":"未引用对象","assist.files":"文件数","assist.pending":"待处理请求","assist.receipts":"更新回执","assist.compare":"比较差异","assist.calendar":"日历有变化","assist.catalog":"项目、模板或筛选偏好有变化","assist.rules":"工时规则有变化","assist.merges":"合并关系有变化","assist.counts":"相较历史版本，新增 {a} 条，修改 {b} 条，删除 {c} 条，打卡变更 {d} 天，工时变化 {h} h，项目变更 {p} 个。","assist.before":"历史版本","assist.current":"当前版本","assist.restoreHint":"按记录恢复正文和项目，按日恢复记录和打卡。配置与合并关系保持不变。均先创建恢复前快照。","assist.restoreRow":"恢复这条记录","assist.restoreDate":"恢复这一天","assist.locked":"涉及合并单元格，请使用整套恢复。","assist.rowConfirm":"恢复 {date} 的这条记录？","assist.dayConfirm":"替换 {date} 全部记录和打卡？","assist.nav":"统计","assist.notice":"{n} 天待补全 ›","assist.backupLabel":"数据备份","assist.verifyHint":"与当前目录比较","assist.through":"截至 {date}","assist.vs":"较去年同期 {diff}","assist.noPrior":"暂无完整同期记录","assist.monthShort":"{n}月","assist.less":"少","assist.moreWork":"多","assist.total":"总工时","assist.taskFilter":"未完成任务","assist.beforeStart":"起始日前","assist.futureDay":"未来日期","assist.noActivity":"无工作记录","assist.noStats":"本年度暂无工作记录","assist.emptyRank":"暂无关联项目","assist.heatHelp":"选择日期查看记录","assist.untracked":"记录范围外"},"en":{"assist.review":"Review","assist.search":"Advanced search","assist.stats":"Annual statistics","assist.templates":"Templates","assist.health":"Data health","assist.changed":"Data changed. Reopen and review.","assist.searchWait":"Wait for the search to finish. Retry failed searches.","assist.filtered":"Filtered","assist.loading":"Loading…","assist.replace":"Regenerate and replace your edits? You can recover the previous edit in this dialog.","assist.invalid":"Check the name, date range and content.","assist.done":"Completed","assist.open":"Open tasks","assist.project":"Project","assist.any":"All","assist.date":"Date","assist.start":"Start date","assist.end":"End date","assist.daily":"Daily log","assist.dev":"Development","assist.meeting":"Meeting notes","assist.fix":"Investigation","assist.release":"Delivery","assist.weekly":"Weekly report","assist.dailyBody":"[[date]] · [[project]]\n1. Progress: [[Progress]]\n- [ ] [[Next step]]","assist.devBody":"[[date]] · [[project]]\n1. Implementation: [[Feature]]\n2. Verification: [[Result]]\n- [ ] [[Open issue]]","assist.meetingBody":"[[date]] · [[Topic]]\n1. Decisions: [[Decisions]]\n- [ ] [[Action item]]","assist.fixBody":"[[date]] · [[project]]\n1. Symptom: [[Symptom]]\n2. Cause: [[Cause]]\n3. Outcome: [[Outcome]]","assist.releaseBody":"[[project]] · [[Version]]\n1. Delivered: [[Scope]]\n2. Acceptance: [[Status]]","assist.weeklyBody":"[[date]] · [[project]]\n1. Results: [[Results]]\n2. Risks: [[Risks]]\n- [ ] [[Next week]]","assist.name":"Name","assist.body":"Template text","assist.saveTemplate":"Save custom template","assist.remove":"Delete","assist.variables":"Use [[date]] and [[project]] from the current entry, or [[field name]] for a custom field.","assist.insert":"Insert text","assist.removeConfirm":"Delete the selected item?","assist.overwrite":"Replace the item with this name?","assist.added":"Updated. Check the save indicator for progress.","assist.noText":"Missing text","assist.noProject":"No project","assist.noClock":"Missing punches","assist.noStart":"Missing start","assist.noEnd":"Missing end","assist.result":"Work log","assist.week":"This week","assist.month":"This month","assist.status":"Filter","assist.term":"Include keywords","assist.exclude":"Exclude keywords","assist.type":"Day type","assist.weekday":"Workday","assist.overtime":"Overtime","assist.leave":"Leave","assist.vacation":"Vacation","assist.rest":"Rest day","assist.holiday":"Holiday","assist.saved":"Saved filters","assist.choose":"Select a filter","assist.saveFilter":"Save filter","assist.ignored":"Ignored","assist.count":"Results · {n}","assist.locate":"Go to record","assist.finish":"Complete","assist.reopen":"Reopen","assist.carry":"Copy to today","assist.carryConfirm":"Copy this task to today and keep the original?","assist.clock":"Edit time","assist.undoIgnore":"Unignore","assist.ignore":"Ignore","assist.more":"Show more","assist.run":"Show results","assist.year":"Year","assist.annual":"Annual summary","assist.active":"Days worked","assist.inactive":"No work recorded","assist.restDays":"Days off","assist.hours":"Total hours","assist.extra":"Overtime hours","assist.heat":"Activity calendar","assist.legend":"Blue deepens with hours worked. Pale blue is text only, dark blue is 8 h or more.","assist.trend":"Monthly hours / overtime (h)","assist.ranking":"Days per project","assist.rankHint":"Each project counts once per day. Hours are not split between projects.","assist.empty":"No data","assist.outside":"Select a separate location outside the active data folder.","assist.badCopy":"Backup verification failed. Keep the original and retry.","assist.backupInfo":"Check manifest, history and hashes. Backup creates a new folder and verifies every file. Keep the HTML separately. Select the copied data folder to verify.","assist.audit":"Run checks","assist.backup":"Create backup","assist.verify":"Verify copy","assist.history":"History","assist.reminder":"No verified backup recorded in this browser in 30 days. Back up to another drive.","assist.recent":"Verified backup recorded in this browser within 30 days.","assist.saveFirst":"Wait until changes are saved.","assist.backed":"Backup created and verified","assist.different":"Copy differs from the current folder. It may be an earlier version.","assist.verified":"Copy matches the current data folder.","assist.healthy":"Current and historical references verified.","assist.size":"Folder size","assist.unused":"Unreferenced objects","assist.files":"Files","assist.pending":"Pending updates","assist.receipts":"Receipts","assist.compare":"Compare","assist.calendar":"Calendar changed","assist.catalog":"Projects or preferences changed","assist.rules":"Time rules changed","assist.merges":"Merges changed","assist.counts":"Since snapshot · Added {a}, edited {b}, deleted {c}, time changes {d} days, hours change {h} h, changed projects {p}.","assist.before":"Snapshot","assist.current":"Current","assist.restoreHint":"Restore one entry’s text and project, or a day’s rows and punches. Settings and merges are preserved. A snapshot is created first.","assist.restoreRow":"Restore entry","assist.restoreDate":"Restore day","assist.locked":"Merged cells require a full restore.","assist.rowConfirm":"Restore this entry on {date}?","assist.dayConfirm":"Replace all records and punches on {date}?","assist.nav":"Stats","assist.notice":"Review {n} incomplete {n|day|days} ›","assist.backupLabel":"Data backup","assist.verifyHint":"Compare with current folder","assist.through":"Through {date}","assist.vs":"vs. last year {diff}","assist.noPrior":"No comparable period","assist.monthShort":"{n}","assist.less":"Less","assist.moreWork":"More","assist.total":"Hours","assist.taskFilter":"Open tasks","assist.beforeStart":"Before tracking began","assist.futureDay":"Future date","assist.noActivity":"No work logged","assist.noStats":"No work logged this year","assist.emptyRank":"No linked projects","assist.heatHelp":"Select a day to open its entries","assist.untracked":"Outside tracking period"}});
 WorklogI18n.register({"zh-CN":{"exports.taskList":"附上任务清单","exports.recoverDraft":"恢复上次编辑","exports.date":"日期","exports.type":"类型","exports.work":"工作内容","exports.project":"项目","exports.start":"上班","exports.end":"下班","exports.hours":"工时","exports.status":"状态","exports.days":"天数","exports.first":"开始","exports.last":"结束","exports.description":"介绍","exports.version":"版本","exports.note":"说明","exports.sequence":"同日序号","exports.weekday":"星期","exports.clockStart":"上班时间","exports.clockEnd":"下班时间","exports.duration":"工作时长(h)","exports.overtime":"加班(h)","exports.weekPeriod":"周周期","exports.startDate":"开始日期","exports.endDate":"结束日期","exports.validDays":"有效打卡(天)","exports.totalHours":"总工时(h)","exports.averageHours":"日均工时(h)","exports.overtimeHours":"加班时长(h)","exports.missingDays":"待补卡(天)","exports.month":"月份","exports.workSheet":"工作记录","exports.projectsSheet":"项目","exports.versionsSheet":"版本记录","exports.relatedSheet":"相关工作记录","exports.weeklySheet":"按周工时汇总","exports.monthlySheet":"按月工时汇总","exports.dailySheet":"打卡明细","exports.weeksSheet":"按周汇总","exports.monthsSheet":"按月汇总","exports.hoursSheet":"工时","exports.nextDay":"次日 {time}","exports.invalidScope":"请选择有效的导出范围","exports.invalidDates":"请选择有效日期，开始日期不能晚于结束日期","exports.noRecords":"所选范围没有可导出的记录","exports.noClock":"所选范围没有打卡记录","exports.failure":"导出失败：{message}","exports.workDone":"已导出全部记录，含类型、上班、下班、工时，保留列表、任务状态、加粗、删除线和合并关系","exports.projectsDone":"已导出项目介绍、状态、版本及全部相关工作记录","exports.workRowsDone":"已导出 {count} 行记录（含类型、打卡时间与工时）","exports.weeklyDone":"已导出按周工时汇总，共 {count} 周","exports.monthlyDone":"已导出按月工时汇总，共 {count} 个月","exports.workbookDone":"已导出工时综合报表（{rows} 条明细 · {weeks} 周 · {months} 个月）","exports.dailyDone":"已导出打卡明细，共 {count} 条","exports.summaryHeading":"工作汇总（{start} — {end}）","exports.summaryProjectDays":"项目记录 **{days}** 天（共 **{count}** 条）","exports.summaryActualDays":"实际工作 **{days}** 天","exports.summaryRecords":"工作记录 **{count}** 条","exports.summaryPeriodHours":"期间总工时 **{hours}** h","exports.summaryTotalHours":"总工时 **{hours}** h","exports.summaryOvertime":"（加班 **{hours}** h）","exports.summaryProjects":"涉及项目 **{count}** 个","exports.otherWork":"其他工作","exports.summaryEntryDate":"{date}（{weekday}）","exports.cancel":"取消","exports.export":"导出","exports.close":"关闭","exports.to":"至","exports.allRecords":"全部记录","exports.customRange":"自定义日期范围","exports.customDates":"自定义日期","exports.currentMonth":"当前查看月份 · {month}","exports.currentYear":"当前查看年份 · {year}年","exports.currentWeek":"当前查看周 · {start} — {end}","exports.filtered":"当前搜索 / 项目筛选结果（{count} 条）","exports.workTitle":"导出工作记录 Excel","exports.workSubtitle":"选择导出范围","exports.workPreview":"将导出 {rows} 行（涉及 {days} 天），日期范围：{first} — {last}。","exports.workEmpty":"所选范围还没有记录或打卡数据，请更换范围。","exports.hoursTitle":"导出工时 Excel","exports.hoursSubtitle":"选择报表类型与日期范围","exports.reportType":"报表类型","exports.dateRange":"日期范围","exports.dailyTitle":"每日打卡明细","exports.dailyDescription":"上下班时间、时长、加班与类型","exports.weeklyTitle":"按周汇总表","exports.weeklyDescription":"各周出勤天数、总工时、日均与加班","exports.monthlyTitle":"按月汇总表","exports.monthlyDescription":"各月出勤天数、总工时、日均与加班","exports.workbookTitle":"完整三表工作簿","exports.workbookDescription":"同时含打卡明细、周汇总、月汇总","exports.hoursEmpty":"所选范围没有打卡记录，请更换日期范围。","exports.dailyPreview":"将导出 {rows} 条记录，记录日期：{first} — {last}。","exports.weeklyPreview":"将导出 {weeks} 周工时汇总（基于 {rows} 条打卡），记录日期：{first} — {last}。","exports.monthlyPreview":"将导出 {months} 个月工时汇总（基于 {rows} 条打卡），记录日期：{first} — {last}。","exports.workbookPreview":"将导出完整三表工作簿（{rows} 条明细 · {weeks} 周汇总 · {months} 个月汇总），记录日期：{first} — {last}。","exports.nothingToCopy":"当前没有可复制的内容","exports.copyFailed":"复制未完成，请手动选中后按 Ctrl+C","exports.thisWeek":"本周","exports.lastWeek":"上周","exports.biweek":"近两周（双周）","exports.thisMonth":"本月","exports.presetMonth":"{month}月","exports.summaryTitle":"阶段工作汇总","exports.summarySubtitle":"周报 · 双周组会 · 月度复盘","exports.quickPeriods":"快捷时间段","exports.quickRange":"快捷范围","exports.groupBy":"组织方式","exports.byProject":"按项目归类","exports.byDate":"按日期时间线","exports.filterProject":"筛选项目","exports.allProjects":"全部项目","exports.includeHours":"附带工时与天数","exports.markdownAria":"汇总 Markdown 预览与编辑","exports.summaryNote":"自动过滤休息日、请假、休假等非工作标记，保留加粗小标题、列表、任务框与链接；复制前可直接在上方编辑微调。","exports.downloadMd":"下载 .md","exports.copyPlain":"复制纯文本","exports.copyMarkdown":"复制 Markdown","exports.noSummary":"当前范围没有可导出的汇总内容","exports.markdownDone":"已下载 Markdown 汇总文件","exports.plainCopied":"已复制纯文本汇总","exports.markdownCopied":"已复制 Markdown 汇总","exports.statDays":"实际工作 {count} 天","exports.statRecords":"有效记录 {count} 条","exports.statHours":"总工时 {hours} h","exports.statOvertime":"加班 {hours} h","exports.statProjects":"涉及项目 {count} 个","exports.summaryEmpty":"{start} — {end} 暂无有效工作记录（休息、请假等标记已自动排除）","exports.summaryPlaceholder":"所选日期范围内没有工作内容，可切换“近两周”或“本月”查看。","exports.empty":""},"en":{"exports.taskList":"Include task list","exports.recoverDraft":"Recover previous edit","exports.date":"Date","exports.type":"Type","exports.work":"Work description","exports.project":"Project","exports.start":"Clock in","exports.end":"Clock out","exports.hours":"Hours","exports.status":"Status","exports.days":"Days","exports.first":"Start","exports.last":"End","exports.description":"Description","exports.version":"Version","exports.note":"Notes","exports.sequence":"Same-day sequence","exports.weekday":"Weekday","exports.clockStart":"Clock-in time","exports.clockEnd":"Clock-out time","exports.duration":"Worked hours (h)","exports.overtime":"Overtime (h)","exports.weekPeriod":"Week period","exports.startDate":"Start date","exports.endDate":"End date","exports.validDays":"Valid clock days","exports.totalHours":"Total hours (h)","exports.averageHours":"Daily average (h)","exports.overtimeHours":"Overtime hours (h)","exports.missingDays":"Incomplete clock days","exports.month":"Month","exports.workSheet":"Work Records","exports.projectsSheet":"Projects","exports.versionsSheet":"Versions","exports.relatedSheet":"Related Work","exports.weeklySheet":"Weekly Hours Summary","exports.monthlySheet":"Monthly Hours Summary","exports.dailySheet":"Clock Entries","exports.weeksSheet":"Weekly Summary","exports.monthsSheet":"Monthly Summary","exports.hoursSheet":"Hours","exports.nextDay":"Next day {time}","exports.invalidScope":"Select a valid export scope","exports.invalidDates":"Select valid dates; the start date must not be after the end date","exports.noRecords":"No records to export in this range","exports.noClock":"No clock entries in this range","exports.failure":"Export failed: {message}","exports.workDone":"Exported all records with types, clock times and hours; lists, task states, bold, strikethrough and merged cells are preserved","exports.projectsDone":"Exported project descriptions, statuses, versions and all related work records","exports.workRowsDone":"Exported {count} rows with types, clock times and hours","exports.weeklyDone":"Exported hours summaries for {count} weeks","exports.monthlyDone":"Exported hours summaries for {count} months","exports.workbookDone":"Exported hours workbook ({rows} entries · {weeks} weeks · {months} months)","exports.dailyDone":"Exported {count} clock entries","exports.summaryHeading":"Work summary ({start} — {end})","exports.summaryProjectDays":"Project records on **{days}** days (**{count}** entries)","exports.summaryActualDays":"Actual work on **{days}** days","exports.summaryRecords":"**{count}** work records","exports.summaryPeriodHours":"Total hours in period: **{hours}** h","exports.summaryTotalHours":"Total hours: **{hours}** h","exports.summaryOvertime":" (overtime: **{hours}** h)","exports.summaryProjects":"**{count}** projects","exports.otherWork":"Other work","exports.summaryEntryDate":"{date} ({weekday})","exports.cancel":"Cancel","exports.export":"Export","exports.close":"Close","exports.to":"to","exports.allRecords":"All records","exports.customRange":"Custom date range","exports.customDates":"Custom dates","exports.currentMonth":"Current month · {month}","exports.currentYear":"Current year · {year}","exports.currentWeek":"Current week · {start} — {end}","exports.filtered":"Current search / project filter ({count} records)","exports.workTitle":"Export work records to Excel","exports.workSubtitle":"Choose an export scope","exports.workPreview":"Export {rows} rows across {days} days, from {first} to {last}.","exports.workEmpty":"No work records or clock data in this range. Choose another range.","exports.hoursTitle":"Export hours to Excel","exports.hoursSubtitle":"Choose a report type and date range","exports.reportType":"Report type","exports.dateRange":"Date range","exports.dailyTitle":"Daily clock entries","exports.dailyDescription":"Clock-in/out times, hours, overtime and types","exports.weeklyTitle":"Weekly summary","exports.weeklyDescription":"Weekly attendance, total hours, daily average and overtime","exports.monthlyTitle":"Monthly summary","exports.monthlyDescription":"Monthly attendance, total hours, daily average and overtime","exports.workbookTitle":"Complete three-sheet workbook","exports.workbookDescription":"Clock entries, weekly summaries and monthly summaries","exports.hoursEmpty":"No clock entries in this range. Choose another date range.","exports.dailyPreview":"Export {rows} entries, from {first} to {last}.","exports.weeklyPreview":"Export {weeks} weekly summaries from {rows} clock entries, from {first} to {last}.","exports.monthlyPreview":"Export {months} monthly summaries from {rows} clock entries, from {first} to {last}.","exports.workbookPreview":"Export a three-sheet workbook ({rows} entries · {weeks} weekly summaries · {months} monthly summaries), from {first} to {last}.","exports.nothingToCopy":"There is no content to copy","exports.copyFailed":"Copy did not complete. Select the text and press Ctrl+C","exports.thisWeek":"This week","exports.lastWeek":"Last week","exports.biweek":"Two weeks","exports.thisMonth":"This month","exports.presetMonth":"Month {month}","exports.summaryTitle":"Period work summary","exports.summarySubtitle":"Weekly report · Biweekly meeting · Monthly review","exports.quickPeriods":"Quick date ranges","exports.quickRange":"Quick range","exports.groupBy":"Group by","exports.byProject":"Project","exports.byDate":"Date timeline","exports.filterProject":"Filter by project","exports.allProjects":"All projects","exports.includeHours":"Include hours and days","exports.markdownAria":"Preview and edit the Markdown summary","exports.summaryNote":"Non-work markers such as rest days and leave are excluded. Bold headings, lists, task boxes and links are preserved. Edit the text above before copying.","exports.downloadMd":"Download .md","exports.copyPlain":"Copy plain text","exports.copyMarkdown":"Copy Markdown","exports.noSummary":"No summary content to export in this range","exports.markdownDone":"Downloaded the Markdown summary","exports.plainCopied":"Copied the plain-text summary","exports.markdownCopied":"Copied the Markdown summary","exports.statDays":"Actual work: {count} days","exports.statRecords":"Valid records: {count}","exports.statHours":"Total hours: {hours} h","exports.statOvertime":"Overtime: {hours} h","exports.statProjects":"Projects: {count}","exports.summaryEmpty":"No valid work records from {start} to {end} (rest and leave markers are excluded)","exports.summaryPlaceholder":"No work content in this range. Try Two weeks or This month.","exports.empty":""}});
 WorklogI18n.register({"zh-CN":{"hours.invalidFile":"工时文件结构或版本无效","hours.invalidStandard":"标准工时设置无效","hours.invalidTimeSetting":"工时时间设置无效：{value}","hours.invalidAuto":"自动打卡设置无效","hours.lunchOrder":"午休结束必须晚于开始","hours.invalidAutoRange":"自动上班时间范围无效","hours.invalidRecord":"打卡记录格式无效：{value}","hours.invalidEndDate":"下班日期无效：{value}","hours.invalidTime":"打卡时间无效（单次班次不能超过 24 小时）：{value}","hours.invalidRule":"历史工时规则无效：{value}","hours.editTimeTip":"修改打卡时间","hours.clockIn":"上班打卡","hours.clockOut":"下班打卡","hours.clockedInTip":"今天已上班打卡，时间可在日期下修改","hours.clockInTip":"记录今天的上班时间","hours.clockedOutTip":"再次点击会把下班时间更新为现在","hours.clockOutTip":"记录今天的下班时间","hours.alreadyIn":"今天已经上班打卡","hours.needClockIn":"请先上班打卡","hours.deleteTitle":"删除打卡记录","hours.deleted":"已删除打卡记录，可撤销","hours.delete":"删除记录","hours.loadingSave":"正在读取所选日期记录，请稍候再保存。","hours.invalidDate":"请选择有效的打卡日期","hours.changedDuringLoad":"日期或时间已变化，请核对后重新保存","hours.invalidStart":"上班时间请写成 09:30 或 09:30:00","hours.invalidEnd":"下班时间请写成 18:30 或 18:30:00","hours.needTime":"请至少填写一个打卡时间；删除已有记录请使用“删除记录”","hours.invalidNextDay":"次日下班需要有效的下班时间和日期","hours.endBeforeStart":"下班早于上班，请勾选“次日下班”","hours.shiftTooLong":"单次班次不能超过 24 小时","hours.needEarlierConsent":"该日期早于记录起始日，请勾选“同意提前记录起始日”后保存","hours.addTitle":"新增打卡 / 补卡","hours.editTitle":"编辑打卡记录","hours.chooseDateHelp":"选择日期，填写上下班时间","hours.clockDate":"打卡日期","hours.clockTimes":"打卡时间","hours.timeFormat":"时间填写格式","hours.timeFormatHelp":"支持 09:30 或 09:30:00；留空表示该次打卡尚未补齐。","hours.startTime":"上班时间","hours.endTime":"下班时间","hours.to":"至","hours.nextDay":"次日下班","hours.nextDayHelp":"跨午夜班次，最长 24 小时；归属上班日期。","hours.partialHelp":"可先补其中一个时间，保存后可撤销。","hours.frozenHelp":"已有记录保留原午休和标准工时规则。","hours.calculationRules":"工时计算规则","hours.calculationHelp":"工时 = 下班 − 上班 − 与午休重叠的时间。新记录使用当前设置；修改已有记录仍沿用原规则。跨日班次全部归属上班日期。","hours.earlierConsent":"同意提前记录起始日","hours.cancel":"取消","hours.save":"保存","hours.loadingDate":"正在读取该日期记录…","hours.chooseValidDate":"请选择有效日期。","hours.loadedKeepInput":"该日期记录已读取；已保留你刚输入的时间，请核对后保存。","hours.loadedExisting":"这一天已有打卡，已载入原时间；保存将更新该记录。","hours.loadedNew":"这一天尚无打卡，保存后将新增记录。","hours.loadFailed":"读取未完成，请核对错误后重试。","hours.standardRange":"标准工时应在 0 到 24 小时之间","hours.needLunch":"请填写午休的开始和结束时间","hours.lunchEndAfter":"午休结束要晚于开始","hours.needAutoRange":"请填写自动上班的时间范围","hours.autoEndAfter":"自动上班的结束不能早于开始","hours.settingsSaved":"已保存工时设置，可撤销","hours.settings":"工时设置","hours.settingsSubtitle":"计算规则与自动打卡","hours.rules":"工时规则","hours.standardDaily":"每天标准工时","hours.hours":"小时","hours.lunch":"午休时间","hours.lunchStart":"午休开始","hours.lunchEnd":"午休结束","hours.lunchHelp":"仅扣除与打卡时段重叠的午休。","hours.automatic":"自动打卡","hours.autoIn":"自动上班打卡","hours.autoInHelp":"工作日在指定时段打开页面时记录。","hours.autoFrom":"自动上班开始","hours.autoTo":"自动上班结束","hours.autoOut":"自动更新下班时间","hours.autoOutHelp":"离开页面时更新，保留手动打卡和补卡时间。","hours.newRulesHelp":"修改后的计算规则仅用于之后新增的记录，包括补录的新记录。","hours.statisticsRules":"统计口径与历史规则","hours.historyRulesHelp":"旧版记录首次读取时按文件中原设置固定规则。工作日只将超过标准工时的部分计为加班；休息日、节假日和标了加班的日子，全部工时计为加班；请假、休假不计加班。自动打卡开关控制后续触发行为，不追溯修改已保存的历史打卡。","hours.live":"进行中","hours.missing":"待补卡","hours.ended":"已结束","hours.ascending":"从早到晚","hours.descending":"从晚到早","hours.overview":"周／月概览","hours.thisWeek":"本周","hours.thisMonth":"本月","hours.notConnected":"尚未连接记录目录","hours.connectHelp":"连接工作记录目录后查看打卡与工时。","hours.connect":"连接目录","hours.permissionTitle":"需要重新授权目录","hours.permissionHelp":"已有记录和草稿仍保留，请先恢复访问权限。","hours.authorize":"重新授权","hours.unavailable":"工时数据暂不可用","hours.storageIssue":"处理读取／保存问题","hours.noMissing":"没有待补卡记录","hours.noMissingHelp":"当前筛选范围内没有待补齐的打卡。","hours.showAll":"显示全部记录","hours.emptyWeek":"这一周还没有打卡","hours.emptyMonth":"这个月还没有打卡","hours.emptySummary":"还没有可汇总的打卡记录","hours.readOnlyHelp":"当前窗口只读，可切换周期查看已有记录。","hours.emptyHelp":"可以补录打卡，或返回本月查看。","hours.add":"新增／补卡","hours.backMonth":"回到本月","hours.notClocked":"未打卡","hours.start":"上班","hours.end":"下班","hours.editTime":"修改时间","hours.updateOut":"更新下班时间","hours.totalHours":"总工时","hours.overtimeHours":"加班时长","hours.history":"历史","hours.viewDetails":"查看明细","hours.validEntries":"有效打卡","hours.dailyAverage":"日均","hours.cumulativeTotal":"累计总工时","hours.cumulativeOvertime":"累计加班","hours.overallAverage":"总日均","hours.drillHint":"点击任意一行可查看对应每日明细","hours.overtime":"加班","hours.filteredStatsHelp":"统计含该周期全部记录；当前仅显示待补卡明细","hours.help":"工时说明","hours.helpSubtitle":"查看、计算与历史规则","hours.viewAndEdit":"查看与编辑","hours.viewRangeHeading":"查看范围：","hours.viewRangeHelp":"明细可按月或周查看，汇总可按周或月浏览。周概览、月概览与明细独立浏览；点击“查看明细”或汇总行才切换明细范围。","hours.editHeading":"修改与补卡：","hours.editHelp":"鼠标停留在行上可查看提示；双击整行或聚焦后按 Enter 修改。通过“新增／补卡”选择日期，也可以先补一个打卡时间。","hours.calculation":"工时计算","hours.formula":"工时 = 下班时间 − 上班时间 − 重叠午休","hours.statisticsHeading":"统计范围：","hours.statisticsHelp":"今天进行中的工时实时计入；待补卡不计入工时、日均和有效天数。","hours.overtimeHeading":"加班规则：","hours.overtimeHelp":"工作日只计算超过标准工时的部分。休息日、节假日和加班日的工时全部计为加班；请假、休假不计加班。","hours.historyAndData":"历史与数据","hours.historyHeading":"历史规则：","hours.historyHelp":"已有记录保留原午休和标准工时规则，补录的新记录采用当前规则。","hours.midnightHeading":"跨午夜：","hours.midnightHelp":"勾选“次日下班”，最长 24 小时，全部归属上班日期。","hours.deleteHeading":"删除与撤销：","hours.deleteHelp":"在编辑窗口点击“删除记录”，再次确认后才删除；保存和删除均可撤销。","hours.exportHeading":"导出报表：","hours.exportHelp":"“导出 Excel”支持明细、周汇总、月汇总或完整三表工作簿；范围可选全部记录、当前查看月份、当前查看周或自定义日期。","hours.close":"关闭","hours.viewRange":"查看范围","hours.detailDimension":"明细筛选维度","hours.month":"月份","hours.week":"周次","hours.hoursWeek":"工时周次","hours.previousWeek":"查看上一周明细","hours.nextWeek":"查看下一周明细","hours.backWeek":"回到本周","hours.backWeekTip":"将下方明细返回本周","hours.backMonthTip":"将下方明细返回本月","hours.hoursYear":"工时年份","hours.hoursMonth":"工时月份","hours.previousMonth":"查看上一个有记录月份的明细","hours.nextMonth":"查看下一个有记录月份的明细","hours.summaryRange":"汇总范围","hours.summaryYear":"汇总年份筛选","hours.allYears":"全部年份","hours.includesLive":"含今日实时","hours.weekPeriod":"周周期","hours.totalUnit":"总工时 / h","hours.averageUnit":"日均工时 / h","hours.overtimeUnit":"加班时长 / h","hours.date":"日期","hours.missingStart":"缺上班","hours.missingEnd":"缺下班","hours.hoursUnit":"工时 / h","hours.type":"类型","hours.viewSwitch":"工时视图切换","hours.daily":"每日明细","hours.weekly":"按周汇总","hours.monthly":"按月汇总","hours.readOnly":"当前只读，无法修改","hours.editRowTip":"可以双击修改","hours.viewDailyTip":"点击查看每日明细","hours.readOnlyHint":"当前窗口只读，无法修改打卡。","hours.editHint":"双击记录可修改，也可通过新增／补卡选择日期。","hours.exportTip":"选择明细或周／月汇总后导出工时 Excel","hours.exportExcel":"导出 Excel","hours.nextDayTime":"次日 {time}","hours.startOnly":"{time} 起","hours.clockedIn":"上班 {time}","hours.sidebarWeek":"本周","hours.sidebarMonth":"本月","hours.sidebarWeekOT":"本周加班","hours.sidebarMonthOT":"本月加班","hours.sidebarClockedOut":"下班 {time}","hours.sidebarNextDay":"次日","hours.sidebarClockedOutTip":"下班时间：{date} {time}；再次点击更新为当前时间","hours.inSaved":"已上班打卡 {time}，可撤销","hours.outSaved":"已下班打卡 {time}，可撤销","hours.outHoursSaved":"已下班打卡 {time} · {hours} 小时，可撤销","hours.autoInSaved":"已自动上班打卡 {time}","hours.deleteConfirm":"确定删除 {date} 的上下班打卡记录？删除后可撤销。","hours.entrySaved":"已保存 {date} 的打卡记录，可撤销","hours.earlierHelp":"所选日期早于固定记录起始日 {date}；仅在明确同意后才随保存提前起始日。","hours.todayClock":"今日打卡 · {date}","hours.liveHours":"小时 · 实时","hours.missingDays":"{count} 天待补卡","hours.days":"{count} 天","hours.weekCount":"{count} 周","hours.monthCount":"{count} 个月","hours.countPrefix":"共","hours.rangeLabel":"明细范围：","hours.thisWeekTotal":"本周总工时","hours.selectedWeekTotal":"所选周总工时","hours.thisMonthTotal":"本月总工时","hours.selectedMonthTotal":"所选月份总工时","hours.weekOverview":"周概览","hours.monthOverview":"月概览","hours.thisWeekOverview":"周概览 · 本周","hours.selectedWeekOverview":"周概览 · 所选周","hours.thisMonthOverview":"月概览 · 本月","hours.selectedMonthOverview":"月概览 · 所选月","hours.cardBackWeekTip":"仅将周概览返回本周","hours.cardBackMonthTip":"仅将月概览返回本月","hours.cardDetailsWeekTip":"在下方查看该周的每日打卡明细","hours.cardDetailsMonthTip":"在下方查看该月的每日打卡明细","hours.cardPreviousWeek":"查看上一个有记录周的概览","hours.cardNextWeek":"查看下一个有记录周的概览","hours.cardPreviousMonth":"查看上一个有记录月的概览","hours.cardNextMonth":"查看下一个有记录月的概览","hours.currentWeekSuffix":" · 本周","hours.emptySuffix":"（暂无打卡）","hours.yearOption":"{year} 年","hours.monthOption":"{month} 月","hours.todaySuffix":" · 今天","hours.missingSuffix":" · 待补卡","hours.missingFilter":"待补卡 · {count}","hours.missingOnlyFilter":"仅看待补卡 · {count}","hours.rowEditLabel":"{date}，双击或按 Enter 修改打卡记录","hours.rowReadOnlyLabel":"{date}，当前只读，无法修改","hours.summaryRowLabel":"{period}，总工时 {hours} 小时，点击查看明细"},"en":{"hours.invalidFile":"Invalid hours file structure or version","hours.invalidStandard":"Invalid standard hours setting","hours.invalidTimeSetting":"Invalid hours time setting: {value}","hours.invalidAuto":"Invalid automatic clock setting","hours.lunchOrder":"Lunch must end after it starts","hours.invalidAutoRange":"Invalid automatic clock-in time range","hours.invalidRecord":"Invalid clock entry: {value}","hours.invalidEndDate":"Invalid clock-out date: {value}","hours.invalidTime":"Invalid clock time (a shift cannot exceed 24 hours): {value}","hours.invalidRule":"Invalid historical hours rule: {value}","hours.editTimeTip":"Edit clock times","hours.clockIn":"Clock in","hours.clockOut":"Clock out","hours.clockedInTip":"Already clocked in today; edit the time below the date","hours.clockInTip":"Record today's clock-in time","hours.clockedOutTip":"Click again to update the clock-out time to now","hours.clockOutTip":"Record today's clock-out time","hours.alreadyIn":"Already clocked in today","hours.needClockIn":"Please clock in first","hours.deleteTitle":"Delete clock entry","hours.deleted":"Clock entry deleted. You can undo this.","hours.delete":"Delete entry","hours.loadingSave":"Loading entries for the selected date. Please wait before saving.","hours.invalidDate":"Choose a valid clock date","hours.changedDuringLoad":"The date or time changed. Check the values and save again.","hours.invalidStart":"Enter the clock-in time as 09:30 or 09:30:00","hours.invalidEnd":"Enter the clock-out time as 18:30 or 18:30:00","hours.needTime":"Enter at least one clock time. Use “Delete entry” to remove an existing entry.","hours.invalidNextDay":"Next-day clock-out requires a valid clock-out time and date","hours.endBeforeStart":"Clock-out is before clock-in. Select “Clock out next day”.","hours.shiftTooLong":"A shift cannot exceed 24 hours","hours.needEarlierConsent":"This date precedes the record start date. Select “Allow an earlier record start date” before saving.","hours.addTitle":"Add / complete clock entry","hours.editTitle":"Edit clock entry","hours.chooseDateHelp":"Choose a date and enter clock-in and clock-out times","hours.clockDate":"Clock date","hours.clockTimes":"Clock times","hours.timeFormat":"Time format","hours.timeFormatHelp":"Use 09:30 or 09:30:00. Leave blank if that clock time is still missing.","hours.startTime":"Clock-in time","hours.endTime":"Clock-out time","hours.to":"to","hours.nextDay":"Clock out next day","hours.nextDayHelp":"Overnight shifts may last up to 24 hours and belong to the clock-in date.","hours.partialHelp":"You may fill in just one time first. Saving can be undone.","hours.frozenHelp":"Existing entries retain their original lunch and standard-hours rules.","hours.calculationRules":"Hours calculation rules","hours.calculationHelp":"Hours = clock-out − clock-in − overlapping lunch time. New entries use current settings; edits retain the original rules. Overnight shifts belong entirely to the clock-in date.","hours.earlierConsent":"Allow an earlier record start date","hours.cancel":"Cancel","hours.save":"Save","hours.loadingDate":"Loading entries for this date…","hours.chooseValidDate":"Choose a valid date.","hours.loadedKeepInput":"Entries loaded. Your newly entered times have been preserved; check them before saving.","hours.loadedExisting":"An entry exists for this date. Original times loaded; saving will update it.","hours.loadedNew":"No entry exists for this date. Saving will create one.","hours.loadFailed":"Loading did not finish. Check the error and retry.","hours.standardRange":"Standard hours must be between 0 and 24","hours.needLunch":"Enter the lunch start and end times","hours.lunchEndAfter":"Lunch must end after it starts","hours.needAutoRange":"Enter the automatic clock-in time range","hours.autoEndAfter":"The automatic clock-in window cannot end before it starts","hours.settingsSaved":"Hours settings saved. You can undo this.","hours.settings":"Hours settings","hours.settingsSubtitle":"Calculation rules and automatic clocking","hours.rules":"Hours rules","hours.standardDaily":"Standard daily hours","hours.hours":"hours","hours.lunch":"Lunch break","hours.lunchStart":"Lunch start","hours.lunchEnd":"Lunch end","hours.lunchHelp":"Only lunch time overlapping the clocked period is deducted.","hours.automatic":"Automatic clocking","hours.autoIn":"Automatic clock-in","hours.autoInHelp":"Clock in when the page opens during the specified window on a workday.","hours.autoFrom":"Automatic clock-in window start","hours.autoTo":"Automatic clock-in window end","hours.autoOut":"Automatically update clock-out","hours.autoOutHelp":"Update when leaving the page, preserving manual and completed clock times.","hours.newRulesHelp":"Changed rules apply only to entries created afterwards, including newly added past entries.","hours.statisticsRules":"Statistics and historical rules","hours.historyRulesHelp":"Legacy entries freeze the file's original settings when first read. On workdays, only hours above the standard count as overtime. All hours on rest days, holidays and overtime days count as overtime; leave and vacation do not. Automatic clocking switches affect future triggers, not saved historical entries.","hours.live":"In progress","hours.missing":"Incomplete","hours.ended":"Ended","hours.ascending":"Oldest first","hours.descending":"Newest first","hours.overview":"Weekly / monthly overview","hours.thisWeek":"This week","hours.thisMonth":"This month","hours.notConnected":"No records folder connected","hours.connectHelp":"Connect your records folder to view clock entries and hours.","hours.connect":"Connect folder","hours.permissionTitle":"Folder permission required","hours.permissionHelp":"Existing records and drafts are preserved. Restore access permission first.","hours.authorize":"Reauthorize","hours.unavailable":"Hours data temporarily unavailable","hours.storageIssue":"Resolve read / save issues","hours.noMissing":"No incomplete entries","hours.noMissingHelp":"No incomplete clock entries in the current range.","hours.showAll":"Show all entries","hours.emptyWeek":"No clock entries this week","hours.emptyMonth":"No clock entries this month","hours.emptySummary":"No clock entries to summarize","hours.readOnlyHelp":"This window is read-only. Switch periods to view existing entries.","hours.emptyHelp":"Add a clock entry or return to this month.","hours.add":"Add / complete entry","hours.backMonth":"Back to this month","hours.notClocked":"Not clocked in","hours.start":"Clock in","hours.end":"Clock out","hours.editTime":"Edit times","hours.updateOut":"Update clock-out","hours.totalHours":"Total hours","hours.overtimeHours":"Overtime","hours.history":"History","hours.viewDetails":"View details","hours.validEntries":"Valid entries","hours.dailyAverage":"Daily average","hours.cumulativeTotal":"Total hours","hours.cumulativeOvertime":"Total overtime","hours.overallAverage":"Overall daily average","hours.drillHint":"Click a row to view its daily entries","hours.overtime":"Overtime","hours.filteredStatsHelp":"Statistics include all entries in this period; only incomplete entries are shown","hours.help":"Hours guide","hours.helpSubtitle":"Viewing, calculations and historical rules","hours.viewAndEdit":"Viewing and editing","hours.viewRangeHeading":"Viewing range:","hours.viewRangeHelp":"View daily entries by month or week, and summaries by week or month. Weekly and monthly overviews are independent of the details; only “View details” or a summary row changes the detail range.","hours.editHeading":"Editing and completing entries:","hours.editHelp":"Hover over a row for a hint. Double-click a row or focus it and press Enter to edit. Use “Add / complete entry” to choose a date; you may fill in just one clock time first.","hours.calculation":"Hours calculation","hours.formula":"Hours = clock-out time − clock-in time − overlapping lunch","hours.statisticsHeading":"Statistics scope:","hours.statisticsHelp":"Today's ongoing hours are included live. Incomplete entries are excluded from hours, daily averages and valid days.","hours.overtimeHeading":"Overtime rules:","hours.overtimeHelp":"On workdays, only hours above the standard count as overtime. All hours on rest days, holidays and overtime days count as overtime; leave and vacation do not.","hours.historyAndData":"History and data","hours.historyHeading":"Historical rules:","hours.historyHelp":"Existing entries retain their original lunch and standard-hours rules; newly added past entries use current rules.","hours.midnightHeading":"Overnight shifts:","hours.midnightHelp":"Select “Clock out next day”. Shifts may last up to 24 hours and belong entirely to the clock-in date.","hours.deleteHeading":"Deleting and undoing:","hours.deleteHelp":"Click “Delete entry” in the editor, then confirm to delete. Saving and deleting can both be undone.","hours.exportHeading":"Exporting reports:","hours.exportHelp":"“Export Excel” supports daily entries, weekly summaries, monthly summaries or a complete three-sheet workbook. Choose all entries, the viewed month, the viewed week or a custom date range.","hours.close":"Close","hours.viewRange":"View range","hours.detailDimension":"Detail range type","hours.month":"Month","hours.week":"Week","hours.hoursWeek":"Hours week","hours.previousWeek":"View previous week's details","hours.nextWeek":"View next week's details","hours.backWeek":"Back to this week","hours.backWeekTip":"Show this week's details below","hours.backMonthTip":"Show this month's details below","hours.hoursYear":"Hours year","hours.hoursMonth":"Hours month","hours.previousMonth":"View details for the previous recorded month","hours.nextMonth":"View details for the next recorded month","hours.summaryRange":"Summary range","hours.summaryYear":"Filter summary by year","hours.allYears":"All years","hours.includesLive":"Includes today's live hours","hours.weekPeriod":"Week period","hours.totalUnit":"Total hours / h","hours.averageUnit":"Daily average / h","hours.overtimeUnit":"Overtime / h","hours.date":"Date","hours.missingStart":"Missing clock-in","hours.missingEnd":"Missing clock-out","hours.hoursUnit":"Hours / h","hours.type":"Type","hours.viewSwitch":"Switch hours view","hours.daily":"Daily entries","hours.weekly":"Weekly summary","hours.monthly":"Monthly summary","hours.readOnly":"Read-only; editing unavailable","hours.editRowTip":"Double-click to edit","hours.viewDailyTip":"Click to view daily entries","hours.readOnlyHint":"This window is read-only; clock entries cannot be edited.","hours.editHint":"Double-click an entry to edit, or choose a date with Add / complete entry.","hours.exportTip":"Choose daily entries or weekly / monthly summaries to export hours to Excel","hours.exportExcel":"Export Excel","hours.nextDayTime":"Next day {time}","hours.startOnly":"From {time}","hours.clockedIn":"In {time}","hours.sidebarWeek":"Week","hours.sidebarMonth":"Month","hours.sidebarWeekOT":"Week OT","hours.sidebarMonthOT":"Month OT","hours.sidebarClockedOut":"Out {time}","hours.sidebarNextDay":"+1d","hours.sidebarClockedOutTip":"Clocked out on {date} at {time}. Click again to update to the current time.","hours.inSaved":"Clocked in at {time}. You can undo this.","hours.outSaved":"Clocked out at {time}. You can undo this.","hours.outHoursSaved":"Clocked out at {time} · {hours} hours. You can undo this.","hours.autoInSaved":"Automatically clocked in at {time}","hours.deleteConfirm":"Delete the clock-in and clock-out entry for {date}? You can undo this.","hours.entrySaved":"Clock entry for {date} saved. You can undo this.","hours.earlierHelp":"The selected date precedes the fixed record start date {date}. Saving moves the start date earlier only with your explicit consent.","hours.todayClock":"Today's clock entry · {date}","hours.liveHours":"hours · live","hours.missingDays":"{count} {count|day|days} incomplete","hours.days":"{count} {count|day|days}","hours.weekCount":"{count} {count|week|weeks}","hours.monthCount":"{count} {count|month|months}","hours.countPrefix":"Total","hours.rangeLabel":"Detail range:","hours.thisWeekTotal":"This week's total hours","hours.selectedWeekTotal":"Selected week's total hours","hours.thisMonthTotal":"This month's total hours","hours.selectedMonthTotal":"Selected month's total hours","hours.weekOverview":"Weekly overview","hours.monthOverview":"Monthly overview","hours.thisWeekOverview":"Weekly overview · This week","hours.selectedWeekOverview":"Weekly overview · Selected week","hours.thisMonthOverview":"Monthly overview · This month","hours.selectedMonthOverview":"Monthly overview · Selected month","hours.cardBackWeekTip":"Return only the weekly overview to this week","hours.cardBackMonthTip":"Return only the monthly overview to this month","hours.cardDetailsWeekTip":"View this week's daily clock entries below","hours.cardDetailsMonthTip":"View this month's daily clock entries below","hours.cardPreviousWeek":"View the previous recorded week's overview","hours.cardNextWeek":"View the next recorded week's overview","hours.cardPreviousMonth":"View the previous recorded month's overview","hours.cardNextMonth":"View the next recorded month's overview","hours.currentWeekSuffix":" · This week","hours.emptySuffix":" (no clock entries)","hours.yearOption":"{year}","hours.monthOption":"Month {month}","hours.todaySuffix":" · Today","hours.missingSuffix":" · Incomplete","hours.missingFilter":"Incomplete · {count}","hours.missingOnlyFilter":"Incomplete only · {count}","hours.rowEditLabel":"{date}: Double-click or press Enter to edit the clock entry","hours.rowReadOnlyLabel":"{date}: Read-only; editing unavailable","hours.summaryRowLabel":"{period}, total {hours} hours. Click to view details"}});
 WorklogI18n.register({"zh-CN":{"projects.settings":"项目设置","projects.resetColor":"恢复默认颜色","projects.cancel":"取消","projects.save":"保存","projects.settingsUpdated":"项目设置已更新，可撤销","projects.settingsFailed":"未能更新项目设置，请核对保存状态后重试。","projects.catalogInvalid":"项目文件结构或版本无效","projects.groupsInvalid":"项目分组结构无效","projects.groupIdentityInvalid":"项目分组名称或标识无效","projects.newConfigRequired":"项目分组／颜色需要新版配置，不能作为旧配置保存","projects.missingProject":"项目已不存在，请重新选择","projects.invalidAppearance":"颜色或分组无效","projects.renameGroup":"重命名分组","projects.newGroup":"新建分组","projects.saveGroupName":"保存分组名称","projects.createGroup":"创建分组","projects.rename":"重命名","projects.delete":"删除","projects.invalidGroupName":"请输入 1～80 字的不重复名称；“未分组”为保留名称。","projects.groupChangedReopen":"分组已发生变化，请取消后重新打开核对。","projects.groupLimit":"最多支持 200 个分组。","projects.groupMissing":"分组已不存在","projects.groupChanged":"分组已发生变化","projects.groupLimitError":"最多支持 200 个分组","projects.groupSaveFailed":"未能更新分组，请核对保存状态后重试。","projects.manageProjectGroups":"管理项目分组","projects.groupHelp":"在项目设置中分配分组；双击名称可原位修改。","projects.done":"完成","projects.editVersion":"编辑版本","projects.deleteVersion":"删除版本","projects.editDescription":"编辑项目介绍","projects.addVersion":"添加版本","projects.description":"项目介绍","projects.missingGroupChoose":"该分组已不存在，请重新选择","projects.projectNameRequired":"项目名称不能为空。","projects.missingGroupChooseForm":"该分组已不存在，请重新选择。","projects.projectAlreadyExists":"这个项目已存在，已为你打开","projects.createFailed":"未能创建项目，请核对保存状态后重试。","projects.newProject":"新建项目","projects.createHelp":"创建后可补充介绍、状态和版本记录。","projects.create":"创建","projects.versionTitleRequired":"请填写版本号或标题。","projects.validDateRequired":"请选择有效日期。","projects.versionMissing":"版本已不存在","projects.versionUpdated":"已更新版本记录，可撤销","projects.versionAdded":"已添加版本记录，可撤销","projects.versionSaveFailed":"未能更新版本，请核对保存状态后重试。","projects.versionNote":"版本说明","projects.deleteVersionRecord":"删除版本记录","projects.undoNote":"操作后可撤销。","projects.versionDeleted":"已删除版本记录，可撤销","projects.projectHasRecords":"这个项目还有关联的工作记录，不能删除","projects.deleteProject":"删除项目","projects.projectNowHasRecords":"这个项目已有工作记录关联，不能删除","projects.projectDeleted":"已删除项目，可撤销","projects.ungrouped":"未分组","projects.emptyFilteredHelp":"暂无符合条件的项目，可切换状态或新建项目。","projects.emptyFiltered":"暂无符合条件的项目","projects.color":"项目颜色","projects.colorHelp":"用于区分项目，不代表状态或优先级。","projects.group":"所属分组","projects.deleteGroup":"删除分组","projects.noGroups":"尚未建立分组，项目列表保持平铺。","projects.chooseProject":"选择或新建一个项目","projects.emptyProjectHelp":"描述、状态和版本记录都是自己写的。没写也可以继续在工作记录里使用这个项目。","projects.switchStatusHelp":"请切换左侧状态筛选，或新建项目。","projects.noVersions":"暂无版本记录，可通过右侧加号添加。","projects.relatedWork":"相关工作记录","projects.addDescription":"添加项目介绍","projects.versions":"版本记录","projects.projectList":"项目列表","projects.resetWidth":"恢复默认宽度","projects.noWorkContent":"这个项目还没有工作内容。","projects.displayRange":"显示范围","projects.projectName":"项目名称","projects.versionTitle":"版本号或标题","projects.optionalDate":"日期（可不填）","projects.note":"说明","projects.groupNamePlaceholder":"输入分组名称","projects.status":"项目状态","projects.toolbar":"项目列表工具栏","projects.filterStatus":"筛选项目状态","projects.manageGroups":"管理分组","projects.resizeList":"调整项目列表宽度","projects.resizeHelp":"左右拖动调整列表宽度，双击恢复默认","projects.projectNamePlaceholder":"例如：数据平台","projects.versionTitlePlaceholder":"例如：v1.2","projects.collapseAll":"全部收起","projects.expandAll":"全部展开","projects.collapseGroupsTip":"全部收起（当前筛选分组）","projects.expandGroupsTip":"全部展开（当前筛选分组）","projects.moveGroupUp":"上移 {name}","projects.moveGroupDown":"下移 {name}","projects.deleteGroupConfirm":"删除「{name}」？组内项目将移至未分组，不删除项目、正文或打卡；操作可撤销。","projects.color.default":"默认米色","projects.color.blue":"蓝色","projects.color.green":"绿色","projects.color.purple":"紫色","projects.color.red":"红色","projects.color.gray":"灰色","projects.archiveInvalid":"项目档案格式无效：{name}","projects.groupReferenceInvalid":"项目引用的分组不存在：{name}","projects.colorInvalid":"项目颜色无效：{name}","projects.versionInvalid":"项目版本格式无效：{name}","projects.projectCreated":"已创建「{name}」，可撤销","projects.linkedDaysDelete":"已关联 {count} 天工作记录，无法删除。","projects.deleteProjectHelp":"删除项目介绍、状态与版本记录；操作后可撤销。","projects.unnamedVersion":"未命名版本","projects.undated":"未写日期","projects.relatedCount":"共 {count} 条 · 涉及 {days} 天","projects.recordedDays":"记录了 {count} 天","projects.noWorkRecords":"暂无工作记录","projects.latestRecord":"最近记录 {date}","projects.allStatuses":"全部状态","projects.filterActiveTip":"筛选项目状态 · 当前：进行中","projects.filterDoneTip":"筛选项目状态 · 当前：已完成","projects.filterPausedTip":"筛选项目状态 · 当前：暂停","projects.filterAllTip":"筛选项目状态 · 当前：全部","projects.recentRecords":"最近 {count} 条","projects.allRecords":"全部记录","projects.oldestFirst":"最早在前 ↑","projects.newestFirst":"最新在前 ↓","projects.showRecent":"显示最近 {count} 条 · 共 {total} 条","projects.showAll":"已显示全部 {count} 条 · 共 {total} 条","projects.deleteVersionConfirm":"删除「{title}」？","projects.deleteUnnamedVersionConfirm":"删除「未命名版本」？","projects.deleteProjectConfirm":"删除「{name}」的介绍、状态和版本记录？该项目没有关联的工作记录。","projects.status.active":"进行中","projects.status.done":"已完成","projects.status.paused":"暂停","projects.weekday.0":"周日","projects.weekday.1":"周一","projects.weekday.2":"周二","projects.weekday.3":"周三","projects.weekday.4":"周四","projects.weekday.5":"周五","projects.weekday.6":"周六"},"en":{"projects.settings":"Project settings","projects.resetColor":"Reset color","projects.cancel":"Cancel","projects.save":"Save","projects.settingsUpdated":"Project settings updated. You can undo this.","projects.settingsFailed":"Could not update project settings. Check the save status and try again.","projects.catalogInvalid":"Invalid project file structure or version","projects.groupsInvalid":"Invalid project group structure","projects.groupIdentityInvalid":"Invalid project group name or ID","projects.newConfigRequired":"Project groups and colors require the new configuration format; they cannot be saved in the old format","projects.missingProject":"This project no longer exists. Please select again.","projects.invalidAppearance":"Invalid color or group","projects.renameGroup":"Rename group","projects.newGroup":"New group","projects.saveGroupName":"Save group name","projects.createGroup":"Create group","projects.rename":"Rename","projects.delete":"Delete","projects.invalidGroupName":"Enter a unique name of 1–80 characters. “未分组” is reserved.","projects.groupChangedReopen":"This group has changed. Cancel and reopen it to review.","projects.groupLimit":"Up to 200 groups are supported.","projects.groupMissing":"This group no longer exists","projects.groupChanged":"This group has changed","projects.groupLimitError":"Up to 200 groups are supported","projects.groupSaveFailed":"Could not update the group. Check the save status and try again.","projects.manageProjectGroups":"Manage project groups","projects.groupHelp":"Assign groups in project settings. Double-click a name to edit it in place.","projects.done":"Done","projects.editVersion":"Edit version","projects.deleteVersion":"Delete version","projects.editDescription":"Edit project description","projects.addVersion":"Add version","projects.description":"Project description","projects.missingGroupChoose":"This group no longer exists. Please select again.","projects.projectNameRequired":"Project name cannot be empty.","projects.missingGroupChooseForm":"This group no longer exists. Please select again.","projects.projectAlreadyExists":"This project already exists and has been opened.","projects.createFailed":"Could not create the project. Check the save status and try again.","projects.newProject":"New project","projects.createHelp":"Add a description, status and versions after creating the project.","projects.create":"Create","projects.versionTitleRequired":"Enter a version number or title.","projects.validDateRequired":"Select a valid date.","projects.versionMissing":"This version no longer exists","projects.versionUpdated":"Version updated. You can undo this.","projects.versionAdded":"Version added. You can undo this.","projects.versionSaveFailed":"Could not update the version. Check the save status and try again.","projects.versionNote":"Version notes","projects.deleteVersionRecord":"Delete version record","projects.undoNote":"You can undo this action.","projects.versionDeleted":"Version deleted. You can undo this.","projects.projectHasRecords":"This project has linked work records and cannot be deleted.","projects.deleteProject":"Delete project","projects.projectNowHasRecords":"This project now has linked work records and cannot be deleted.","projects.projectDeleted":"Project deleted. You can undo this.","projects.ungrouped":"Ungrouped","projects.emptyFilteredHelp":"No matching projects. Change the status filter or create a project.","projects.emptyFiltered":"No matching projects","projects.color":"Project color","projects.colorHelp":"Colors distinguish projects; they do not indicate status or priority.","projects.group":"Group","projects.deleteGroup":"Delete group","projects.noGroups":"No groups yet. Projects are shown in a flat list.","projects.chooseProject":"Select or create a project","projects.emptyProjectHelp":"Descriptions, status and versions are yours to fill in. You can use this project in work records without them.","projects.switchStatusHelp":"Change the status filter on the left, or create a project.","projects.noVersions":"No versions yet. Use the plus button on the right to add one.","projects.relatedWork":"Related work records","projects.addDescription":"Add a project description","projects.versions":"Versions","projects.projectList":"Project list","projects.resetWidth":"Reset width","projects.noWorkContent":"This project has no work content yet.","projects.displayRange":"Show","projects.projectName":"Project name","projects.versionTitle":"Version number or title","projects.optionalDate":"Date (optional)","projects.note":"Notes","projects.groupNamePlaceholder":"Enter a group name","projects.status":"Project status","projects.toolbar":"Project list toolbar","projects.filterStatus":"Filter project status","projects.manageGroups":"Manage groups","projects.resizeList":"Resize project list","projects.resizeHelp":"Drag left or right to resize the list; double-click to reset","projects.projectNamePlaceholder":"e.g. Data platform","projects.versionTitlePlaceholder":"e.g. v1.2","projects.collapseAll":"Collapse all","projects.expandAll":"Expand all","projects.collapseGroupsTip":"Collapse all groups in the current filter","projects.expandGroupsTip":"Expand all groups in the current filter","projects.moveGroupUp":"Move {name} up","projects.moveGroupDown":"Move {name} down","projects.deleteGroupConfirm":"Delete “{name}”? Its projects will move to Ungrouped. Projects, work content and clock entries will not be deleted. You can undo this.","projects.color.default":"Default beige","projects.color.blue":"Blue","projects.color.green":"Green","projects.color.purple":"Purple","projects.color.red":"Red","projects.color.gray":"Gray","projects.archiveInvalid":"Invalid project profile: {name}","projects.groupReferenceInvalid":"Referenced project group does not exist: {name}","projects.colorInvalid":"Invalid project color: {name}","projects.versionInvalid":"Invalid project version: {name}","projects.projectCreated":"Created “{name}”. You can undo this.","projects.linkedDaysDelete":"Linked to work records on {count} {count|day|days}; cannot be deleted.","projects.deleteProjectHelp":"Delete the project description, status and versions. You can undo this.","projects.unnamedVersion":"Untitled version","projects.undated":"No date","projects.relatedCount":"{count} {count|record|records} · {days} {days|day|days}","projects.recordedDays":"Recorded on {count} {count|day|days}","projects.noWorkRecords":"No work records","projects.latestRecord":"Latest record {date}","projects.allStatuses":"All statuses","projects.filterActiveTip":"Filter project status · Current: In progress","projects.filterDoneTip":"Filter project status · Current: Completed","projects.filterPausedTip":"Filter project status · Current: Paused","projects.filterAllTip":"Filter project status · Current: All","projects.recentRecords":"Latest {count} {count|record|records}","projects.allRecords":"All records","projects.oldestFirst":"Oldest first ↑","projects.newestFirst":"Newest first ↓","projects.showRecent":"Showing the latest {count} of {total} records","projects.showAll":"Showing all {count} of {total} records","projects.deleteVersionConfirm":"Delete “{title}”?","projects.deleteUnnamedVersionConfirm":"Delete the untitled version?","projects.deleteProjectConfirm":"Delete the description, status and versions for “{name}”? This project has no linked work records.","projects.status.active":"In progress","projects.status.done":"Completed","projects.status.paused":"Paused","projects.weekday.0":"Sun","projects.weekday.1":"Mon","projects.weekday.2":"Tue","projects.weekday.3":"Wed","projects.weekday.4":"Thu","projects.weekday.5":"Fri","projects.weekday.6":"Sat"}});
@@ -5005,7 +5074,7 @@ function filteredRows(){
  }).sort((a,b)=>C.compare(b,a));
 }
 function renderView(){renderRecords();updateViewbar();}
-function updateViewbar(){updateReviewHint();const tip=!!dir&&!isFiltering()&&!tipDismissed&&viewMode==='month';$('usageTip').hidden=!tip;$('viewbar').hidden=!tip&&$('reviewHint').hidden&&!$('viewDescription').textContent;}
+function updateViewbar(){updateReviewHint();const tip=!!dir&&!isFiltering()&&!tipDismissed&&viewMode==='month';$('usageTip').hidden=!tip;$('viewbar').hidden=!tip&&!$('viewDescription').textContent;}
 function renderRecords(){
  if(projectRichEditor){projectRichEditor.flush();projectRichEditor.destroy();projectRichEditor=null;}
  hideProjectNameTip();hideProjectToolTip();
@@ -6626,8 +6695,10 @@ function statsPeriod(year,end){
  for(let date=start;date<=year+'-12-31';date=C.addDays(date,1)){
   const actual=days.has(date),worked=workedHours(date,{live:true})||0;
   const included=date<=end&&(date>=data.startDate||actual);
-  if(included&&!actual&&/^(休息日|节假日|请假|休假)/.test(dayType(date,C.rowsBetween(data,date,date))))rest++;
-  cells.push({date,worked,actual,included});
+  const off=included&&!actual&&/^(休息日|节假日|请假|休假)/.test(dayType(date,C.rowsBetween(data,date,date)));
+  if(off)rest++;
+  const kind=!included?(date>end?'futureDay':'beforeStart'):actual?'active':off?'restDays':'noActivity';
+  cells.push({date,worked,actual,included,kind});
   if(date===year+'-12-31')break;
  }
  const sum=sumRange(start,end,{live:true});
@@ -6661,31 +6732,68 @@ function renderStats(){
 function drawStats(){
  const host=$('statsContent');if(!host||!statsModel)return;
  const {current:s,previous:p}=statsModel;
- const focus=document.activeElement?.dataset?.statsDate,left=host.querySelector('.stats-scroll')?.scrollLeft||0;
+ const focus=document.activeElement?.dataset?.statsDate,left=host.querySelector('.stats-scroll')?.scrollLeft;
  host.removeAttribute('data-i18n');host.removeAttribute('data-i18n-params');
  $('statsPeriod').textContent=at('through',{date:s.end})+(p?'':' · '+at('noPrior'));
  const number=(k,v)=>['hours','extra'].includes(k)?fmtH(v):String(v);
  const cards=['active','restDays','hours','extra'].map(key=>{
   const delta=p?+(s[key]-p[key]).toFixed(1):0;
   const change=p?at('vs',{diff:(delta>0?'+':'')+number(key,delta)}) : '';
-  return `<article><span>${ah(key)}</span><strong>${number(key,s[key])}</strong><small>${esc(change)}</small></article>`;
+  return `<article><span>${ah(key)}</span><strong>${number(key,s[key])}</strong><small>${change?`<span aria-hidden="true">${delta>0?"↑":delta<0?"↓":"="}</span> ${esc(change)}`:""}</small></article>`;
  });
  const offset=(new Date(s.start+'T12:00:00').getDay()+6)%7;
  const cols=Math.ceil((s.cells.length+offset)/7);
  const months=s.cells.map(({date},i)=>date.endsWith('-01')?`<span style="grid-column:${Math.floor((i+offset)/7)+1}/span 3">${ah('monthShort',{n:+date.slice(5,7)})}</span>`:'').join('');
- const cells=s.cells.map(({date,worked,actual,included})=>{
-  const label=date+' · '+(actual?at('active')+' '+fmtH(worked)+' h':at('inactive'));
-  return `<button type="button" data-stats-date="${date}" data-level="${actual?worked>=8?3:worked>0?2:1:0}" title="${esc(label)}" aria-label="${esc(label)}" ${included?'':'disabled'}></button>`;
+ const weekdays=[1,2,3,4,5,6,0].map(n=>`<span>${L.h('records.weekday'+n)}</span>`).join('');
+ const cells=s.cells.map(({date,worked,actual,included,kind})=>{
+  const label=date+' '+L.weekday(date,{short:true})+' · '+at(kind)+(actual?' '+fmtH(worked)+' h':'');
+  return `<button type="button" data-stats-date="${date}" data-kind="${kind}" data-level="${actual?worked>=8?3:worked>0?2:1:0}" aria-label="${esc(label)}" ${included?'':'disabled'}></button>`;
  });
  const max=Math.max(1,...s.values.map(v=>v.total));
  const trend=s.values.map(v=>`<button type="button" class="stats-month" data-stats-month="${v.month}" ${v.month>s.end.slice(0,7)?'disabled':''} title="${v.month} · ${fmtH(v.total)} h / ${fmtH(v.ot)} h"><span>${v.total?fmtH(v.total):''}</span><i style="height:${v.total/max*100}%"><b style="height:${v.total?Math.min(100,v.ot/v.total*100):0}%"></b></i><small>${v.month.slice(5)}</small></button>`).join('');
  const ranks=[...s.projects].sort((a,b)=>b[1].size-a[1].size).map(([name,set])=>`<div class="assist-rank"><span>${esc(name)}</span><strong>${set.size}</strong><div><i style="width:${set.size*100/s.active}%"></i></div></div>`).join('');
  host.innerHTML=`<div class="stats-cards">${cards.join('')}</div>
  <section class="stats-box"><div class="stats-head"><h2>${ah('heat')}</h2><span class="stats-key">${ah('less')} <i></i><i></i><i></i><i></i> ${ah('moreWork')}</span></div>
- <div class="stats-scroll"><div class="stats-grid" style="--weeks:${cols};--offset:${offset+1}"><div class="stats-months">${months}</div><div class="assist-heat">${cells.join('')}</div></div></div><small>${ah('legend')}</small></section>
+ <div class="heat-layout"><div class="heat-weekdays" aria-hidden="true">${weekdays}</div><div class="stats-scroll"><div class="stats-grid" style="--weeks:${cols};--offset:${offset+1}"><div class="stats-months">${months}</div><div class="assist-heat">${cells.join('')}</div></div></div></div>
+  <div class="heat-caption"><span id="heatReadout">${ah(s.active?'heatHelp':'noStats')}</span><span class="heat-status"><span><i></i>${ah('restDays')}</span><span><i></i>${ah('noActivity')}</span><span><i></i>${ah('untracked')}</span></span></div><small>${ah('legend')}</small></section>
  <div class="stats-split"><section class="stats-box"><div class="stats-head"><h2>${ah('trend')}</h2><span class="stats-key"><i></i>${ah('total')} <i></i>${ah('overtime')}</span></div><div class="stats-chart">${trend}</div></section>
- <section class="stats-box"><h2>${ah('ranking')}</h2><small>${ah('rankHint')}</small><div class="stats-rank">${ranks||ah('empty')}</div></section></div>`;
- host.querySelector('.stats-scroll').scrollLeft=left;
+ <section class="stats-box"><h2>${ah('ranking')}</h2><small>${ah('rankHint')}</small><div class="stats-rank">${ranks||ah('emptyRank')}</div></section></div>`;
+ const scroll=host.querySelector('.stats-scroll'),hint=$('heatReadout');
+ const latest=Array.from(scroll.querySelectorAll('[data-kind="active"]')).pop()||scroll.querySelector('[data-stats-date="'+s.end+'"]');
+ function centerLatest(){
+  if(!latest||scroll.scrollWidth<=scroll.clientWidth)return;
+  const box=scroll.getBoundingClientRect(),day=latest.getBoundingClientRect();
+  scroll.scrollLeft+=day.left-box.left+day.width/2-box.width*.65;
+ }
+ if(left!=null)scroll.scrollLeft=left;else centerLatest();
+ let overflow=scroll.scrollWidth>scroll.clientWidth;
+ const resize=new ResizeObserver(()=>{
+  if(!scroll.isConnected){resize.disconnect();return;}
+  const narrow=scroll.scrollWidth>scroll.clientWidth;
+  if(narrow&&!overflow)centerLatest();
+  overflow=narrow;
+ });
+ resize.observe(scroll);
+ // Tab enters the year once. Arrow keys move by day or week inside the grid.
+ let tabStop=latest;
+ for(const day of scroll.querySelectorAll('[data-stats-date]'))day.tabIndex=day===tabStop?0:-1;
+ const show=el=>{hint.textContent=el?.dataset?.statsDate?el.getAttribute('aria-label'):at(s.active?'heatHelp':'noStats');};
+ scroll.onpointerover=e=>show(e.target.dataset.statsDate?e.target:document.activeElement);
+ scroll.addEventListener('focusin',e=>{
+  if(!e.target.dataset.statsDate)return;
+  if(tabStop)tabStop.tabIndex=-1;
+  tabStop=e.target;tabStop.tabIndex=0;
+  show(tabStop);
+ });
+ scroll.onpointerleave=()=>show(document.activeElement);
+ scroll.addEventListener('focusout',()=>show(null));
+ scroll.onkeydown=e=>{
+  const date=e.target.dataset.statsDate;
+  const step={ArrowLeft:-7,ArrowRight:7,ArrowUp:-1,ArrowDown:1}[e.key];
+  if(!date||!step)return;
+  e.preventDefault();
+  scroll.querySelector('[data-stats-date="'+C.addDays(date,step)+'"]:enabled')?.focus();
+ };
  if(focus)host.querySelector(`[data-stats-date="${focus}"]`)?.focus({preventScroll:true});
 }
 L.subscribe(()=>{if(viewMode==='stats')drawStats();});

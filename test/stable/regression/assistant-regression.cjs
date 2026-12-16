@@ -79,6 +79,12 @@ const source=P.readApplication().replace('await bootFiles();',()=>fixture+monthl
  assert.equal(await page.locator('#assistantOpen,#mobileAssistant').count(),0);
  assert.ok(await page.locator('#reviewHint').isHidden(),'no notice for an open task or today in progress');
  await page.evaluate(()=>assistantTest.gap());await page.evaluate(()=>mt.commit());
+ await page.setViewportSize({width:2560,height:1272});
+ await page.waitForSelector('#reviewHint');
+ const hintBox=await page.locator('#reviewHint').boundingBox(),countBox=await page.locator('#headingSub').boundingBox();
+ assert.ok(hintBox.x>=countBox.x+countBox.width-1&&hintBox.y<countBox.y+countBox.height&&countBox.y<hintBox.y+hintBox.height,'wide month view keeps the reminder beside the record count');
+ await shot('wide-work');
+ await page.setViewportSize({width:1440,height:960});
  await click('#reviewHint');await page.waitForSelector('[data-assist="ignore"]');assert.equal(await page.inputValue('#as-end'),'2026-11-12');await shot('review');
  await act('ignore');await page.waitForFunction(()=>assistantTest.prefs().ignored.length===1);await ready();await close();
  assert.ok(await page.locator('#reviewHint').isHidden());
@@ -104,6 +110,16 @@ const source=P.readApplication().replace('await bootFiles();',()=>fixture+monthl
  console.log('PASS conditional notice, task filters, search, in-editor template and persistence');
  const stats=async selector=>{await click(selector);await page.waitForSelector('.assist-heat');assert.equal(await page.locator('dialog[open]').count(),0);assert.equal(await page.locator('[data-stats-date]').count(),365);};
  await stats('#sideStats');await shot('stats');
+ assert.equal(await page.locator('.assist-heat [tabindex="0"]').count(),1);
+ const heatDay=page.locator('[data-stats-date="2026-11-13"]');
+ await heatDay.focus();await heatDay.press('ArrowUp');
+ assert.equal(await page.evaluate(()=>document.activeElement.dataset.statsDate),'2026-11-12');
+ assert.match(await page.locator('#heatReadout').innerText(),/2026-11-12/);
+ await page.keyboard.press('ArrowLeft');
+ assert.equal(await page.evaluate(()=>document.activeElement.dataset.statsDate),'2026-11-05');
+ await page.keyboard.press('Tab');
+ assert.equal(await page.evaluate(()=>document.activeElement.hasAttribute('data-stats-date')),false);
+ assert.equal(await page.locator('[data-kind="futureDay"]:disabled').count(),48);
  await click('#languageToggle');assert.match(await page.locator('#statsSummary').innerText(),/Annual summary/);assert.match(await page.locator('.stats-cards small').first().innerText(),/vs. last year/);
  await click('#languageToggle');assert.equal(await page.locator('.stats-cards small').count(),4);assert.match(await page.locator('.stats-cards small').first().innerText(),/较去年同期/);await page.selectOption('#statsYear','2025');await page.waitForSelector('[data-stats-date="2025-01-01"]');await page.selectOption('#statsYear','2026');await page.waitForSelector('[data-stats-date="2026-01-01"]');assert.ok(await page.locator('.assist-rank i').first().isVisible());
  await click('#statsSummary');await page.waitForFunction(()=>assistantTest.summaryReady());assert.equal(await page.inputValue('#summaryStart'),'2026-01-01');assert.equal(await page.inputValue('#summaryEnd'),'2026-11-13');await close();
@@ -140,7 +156,12 @@ const source=P.readApplication().replace('await bootFiles();',()=>fixture+monthl
  await click('#languageToggle');await page.evaluate(()=>assistantTest.theme());
  for(const width of [390,320]){
   await page.setViewportSize({width,height:820});
-  await stats('[data-view="stats"]');await shot('stats'+width);
+  await stats('[data-view="stats"]');
+  assert.ok(await page.locator('.stats-scroll').evaluate(scroller=>{
+   const rect=scroller.getBoundingClientRect(),last=[...scroller.querySelectorAll('[data-kind="active"]')].pop().getBoundingClientRect();
+   return scroller.scrollLeft>0&&last.left>=rect.left&&last.right<=rect.right;
+  }),'the latest activity should be visible without scrolling');
+  await shot('stats'+width);
   await click('[data-view="work"]');await ready();
   await taskFilter();await page.waitForFunction(()=>document.getElementById('assistStatus').textContent.startsWith('Results'));await shot('tasks'+width);await close();
   await click('#advancedSearch');await shot('search'+width);await act('review');await page.waitForFunction(()=>document.getElementById('assistStatus').textContent.startsWith('Results'));await shot('review'+width);await close();

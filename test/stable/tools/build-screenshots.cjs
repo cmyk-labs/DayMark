@@ -53,13 +53,8 @@ fs.mkdirSync(shotsDir, { recursive: true });
       await page.evaluate(() => {
         const banner = document.getElementById('demoBanner');
         if (banner) banner.hidden = true;
-        const dismissTip = document.querySelector('#dismissTip, [data-action="dismissGuide"], #dismissGuide');
-        if (dismissTip) dismissTip.click();
-        const viewbar = document.querySelector('.viewbar');
-        if (viewbar && !viewbar.querySelector('#searchResults')) {
-          const gotIt = viewbar.querySelector('button');
-          if (gotIt) gotIt.click();
-        }
+        const dismissTip = document.getElementById('tipDismiss');
+        if (dismissTip && !dismissTip.closest('[hidden]')) dismissTip.click();
         const toast = document.getElementById('toast');
         if (toast) toast.hidden = true;
       });

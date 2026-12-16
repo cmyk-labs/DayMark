@@ -1,5 +1,5 @@
 /* Shared rich text, kept in the standalone HTML by the build script. */
-.rt-content{white-space:normal;overflow-wrap:anywhere;line-height:1.8;color:var(--text);text-align:left;font-size:14px}
+.rt-content{white-space:normal;overflow-wrap:anywhere;line-height:var(--leading,1.8);color:var(--text);text-align:left;font-size:var(--reading,15px)}
 .rt-content p{margin:0 0 7px;white-space:pre-wrap}
 .rt-content p:last-child,.rt-content ol:last-child,.rt-content ul:last-child{margin-bottom:0}
 .rt-content h4{font-size:15px;line-height:1.7;font-weight:700;margin:12px 0 6px;white-space:pre-wrap;color:var(--text)}
@@ -25,9 +25,9 @@
 :root[data-theme="dark"] .rt-content [data-highlight="yellow"]{background-color:#675328!important;color:#fff0c3}
 :root[data-theme="dark"] .rt-content [data-highlight="blue"]{background-color:#28486c!important;color:#dcecff}
 :root[data-theme="dark"] .rt-content [data-highlight="green"]{background-color:#285442!important;color:#dbf5e8}
-.rt-shell{border:1px solid var(--border);border-radius:12px;background:var(--surface);min-width:0;position:relative;font-weight:400;text-align:left;box-shadow:0 2px 8px #172b4d04}
-.rt-shell:not(.rt-expanded):focus-within{border-color:var(--border);box-shadow:0 2px 8px #172b4d04}
-.rt-toolbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:9px 12px;background:var(--surface-2);border-bottom:1px solid var(--border);border-radius:12px 12px 0 0;position:relative;z-index:3;white-space:normal}
+.rt-shell{border:1px solid var(--border);border-radius:12px;background:var(--surface);min-width:0;position:relative;font-weight:400;text-align:left}
+.rt-shell:not(.rt-expanded):focus-within{border-color:var(--sel-line);box-shadow:0 0 0 2px var(--ring)}
+.rt-toolbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px 10px;background:var(--surface);border-bottom:1px solid var(--border);border-radius:12px 12px 0 0;position:relative;z-index:3;white-space:normal}
 .rt-group,.rt-actions{display:flex;align-items:center;gap:3px}.rt-actions{margin-left:auto;gap:8px}
 .rt-toolbar button,.rt-toolbar summary{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:450;line-height:1.4;min-height:32px;padding:0 8px;border-radius:6px;color:var(--text-2);cursor:pointer;white-space:nowrap;transition:background .12s,color .12s}
 .rt-toolbar .rt-icon-button,.rt-palette>summary,.rt-more>summary{width:32px;padding:0;flex:none}
@@ -68,7 +68,8 @@
 .rt-expanded{position:fixed!important;inset:60px max(16px,calc((100vw - 1050px)/2)) 24px;z-index:1000;background:var(--surface);box-shadow:0 0 0 100vmax var(--backdrop),var(--shadow-md);display:flex;flex-direction:column}
 body.cell-editing:has(.rt-shell) #editBar{display:none!important}
 .rt-expanded .rt-editor{flex:1;min-height:0;max-height:none;padding:22px 30px}
-.project-description-view{padding:14px 16px;border:0;border-radius:10px;background:var(--surface-2);min-height:52px;margin-bottom:18px;cursor:text}
+.project-description-view{padding:4px 0;border:0;background:transparent;min-height:52px;margin-bottom:18px;cursor:text}
+.project-description-view:hover{background:color-mix(in srgb,var(--surface-2) 65%,transparent)}
 .project-description-view:focus-visible{outline:1px solid var(--text-3);outline-offset:2px}
 .project-description-head{display:flex;align-items:center;justify-content:space-between;margin:8px 0}
 .project-description-head .field-label{margin:0}

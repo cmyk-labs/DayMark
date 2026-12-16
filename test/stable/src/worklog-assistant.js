@@ -370,8 +370,10 @@ function statsPeriod(year,end){
  for(let date=start;date<=year+'-12-31';date=C.addDays(date,1)){
   const actual=days.has(date),worked=workedHours(date,{live:true})||0;
   const included=date<=end&&(date>=data.startDate||actual);
-  if(included&&!actual&&/^(休息日|节假日|请假|休假)/.test(dayType(date,C.rowsBetween(data,date,date))))rest++;
-  cells.push({date,worked,actual,included});
+  const off=included&&!actual&&/^(休息日|节假日|请假|休假)/.test(dayType(date,C.rowsBetween(data,date,date)));
+  if(off)rest++;
+  const kind=!included?(date>end?'futureDay':'beforeStart'):actual?'active':off?'restDays':'noActivity';
+  cells.push({date,worked,actual,included,kind});
   if(date===year+'-12-31')break;
  }
  const sum=sumRange(start,end,{live:true});
@@ -405,31 +407,68 @@ function renderStats(){
 function drawStats(){
  const host=$('statsContent');if(!host||!statsModel)return;
  const {current:s,previous:p}=statsModel;
- const focus=document.activeElement?.dataset?.statsDate,left=host.querySelector('.stats-scroll')?.scrollLeft||0;
+ const focus=document.activeElement?.dataset?.statsDate,left=host.querySelector('.stats-scroll')?.scrollLeft;
  host.removeAttribute('data-i18n');host.removeAttribute('data-i18n-params');
  $('statsPeriod').textContent=at('through',{date:s.end})+(p?'':' · '+at('noPrior'));
  const number=(k,v)=>['hours','extra'].includes(k)?fmtH(v):String(v);
  const cards=['active','restDays','hours','extra'].map(key=>{
   const delta=p?+(s[key]-p[key]).toFixed(1):0;
   const change=p?at('vs',{diff:(delta>0?'+':'')+number(key,delta)}) : '';
-  return `<article><span>${ah(key)}</span><strong>${number(key,s[key])}</strong><small>${esc(change)}</small></article>`;
+  return `<article><span>${ah(key)}</span><strong>${number(key,s[key])}</strong><small>${change?`<span aria-hidden="true">${delta>0?"↑":delta<0?"↓":"="}</span> ${esc(change)}`:""}</small></article>`;
  });
  const offset=(new Date(s.start+'T12:00:00').getDay()+6)%7;
  const cols=Math.ceil((s.cells.length+offset)/7);
  const months=s.cells.map(({date},i)=>date.endsWith('-01')?`<span style="grid-column:${Math.floor((i+offset)/7)+1}/span 3">${ah('monthShort',{n:+date.slice(5,7)})}</span>`:'').join('');
- const cells=s.cells.map(({date,worked,actual,included})=>{
-  const label=date+' · '+(actual?at('active')+' '+fmtH(worked)+' h':at('inactive'));
-  return `<button type="button" data-stats-date="${date}" data-level="${actual?worked>=8?3:worked>0?2:1:0}" title="${esc(label)}" aria-label="${esc(label)}" ${included?'':'disabled'}></button>`;
+ const weekdays=[1,2,3,4,5,6,0].map(n=>`<span>${L.h('records.weekday'+n)}</span>`).join('');
+ const cells=s.cells.map(({date,worked,actual,included,kind})=>{
+  const label=date+' '+L.weekday(date,{short:true})+' · '+at(kind)+(actual?' '+fmtH(worked)+' h':'');
+  return `<button type="button" data-stats-date="${date}" data-kind="${kind}" data-level="${actual?worked>=8?3:worked>0?2:1:0}" aria-label="${esc(label)}" ${included?'':'disabled'}></button>`;
  });
  const max=Math.max(1,...s.values.map(v=>v.total));
  const trend=s.values.map(v=>`<button type="button" class="stats-month" data-stats-month="${v.month}" ${v.month>s.end.slice(0,7)?'disabled':''} title="${v.month} · ${fmtH(v.total)} h / ${fmtH(v.ot)} h"><span>${v.total?fmtH(v.total):''}</span><i style="height:${v.total/max*100}%"><b style="height:${v.total?Math.min(100,v.ot/v.total*100):0}%"></b></i><small>${v.month.slice(5)}</small></button>`).join('');
  const ranks=[...s.projects].sort((a,b)=>b[1].size-a[1].size).map(([name,set])=>`<div class="assist-rank"><span>${esc(name)}</span><strong>${set.size}</strong><div><i style="width:${set.size*100/s.active}%"></i></div></div>`).join('');
  host.innerHTML=`<div class="stats-cards">${cards.join('')}</div>
  <section class="stats-box"><div class="stats-head"><h2>${ah('heat')}</h2><span class="stats-key">${ah('less')} <i></i><i></i><i></i><i></i> ${ah('moreWork')}</span></div>
- <div class="stats-scroll"><div class="stats-grid" style="--weeks:${cols};--offset:${offset+1}"><div class="stats-months">${months}</div><div class="assist-heat">${cells.join('')}</div></div></div><small>${ah('legend')}</small></section>
+ <div class="heat-layout"><div class="heat-weekdays" aria-hidden="true">${weekdays}</div><div class="stats-scroll"><div class="stats-grid" style="--weeks:${cols};--offset:${offset+1}"><div class="stats-months">${months}</div><div class="assist-heat">${cells.join('')}</div></div></div></div>
+  <div class="heat-caption"><span id="heatReadout">${ah(s.active?'heatHelp':'noStats')}</span><span class="heat-status"><span><i></i>${ah('restDays')}</span><span><i></i>${ah('noActivity')}</span><span><i></i>${ah('untracked')}</span></span></div><small>${ah('legend')}</small></section>
  <div class="stats-split"><section class="stats-box"><div class="stats-head"><h2>${ah('trend')}</h2><span class="stats-key"><i></i>${ah('total')} <i></i>${ah('overtime')}</span></div><div class="stats-chart">${trend}</div></section>
- <section class="stats-box"><h2>${ah('ranking')}</h2><small>${ah('rankHint')}</small><div class="stats-rank">${ranks||ah('empty')}</div></section></div>`;
- host.querySelector('.stats-scroll').scrollLeft=left;
+ <section class="stats-box"><h2>${ah('ranking')}</h2><small>${ah('rankHint')}</small><div class="stats-rank">${ranks||ah('emptyRank')}</div></section></div>`;
+ const scroll=host.querySelector('.stats-scroll'),hint=$('heatReadout');
+ const latest=Array.from(scroll.querySelectorAll('[data-kind="active"]')).pop()||scroll.querySelector('[data-stats-date="'+s.end+'"]');
+ function centerLatest(){
+  if(!latest||scroll.scrollWidth<=scroll.clientWidth)return;
+  const box=scroll.getBoundingClientRect(),day=latest.getBoundingClientRect();
+  scroll.scrollLeft+=day.left-box.left+day.width/2-box.width*.65;
+ }
+ if(left!=null)scroll.scrollLeft=left;else centerLatest();
+ let overflow=scroll.scrollWidth>scroll.clientWidth;
+ const resize=new ResizeObserver(()=>{
+  if(!scroll.isConnected){resize.disconnect();return;}
+  const narrow=scroll.scrollWidth>scroll.clientWidth;
+  if(narrow&&!overflow)centerLatest();
+  overflow=narrow;
+ });
+ resize.observe(scroll);
+ // Tab enters the year once. Arrow keys move by day or week inside the grid.
+ let tabStop=latest;
+ for(const day of scroll.querySelectorAll('[data-stats-date]'))day.tabIndex=day===tabStop?0:-1;
+ const show=el=>{hint.textContent=el?.dataset?.statsDate?el.getAttribute('aria-label'):at(s.active?'heatHelp':'noStats');};
+ scroll.onpointerover=e=>show(e.target.dataset.statsDate?e.target:document.activeElement);
+ scroll.addEventListener('focusin',e=>{
+  if(!e.target.dataset.statsDate)return;
+  if(tabStop)tabStop.tabIndex=-1;
+  tabStop=e.target;tabStop.tabIndex=0;
+  show(tabStop);
+ });
+ scroll.onpointerleave=()=>show(document.activeElement);
+ scroll.addEventListener('focusout',()=>show(null));
+ scroll.onkeydown=e=>{
+  const date=e.target.dataset.statsDate;
+  const step={ArrowLeft:-7,ArrowRight:7,ArrowUp:-1,ArrowDown:1}[e.key];
+  if(!date||!step)return;
+  e.preventDefault();
+  scroll.querySelector('[data-stats-date="'+C.addDays(date,step)+'"]:enabled')?.focus();
+ };
  if(focus)host.querySelector(`[data-stats-date="${focus}"]`)?.focus({preventScroll:true});
 }
 L.subscribe(()=>{if(viewMode==='stats')drawStats();});
