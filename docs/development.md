@@ -19,7 +19,7 @@
 | `test/stable/src/worklog-sync.js`、`worklog-sync-controller.js` | 外部局部更新请求校验、三方合并与回执协调 | `build-monthly.cjs` |
 | `test/stable/src/worklog-i18n.js`、`worklog-language-ui.js`、`src/i18n/*.json` | 显式多语言绑定 API、原位语言切换与分域中英词典 | `build-i18n.cjs` |
 | `test/stable/src/worklog-about.js`、`worklog-about.css` | 关于弹窗局部交互动效与销毁生命周期（不接触业务数据） | `build-about.cjs` |
-| `test/stable/src/worklog-assistant.js`、`worklog-assistant.css` | 工作助手、按范围预览、快照差异和备份核验 | `build-monthly.cjs` |
+| `test/stable/src/worklog-assistant.js`、`worklog-assistant.css` | 统计工作区、筛选、模板、按范围预览、快照差异和备份核验 | `build-monthly.cjs` |
 | `test/stable/src/worklog-layout-graph.js` | 只读存储布局引用图分析模型（维护验证用，不内嵌） | `layout-graph-regression.cjs` |
 | `test/stable/src/worklog-cutover-model.js` | 切换围栏状态与字节观察模型（维护验证用，无 I/O、不内嵌） | `cutover-model` / `cutover-bytes` 回归 |
 | `DayMark.html` 非生成区 | 顶层布局、核心表格／项目／工时视图及内置 XLSX 导出 | 直接修改并按影响域回归验证 |

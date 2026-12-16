@@ -27,7 +27,7 @@ The entire app is a single `DayMark.html` file that opens in desktop Chrome or E
 - **Year in review:** See attendance, time off, public holidays, and weekend overtime across twelve months. Select a date to return to its records.
 - **Summaries and exports:** Prepare weekly, biweekly, or custom-period summaries by project or date. Copy or download Markdown, or export selected records to Excel with merged cells preserved.
 - **History and draft recovery:** Browse and restore earlier versions, recover available drafts after an interruption, and review conflicting changes before overwriting records.
-- **Work assistant** helps you find missing entries, follow up on tasks, save searches, use templates and explore yearly trends. Compare snapshots and verify a separate data backup.
+- **Stats** shows a work heatmap, monthly hours and overtime, year-over-year changes and days by project. Use the search filters to follow up on tasks, insert templates while writing, and open the save status for backup and recovery.
 - **A tiny break:** Tap the logo in the About panel for playful feedback and combo effects—a little pause in your workday.
 
 Switch between English and Simplified Chinese, or between light and dark themes. Changing the interface language does not translate your notes or project names.

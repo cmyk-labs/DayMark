@@ -330,7 +330,7 @@ const icons={
 };
 const icon=name=>'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[name]+'</svg>';
 const tool=(name,key)=>'<button type="button" class="rt-icon-button" data-rt="'+name+'"'+uiAttr(key,'title')+uiAttr(key,'aria-label')+(['bold','ordered','bullet','task'].includes(name)?' aria-pressed="false"':'')+'>'+icon(name)+'</button>';
-function create(host,{text='',rich=null,label=undefined,limit=200000,onChange=()=>{},onFinish=()=>{},onCancel=()=>{},notify=()=>{},focus=true,autoSave=false}={}){
+function create(host,{text='',recordTemplates=null,rich=null,label=undefined,limit=200000,onChange=()=>{},onFinish=()=>{},onCancel=()=>{},notify=()=>{},focus=true,autoSave=false}={}){
  const shell=document.createElement('div');shell.className='rt-shell';
  shell.innerHTML='<div class="rt-toolbar" role="toolbar"'+uiAttr('formatting','aria-label')+'>'+
  '<div class="rt-group"><details class="rt-style-menu"><summary'+uiAttr('paragraphStyle','title')+uiAttr('paragraphStyle','aria-label')+'><span class="rt-style-label" data-rt-i18n-text="paragraph">'+esc(ui('paragraph'))+'</span>'+icon('chevron')+'</summary><div class="rt-menu"><button type="button" data-rt="paragraph">'+uiText('paragraph')+'</button><button type="button" data-rt="heading">'+uiText('heading')+'</button></div></details></div><span class="rt-divider"></span>'+
@@ -494,7 +494,15 @@ function create(host,{text='',rich=null,label=undefined,limit=200000,onChange=()
   restore();
   if(action==='link'){editLink();return;}
   if(action==='table'){showTablePanel();return;}
-  if(action==='templates'){openPanel('templates','<p class="rt-panel-note">'+uiText('templateHelp')+'</p><div class="rt-template-options">'+templates.map(key=>'<button type="button" data-panel="template:'+key+'"><strong>'+uiText('template.'+key)+'</strong><span>'+uiText('template.'+key+'Summary')+'</span></button>').join('')+'</div>');return;}
+  if(action==='templates'){
+   const quick=templates.map(key=>'<button type="button" data-panel="template:'+key+'"><strong>'+uiText('template.'+key)+'</strong><span>'+uiText('template.'+key+'Summary')+'</span></button>').join('');
+   openPanel('templates','<p class="rt-panel-note">'+uiText('templateHelp')+'</p><div class="rt-template-options">'+quick+'</div>'+(recordTemplates?'<div class="rt-record-templates assist"></div>':''));
+   if(recordTemplates)recordTemplates(panel.querySelector('.rt-record-templates'),doc=>{
+    restore();
+    if(insertBlocks(doc))panel.hidden=true;
+   });
+   return;
+  }
   if(action==='expand'){
    if(portal){portal.replaceWith(shell);portal=null;shell.classList.remove('rt-expanded');}
    else{portal=document.createComment('rich-editor-position');shell.before(portal);const target=shell.closest('dialog')||document.body;target.append(shell);shell.classList.add('rt-expanded');}

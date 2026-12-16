@@ -14,7 +14,7 @@ function reportReader(anchor){
   const id=++request,source=monthly,serial=dialogGeneration;
   if(!source){try{ready(null);}catch(e){failed(e);}return;}
   const controllerForRequest=controller=new AbortController();
-  const signal=controller.signal,active=()=>id===request&&anchor.isConnected&&serial===dialogGeneration;
+  const signal=controller.signal,active=()=>id===request&&anchor.isConnected&&(anchor.id==='statsContent'||serial===dialogGeneration);
   const run=async()=>{
    await monthlyBeforeSwitch();
    if(!active())return;
@@ -96,7 +96,6 @@ function bindScopedExport(ids){
 
 const at=(key,params={})=>L.t('assist.'+key,params);
 const ah=(key,params={})=>L.h('assist.'+key,params);
-const assistantTabs=['review','tasks','search','stats','templates','health'];
 const filterFields=['start','end','project','term','exclude','type','status'];
 function validateAssistant(x){
  const text=(v,n)=>typeof v==='string'&&v.length<=n;
@@ -132,33 +131,37 @@ function assistSelect(id,label,options,value){
  return `<label>${ah(label)}<select id="as-${id}">${options.map(([v,name])=>`<option value="${esc(v)}" ${v===value?'selected':''}>${esc(name)}</option>`).join('')}</select></label>`;
 }
 const assistInput=(id,key,value='',type='text')=>`<label>${ah(key)}<input id="as-${id}" type="${type}" value="${esc(value)}" ${type==='date'?'min="1900-01-01" max="9999-12-31"':''}></label>`;
-const assistOptions=keys=>keys.map(k=>[k,at(k)]);
+const assistOptions=keys=>keys.map(k=>[k,at(k==='open'?'taskFilter':k)]);
 const assistValue=id=>$('as-'+id).value;
 const assistProject=(value='')=>assistSelect('project','project',[['',at('any')],...allProjects().map(p=>[p,p])],value);
-function assistantView(tab,main,action){
- const tabs=assistantTabs.map(t=>`<button type="button" data-assist="tab" data-tab="${t}" aria-pressed="${t===tab}">${ah(t)}</button>`).join('');
- openDialog(L.message('assist.title'),'',`<section class="assist"><nav aria-label="${esc(at('title'))}">${tabs}</nav>${main}<p id="assistStatus" role="status"></p><div id="assistResults"></div></section>`,[{text:L.message('shell.close'),action:closeDialog}],'assistant');
+function filterDialog(tab,main,action){
+ openDialog(L.message('assist.'+tab),'',`<section class="assist">${main}<p id="assistStatus" role="status"></p><div id="assistResults"></div></section>`,[{text:L.message('shell.close'),action:closeDialog}],'assistant');
  const body=$('dialogBody');
- body.scrollTop=0;
  body.onclick=async e=>{
   const b=e.target.closest('[data-assist]');if(!b||b.disabled)return;
-  if(b.dataset.assist==='tab'){showAssistant(b.dataset.tab);return;}
   b.disabled=true;
   try{await action(b.dataset.assist,Number(b.dataset.index),b);}
   catch(err){if(body.isConnected&&err.name!=='AbortError')$('assistStatus').textContent=err.message;}
   finally{b.disabled=false;}
  };
 }
-function showAssistant(tab='review'){
+function openRecordFilters(review=false){
  if(!dir){showFileSetup();return;}
- if(inlineEdit)stopEdit({render:false});
- if(tab==='templates')return assistantTemplates();
- if(tab==='stats')return assistantStats();
- if(tab==='health')return assistantHealth();
- assistantRecords(tab);
+ if(inlineEdit)stopEdit();
+ assistantRecords(review?'review':'search',review);
 }
-$('assistantOpen').onclick=()=>showAssistant();
-$('dialog').addEventListener('click',e=>{if(e.target.closest('#mobileAssistant'))showAssistant();});
+$('advancedSearch').onclick=()=>openRecordFilters();
+$('reviewHint').onclick=()=>openRecordFilters(true);
+function updateReviewHint(){
+ const hint=$('reviewHint');
+ hint.hidden=true;
+ if(!dir||viewMode!=='month'||isFiltering()||monthly&&!monthlyLoaded.has(viewMonth))return;
+ // Already visible month only. The notice must never start a read, save or permission prompt.
+ const issues=collectAssistantRows('review',{start:viewMonth+'-01',end:C.monthEnd(viewMonth)});
+ const ignored=new Set(prefs().ignored),dates=new Set(issues.filter(i=>!ignored.has(i.key)&&i.date<now).map(i=>i.date));
+ if(!dates.size)return;
+ L.bind(hint,'assist.notice',{n:dates.size});hint.hidden=false;
+}
 function insertAssistantRecord(date,project,rich){
  if(!guard()||!C.validDate(date)||date<data.startDate)throw Error(at('invalid'));
  if(monthly&&monthlyNeed([date.slice(0,7)],()=>insertAssistantRecord(date,project,rich)))return;
@@ -171,43 +174,57 @@ function insertAssistantRecord(date,project,rich){
   Object.assign(row,{work,workRich:C.clone(rich),project});
  })){closeDialog();navigate(date,row.id);}
 }
-function assistantTemplates(){
- const names=['daily','dev','meeting','fix','release','weekly'];
- const built=names.map(k=>({name:at(k),body:at(k+'Body')}));
- const list=built.concat(prefs().templates);
- const form=`<div class="assist-controls">${assistSelect('template','templates',list.map((v,i)=>[String(i),v.name]),'0')}${assistInput('date','date',now,'date')}${assistInput('target','project')}</div>
- <div class="assist-line">${assistInput('name','name')}${assistButton('save','saveTemplate')}${assistButton('delete','remove')}</div>
- <p class="field-note">${ah('variables')}</p><textarea class="edit-input" id="as-body" maxlength="20000" aria-label="${esc(at('body'))}"></textarea>
- <div class="assist-controls" id="as-fields"></div><div class="assist-line">${assistButton('insert','insert','',true)}</div>`;
- const fields=()=>[...new Set([...assistValue('body').matchAll(/\[\[([^\]\n]{1,40})\]\]/g)].map(m=>m[1]))].filter(k=>!['date','project'].includes(k));
- const draw=()=>{$('as-fields').innerHTML=fields().map((k,i)=>`<label>${esc(k)}<input id="as-var${i}"></label>`).join('');};
- const select=()=>{
-  const v=list[Number(assistValue('template'))];$('as-body').value=v.body;$('as-name').value=v.name;
-  $('dialogBody').querySelector('[data-assist="delete"]').hidden=Number(assistValue('template'))<built.length;draw();
+function templatePanel(context){
+ return (host,insert)=>{
+  const names=['daily','dev','meeting','fix','release','weekly'];
+  const built=names.map(k=>({name:at(k),body:at(k+'Body')}));
+  const node=id=>host.querySelector('#as-'+id),value=id=>node(id).value;
+  const fields=()=>[...new Set([...value('body').matchAll(/\[\[([^\]\n]{1,40})\]\]/g)].map(m=>m[1]))].filter(k=>!['date','project'].includes(k));
+  const draw=()=>{
+   const values=new Map([...node('fields').querySelectorAll('input')].map(el=>[el.dataset.field,el.value]));
+   node('fields').innerHTML=fields().map((k,i)=>`<label>${esc(k)}<input id="as-var${i}" data-field="${esc(k)}" value="${esc(values.get(k)||'')}"></label>`).join('');
+  };
+  const render=(selected=0)=>{
+   const list=built.concat(prefs().templates);
+   host.innerHTML=`<div class="assist-controls">${assistSelect('template','templates',list.map((v,i)=>[String(i),v.name]),String(selected))}${assistInput('name','name')}</div>
+   <p class="rt-panel-note">${ah('variables')}</p><textarea id="as-body" maxlength="20000" aria-label="${esc(at('body'))}"></textarea>
+   <div class="assist-controls" id="as-fields"></div><div class="assist-line">${assistButton('insert','insert','',true)}${assistButton('save','saveTemplate')}${assistButton('delete','remove')}</div><small role="status"></small>`;
+   const select=()=>{
+    const v=list[Number(value('template'))];node('body').value=v.body;node('name').value=v.name;
+    host.querySelector('[data-assist="delete"]').hidden=Number(value('template'))<built.length;
+    node('fields').replaceChildren();draw();
+   };
+   node('template').onchange=select;node('body').oninput=draw;select();
+  };
+  host.onclick=e=>{
+   const b=e.target.closest('[data-assist]');if(!b)return;
+   e.stopPropagation();
+   try{
+    const action=b.dataset.assist,name=value('name').trim(),body=value('body');
+    if(action==='insert'){
+     const row=context(),values=new Map(fields().map((k,i)=>[k,value('var'+i)]));
+     values.set('date',row?.date||now);values.set('project',row?.project||'');
+     const text=body.replace(/\[\[([^\]\n]{1,40})\]\]/g,(m,k)=>values.get(k)||'');
+     if(!text.trim())throw Error(at('invalid'));
+     insert(R.fromText(text,true));return;
+    }
+    if(action==='delete'){
+     const i=Number(value('template'))-built.length;
+     if(i>=0&&confirm(at('removeConfirm'))&&updatePrefs(p=>p.templates.splice(i,1)))render();
+     return;
+    }
+    if(!name||!body.trim())throw Error(at('invalid'));
+    const index=prefs().templates.findIndex(t=>t.name===name);
+    if(index>=0&&!confirm(at('overwrite')))return;
+    const target=index<0?prefs().templates.length:index;
+    if(updatePrefs(p=>{p.templates[target]={name,body};})){
+     render(built.length+target);host.querySelector('small').textContent=at('added');
+    }
+   }catch(error){host.querySelector('small').textContent=error.message;}
+  };
+  render();
  };
- assistantView('templates',form,action=>{
-  const name=assistValue('name').trim(),body=assistValue('body'),date=assistValue('date'),project=assistValue('target').trim();
-  if(action==='insert'){
-   const values=new Map(fields().map((k,i)=>[k,assistValue('var'+i)]));values.set('date',date);values.set('project',project);
-   const text=body.replace(/\[\[([^\]\n]{1,40})\]\]/g,(m,k)=>values.get(k)||'');
-   insertAssistantRecord(date,project,R.fromText(text,true));return;
-  }
-  if(action==='delete'){
-   const i=Number(assistValue('template'))-built.length;
-   if(i>=0&&confirm(at('removeConfirm'))&&updatePrefs(p=>p.templates.splice(i,1)))assistantTemplates();
-   return;
-  }
-  if(!name||!body.trim())throw Error(at('invalid'));
-  const index=prefs().templates.findIndex(t=>t.name===name);
-  if(index>=0&&!confirm(at('overwrite')))return;
-  if(updatePrefs(p=>{p.templates[index<0?p.templates.length:index]={name,body};})){
-   assistantTemplates();$('as-template').value=String(built.length+(index<0?prefs().templates.length-1:index));$('as-template').dispatchEvent(new Event('change'));$('assistStatus').textContent=at('added');
-  }
- });
- $('as-template').onchange=select;$('as-body').oninput=draw;select();
 }
-
-
 function collectAssistantRows(tab,f){
  const list=[],seen=new Set(),terms=searchTerms(f.term),excluded=searchTerms(f.exclude);
  for(const date of calendarDates(f.start,f.end)){
@@ -223,35 +240,34 @@ function collectAssistantRows(tab,f){
     if(!clock.start&&clock.end)add('noStart',rows[0]);
     for(const r of work)if(!r.project.trim())add('noProject',r);
    }
+   continue;
   }
   for(const row of rows){
    if(f.project&&row.project.trim()!==f.project)continue;
-   const tasks=taskBlocks(row);
-   if(tab!=='search'){
-    const id=C.group(data,row.id,'work')?.rowIds[0]||row.id;
-    if(seen.has(id))continue;seen.add(id);
-    for(const task of tasks)if(f.status==='any'||task.done===(f.status==='done'))add(task.done?'done':'open',row,task);
-    continue;
-   }
    if(f.type!=='any'&&!type.startsWith({weekday:'工作日',overtime:'加班',leave:'请假',holiday:'节假日',vacation:'休假',rest:'休息日'}[f.type]))continue;
    if(f.status==='noProject'&&(!row.work.trim()||row.project.trim()))continue;
    if(f.status==='noText'&&row.work.trim())continue;
-   if(['open','done'].includes(f.status)&&!tasks.some(t=>t.done===(f.status==='done')))continue;
    const hay=(row.work+'\n'+row.project).toLocaleLowerCase();
-   if(terms.every(t=>hay.includes(t))&&!excluded.some(t=>hay.includes(t)))add('result',row);
+   if(!terms.every(t=>hay.includes(t))||excluded.some(t=>hay.includes(t)))continue;
+   if(['open','done'].includes(f.status)){
+    const id=C.group(data,row.id,'work')?.rowIds[0]||row.id;
+    if(seen.has(id))continue;seen.add(id);
+    for(const task of taskBlocks(row))if(task.done===(f.status==='done'))add(f.status,row,task);
+   }else if(f.status==='noText'||row.work.trim()||row.project.trim()||hasClock(date))add('result',row);
   }
  }
  return list.reverse();
 }
-function assistantRecords(tab){
+function assistantRecords(tab,fromNotice=false){
  const review=tab==='review',search=tab==='search',saved=prefs().filters;
- const first=review?now.slice(0,7)+'-01':data.startDate;
- const dates=assistInput('start','start',first,'date')+assistInput('end','end',now,'date');
+ const first=review?viewMonth+'-01':data.startDate;
+ const end=fromNotice&&viewMonth===now.slice(0,7)?C.addDays(now,-1):review?C.monthEnd(viewMonth):now;
+ const dates=assistInput('start','start',first,'date')+assistInput('end','end',end,'date');
  const controls=review?assistButton('week','week')+assistButton('month','month'):
-  assistProject()+assistSelect('status','status',assistOptions(search?['any','open','done','noProject','noText']:['any','open','done']),search?'any':'open');
- const extra=search?assistInput('term','term')+assistInput('exclude','exclude')+assistSelect('type','type',assistOptions(['any','weekday','overtime','leave','vacation','rest','holiday']),'any'):'';
+  assistProject($('projectFilter').value)+assistSelect('status','status',assistOptions(search?['any','open','done','noProject','noText']:['any','open','done']),search?'any':'open');
+ const extra=search?assistInput('term','term',$('search').value)+assistInput('exclude','exclude')+assistSelect('type','type',assistOptions(['any','weekday','overtime','leave','vacation','rest','holiday']),'any'):'';
  const favorites=search?`<div class="assist-line">${assistSelect('saved','saved',[['',at('choose')],...saved.map((s,i)=>[String(i),s.name])],'')}${assistButton('save','saveFilter')}${assistButton('remove','remove')}</div>`:'';
- const actions=review?assistButton('ignored','ignored')+(monthly?assistButton('updates','updates'):''):'';
+ const actions=review?assistButton('ignored','ignored'):assistButton('review','review');
  let list=[],visible=[],limit=60,ignored=false,category='',read,stale=()=>false;
  const draw=()=>{
   const items=list.filter(item=>!review||prefs().ignored.includes(item.key)===ignored);
@@ -276,13 +292,12 @@ function assistantRecords(tab){
    list=withReportBundle(bundle,()=>collectAssistantRows(tab,f));stale=changed||(()=>false);draw();
   },err=>$('assistStatus').textContent=err.message,(done,total)=>$('assistStatus').textContent=L.t('storage.loadingDoneTotalMonths',{done,total}));
  };
- assistantView(tab,`<div class="assist-controls">${dates}${controls}${extra}${assistButton('run','run','',true)}</div>${favorites}<div class="assist-line">${actions}${review&&monthly?'<small id="as-pending"></small>':''}${review&&monthly&&backupDue()?assistButton('remind','due'):''}</div>`,async(action,i,b)=>{
+ filterDialog(tab,`<div class="assist-controls">${dates}${controls}${extra}${assistButton('run','run','',true)}</div>${favorites}<div class="assist-line">${actions}</div>`,async(action,i,b)=>{
+  if(action==='review'){assistantRecords('review');return;}
   if(action==='run'){run();return;}
   if(['week','month'].includes(action)){$('as-start').value=action==='week'?mondayOf(now):now.slice(0,7)+'-01';$('as-end').value=now;run();return;}
   if(action==='cat'){category=b.dataset.tab;draw();return;}
   if(action==='more'){limit+=60;draw();return;}
-  if(action==='updates'){closeDialog();if(monthlyUpdateProblem)showMonthlyUpdates();else await monthlyCheckUpdates();return;}
-  if(action==='remind'){assistantHealth();return;}
   if(action==='ignored'){ignored=!ignored;b.textContent=at(ignored?'review':'ignored');draw();return;}
   if(action==='save'){
    const name=prompt(at('name'))?.trim();if(!name)return;
@@ -300,7 +315,7 @@ function assistantRecords(tab){
   if(action==='go'){closeDialog();navigate(date,row.id,{peek:true});return;}
   if(stale()){run();return;}
   if(action==='ignore'){
-   if(updatePrefs(p=>{if(ignored)p.ignored=p.ignored.filter(k=>k!==key);else p.ignored.push(key);}))run();return;
+   if(updatePrefs(p=>{if(ignored)p.ignored=p.ignored.filter(k=>k!==key);else p.ignored.push(key);})){updateViewbar();run();}return;
   }
   if(action==='carry'){
    if(confirm(at('carryConfirm')))insertAssistantRecord(now,row.project,{version:1,blocks:[C.clone(task.block)]});return;
@@ -326,69 +341,98 @@ function assistantRecords(tab){
   run();
  };
  $('dialogBody').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input'))run();});
- if(!search)run();
- if(review&&monthly){
-  const label=$('as-pending'),ledger=data.externalUpdates||{};
-  (async()=>{
-   const d=await monthlyOptionalDir(monthlyUpdateDir());let count=0;
-   if(d)for await(const [name,h] of d.entries()){
-    if(!label.isConnected)return;
-    const id=name.slice(0,-5);
-    if(h.kind==='file'&&/^[-a-zA-Z0-9]{8,80}.json$/.test(name)&&!Object.hasOwn(ledger,id)&&!await monthlyHasReceipt(id))count++;
-   }
-   label.textContent=L.t('storage.pendingUpdatesCount',{count});
-  })().catch(()=>{label.textContent=L.t('storage.updateChecksAreUnavailableCheckFilePermissions');});
+ if(search)$('as-status').onchange=run;
+ if(review||$('as-term')?.value||$('as-project')?.value)run();
+}
+let statsYear='',statsDataset='',statsModel=null;
+function showStats(){
+ if(!dir){showFileSetup();return;}
+ if(monthlyBusy){notify(L.message('shell.monthsBusy'));return;}
+ if(inlineEdit)stopEdit({render:false});projectRichEditor?.flush();
+ $('search').value='';$('projectFilter').value='';
+ monthlySearchAbort?.abort();monthlySearch=null;clearSelection();
+ viewMode='stats';renderAll();$('recordsView').scrollTop=0;
+}
+$('sideStats').onclick=showStats;
+function statsPeriod(year,end){
+ const start=year+'-01-01',days=new Set(),projects=new Map(),values=[],cells=[];
+ for(let i=1;i<=12;i++){
+  const month=year+'-'+C.pad(i),actual=actualWorkStats(month);
+  actual.dates.filter(d=>d<=end).forEach(d=>days.add(d));
+  const last=C.monthEnd(month);
+  const sum=month+'-01'>end?{total:0,ot:0}:sumRange(month+'-01',last>end?end:last,{live:true});
+  values.push({...sum,month});
  }
+ for(const row of data.records)if(days.has(row.date)&&row.work.trim()&&!isMarker(row.work,row.date)&&row.project.trim()){
+  const key=row.project.trim();if(!projects.has(key))projects.set(key,new Set());projects.get(key).add(row.date);
+ }
+ let rest=0;
+ for(let date=start;date<=year+'-12-31';date=C.addDays(date,1)){
+  const actual=days.has(date),worked=workedHours(date,{live:true})||0;
+  const included=date<=end&&(date>=data.startDate||actual);
+  if(included&&!actual&&/^(休息日|节假日|请假|休假)/.test(dayType(date,C.rowsBetween(data,date,date))))rest++;
+  cells.push({date,worked,actual,included});
+  if(date===year+'-12-31')break;
+ }
+ const sum=sumRange(start,end,{live:true});
+ return {year,start,end,active:days.size,restDays:rest,hours:sum.total,extra:sum.ot,projects,values,cells};
 }
-
-
-function assistantStats(){
- const years=[...new Set([now.slice(0,4),...(monthly?monthly.months():[...data.records.map(r=>r.date),...Object.keys(hours.records)]).map(m=>m.slice(0,4))])].sort().reverse();
- assistantView('stats',`<div class="assist-line">${assistSelect('year','year',years.map(y=>[y,y]),now.slice(0,4))}${assistButton('annual','annual')}</div>`,(action,i,b)=>{
-  if(action==='day'){closeDialog();navigate(b.dataset.date,undefined,{peek:true});return;}
-  if(action==='annual'){
-   const year=assistValue('year');showSummaryDialog();
-   $('summaryStart').value=year+'-01-01';$('summaryEnd').value=year+'-12-31';$('summaryEnd').dispatchEvent(new Event('change'));
-  }
- });
- const read=reportReader($('assistResults'));
- const render=()=>{
-  const year=assistValue('year'),start=year+'-01-01',end=year+'-12-31';
-  $('assistStatus').textContent=at('loading');$('assistResults').replaceChildren();
-  read(start,end,bundle=>withReportBundle(bundle,()=>{
-   const days=new Set(),projects=new Map(),values=[],cells=[];
-   for(let i=1;i<=12;i++){
-    const month=year+'-'+C.pad(i),actual=actualWorkStats(month);
-    actual.dates.forEach(d=>days.add(d));
-    const sum=sumRange(month+'-01',C.monthEnd(month),{live:true});
-    values.push({...sum,month,days:actual.days});
-   }
-   for(const r of data.records)if(days.has(r.date)&&r.work.trim()&&!isMarker(r.work,r.date)&&r.project.trim()){
-    const key=r.project.trim();if(!projects.has(key))projects.set(key,new Set());projects.get(key).add(r.date);
-   }
-   let rest=0;
-   for(let date=start;date<=end;date=C.addDays(date,1)){
-    const actual=days.has(date),worked=workedHours(date,{live:true})||0;
-    const included=date<=now&&(date>=data.startDate||actual);
-    if(included&&!actual&&/^(休息日|节假日|请假|休假)/.test(dayType(date,C.rowsBetween(data,date,date))))rest++;
-    const label=date+' · '+(actual?at('active')+' '+fmtH(worked)+' h':at('inactive'));
-    cells.push(`<button type="button" data-assist="day" data-date="${date}" data-level="${actual?worked>=8?3:worked>0?2:1:0}" title="${esc(label)}" aria-label="${esc(label)}" ${included?'':'disabled'}></button>`);
-    if(date===end)break;
-   }
-   const sum=sumRange(start,end,{live:true}),max=Math.max(1,...values.map(v=>v.total));
-   const cards=[['active',days.size],['restDays',rest],['hours',fmtH(sum.total)],['extra',fmtH(sum.ot)]];
-   const meter=(n,d)=>`<i style="width:${Math.min(100,n*100/d)}%"></i>`;
-   $('assistStatus').textContent='';
-   $('assistResults').innerHTML=`<div class="assist-metrics">${cards.map(([key,value])=>`<div>${ah(key)}<strong>${value}</strong></div>`).join('')}</div>
-   <h3>${ah('heat')}</h3><div class="assist-scroll"><div class="assist-heat" style="--offset:${(new Date(start+'T12:00:00').getDay()+6)%7+1}">${cells.join('')}</div></div><small>${ah('legend')}</small>
-   <div class="assist-cols"><section><h3>${ah('trend')}</h3>${values.map(v=>`<div class="assist-bar"><span>${v.month.slice(5)}</span><div>${meter(v.total,max)}${meter(v.ot,max)}</div><span>${fmtH(v.total)} / ${fmtH(v.ot)}</span></div>`).join('')}</section>
-   <section><h3>${ah('ranking')}</h3><p class="field-note">${ah('rankHint')}</p>${[...projects].sort((a,b)=>b[1].size-a[1].size).map(([name,set])=>`<div class="assist-rank"><span>${esc(name)}</span><strong>${set.size}</strong><div>${meter(set.size,days.size)}</div></div>`).join('')||ah('empty')}</section></div>`;
-  }),err=>$('assistStatus').textContent=err.message,()=>{});
+function renderStats(){
+ const periods=monthly?monthly.months():[...data.records.map(r=>r.date),...Object.keys(hours.records)];
+ const years=[...new Set([now,data.startDate,...periods].map(m=>m.slice(0,4)))].filter(y=>y<=now.slice(0,4)).sort().reverse();
+ if(statsDataset!==data.datasetId||!years.includes(statsYear))statsYear=years[0];
+ statsDataset=data.datasetId;statsModel=null;
+ $('recordsView').innerHTML=`<div class="stats-page">
+ <div class="stats-actions"><select id="statsYear" aria-label="${esc(at('year'))}" data-i18n-label="assist.year">${years.map(y=>`<option value="${y}" ${y===statsYear?'selected':''}>${y}</option>`).join('')}</select><span id="statsPeriod"></span>
+ <button type="button" id="statsSummary" class="button primary">${icon('summary')}${ah('annual')}</button></div>
+ <div id="statsContent" aria-busy="true">${ah('loading')}</div></div>`;
+ const year=statsYear,prior=String(+year-1),start=year+'-01-01',end=year===now.slice(0,4)?now:year+'-12-31';
+ const previousEnd=prior+(end.endsWith('-02-29')?'-02-28':end.slice(4));
+ const compare=+year>1900&&data.startDate<=prior+'-01-01';
+ const host=$('statsContent');
+ $('statsYear').onchange=e=>{statsYear=e.target.value;renderStats();};
+ $('statsSummary').onclick=()=>{showSummaryDialog();$('summaryStart').value=start;$('summaryEnd').value=end;$('summaryEnd').dispatchEvent(new Event('change'));};
+ host.onclick=e=>{
+  const day=e.target.closest('[data-stats-date]'),month=e.target.closest('[data-stats-month]');
+  if(day)navigate(day.dataset.statsDate,undefined,{peek:true});
+  if(month)pickPeriod('month',month.dataset.statsMonth);
  };
- $('as-year').onchange=render;render();
+ reportReader(host)(compare?prior+'-01-01':start,end,bundle=>withReportBundle(bundle,()=>{
+  statsModel={current:statsPeriod(year,end),previous:compare?statsPeriod(prior,previousEnd):null};
+  drawStats();host.setAttribute('aria-busy','false');
+ }),err=>{host.textContent=err.message;host.setAttribute('aria-busy','false');},(done,total)=>L.bind(host,'storage.loadingDoneTotalMonths',{done,total}));
 }
-
-
+function drawStats(){
+ const host=$('statsContent');if(!host||!statsModel)return;
+ const {current:s,previous:p}=statsModel;
+ const focus=document.activeElement?.dataset?.statsDate,left=host.querySelector('.stats-scroll')?.scrollLeft||0;
+ host.removeAttribute('data-i18n');host.removeAttribute('data-i18n-params');
+ $('statsPeriod').textContent=at('through',{date:s.end})+(p?'':' · '+at('noPrior'));
+ const number=(k,v)=>['hours','extra'].includes(k)?fmtH(v):String(v);
+ const cards=['active','restDays','hours','extra'].map(key=>{
+  const delta=p?+(s[key]-p[key]).toFixed(1):0;
+  const change=p?at('vs',{diff:(delta>0?'+':'')+number(key,delta)}) : '';
+  return `<article><span>${ah(key)}</span><strong>${number(key,s[key])}</strong><small>${esc(change)}</small></article>`;
+ });
+ const offset=(new Date(s.start+'T12:00:00').getDay()+6)%7;
+ const cols=Math.ceil((s.cells.length+offset)/7);
+ const months=s.cells.map(({date},i)=>date.endsWith('-01')?`<span style="grid-column:${Math.floor((i+offset)/7)+1}/span 3">${ah('monthShort',{n:+date.slice(5,7)})}</span>`:'').join('');
+ const cells=s.cells.map(({date,worked,actual,included})=>{
+  const label=date+' · '+(actual?at('active')+' '+fmtH(worked)+' h':at('inactive'));
+  return `<button type="button" data-stats-date="${date}" data-level="${actual?worked>=8?3:worked>0?2:1:0}" title="${esc(label)}" aria-label="${esc(label)}" ${included?'':'disabled'}></button>`;
+ });
+ const max=Math.max(1,...s.values.map(v=>v.total));
+ const trend=s.values.map(v=>`<button type="button" class="stats-month" data-stats-month="${v.month}" ${v.month>s.end.slice(0,7)?'disabled':''} title="${v.month} · ${fmtH(v.total)} h / ${fmtH(v.ot)} h"><span>${v.total?fmtH(v.total):''}</span><i style="height:${v.total/max*100}%"><b style="height:${v.total?Math.min(100,v.ot/v.total*100):0}%"></b></i><small>${v.month.slice(5)}</small></button>`).join('');
+ const ranks=[...s.projects].sort((a,b)=>b[1].size-a[1].size).map(([name,set])=>`<div class="assist-rank"><span>${esc(name)}</span><strong>${set.size}</strong><div><i style="width:${set.size*100/s.active}%"></i></div></div>`).join('');
+ host.innerHTML=`<div class="stats-cards">${cards.join('')}</div>
+ <section class="stats-box"><div class="stats-head"><h2>${ah('heat')}</h2><span class="stats-key">${ah('less')} <i></i><i></i><i></i><i></i> ${ah('moreWork')}</span></div>
+ <div class="stats-scroll"><div class="stats-grid" style="--weeks:${cols};--offset:${offset+1}"><div class="stats-months">${months}</div><div class="assist-heat">${cells.join('')}</div></div></div><small>${ah('legend')}</small></section>
+ <div class="stats-split"><section class="stats-box"><div class="stats-head"><h2>${ah('trend')}</h2><span class="stats-key"><i></i>${ah('total')} <i></i>${ah('overtime')}</span></div><div class="stats-chart">${trend}</div></section>
+ <section class="stats-box"><h2>${ah('ranking')}</h2><small>${ah('rankHint')}</small><div class="stats-rank">${ranks||ah('empty')}</div></section></div>`;
+ host.querySelector('.stats-scroll').scrollLeft=left;
+ if(focus)host.querySelector(`[data-stats-date="${focus}"]`)?.focus({preventScroll:true});
+}
+L.subscribe(()=>{if(viewMode==='stats')drawStats();});
 async function inspectFolder(store){
  // This read-only inventory verifies both passes and every snapshot reference.
  const inv=await store.prepareLayoutMigration({target:store.layout.id});
@@ -458,13 +502,23 @@ function backupKey(){return 'DayMark.backup.'+data.datasetId;}
 function backupDue(){
  try{return Date.now()-Number(localStorage.getItem(backupKey())||0)>30*86400000;}catch{return true;}
 }
-function assistantHealth(){
- const ready=!!monthly,canCopy=typeof window.showDirectoryPicker==='function'&&typeof monthly?.dir?.resolve==='function';
- const body=ready?`<p class="field-note">${ah('backupInfo')}</p><div class="assist-line">${assistButton('audit','audit','',true)}${canCopy?assistButton('backup','backup')+assistButton('verify','verify'):''}${assistButton('history','history')}</div><p id="as-reminder" class="field-note">${ah(backupDue()?'reminder':'recent')}</p>`:ah('monthlyOnly');
+function canBackUp(){return typeof window.showDirectoryPicker==='function'&&typeof monthly?.dir?.resolve==='function';}
+function backupControls(){
+ return `${canBackUp()?`<div class="storage-row"><span>${ah('backupLabel')}</span><button type="button" class="text-button" data-assist="backup" title="${esc(at('backupInfo'))}">${ah('backup')}</button></div><p id="as-reminder" class="field-note" ${backupDue()?'':'hidden'}>${ah('reminder')}</p>`:''}<p id="assistStatus" role="status" class="field-note"></p>`;
+}
+function maintenanceControls(){
+ return `<div class="storage-row"><span>${ah('health')}</span><button type="button" class="text-button" data-assist="audit">${ah('audit')}</button></div>
+ ${canBackUp()?`<div class="storage-row"><span>${ah('verifyHint')}</span><button type="button" class="text-button" data-assist="verify">${ah('verify')}</button></div>`:''}
+ <div class="assist" id="assistResults"></div>`;
+}
+function attachBackupActions(){
  let busy=false;
- assistantView('health',body,async(action)=>{
-  if(busy)return;
-  if(action==='history'){await showMonthlyHistory();return;}
+ const body=$('dialogBody');
+ body.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-assist]');if(!b||busy)return;
+  const action=b.dataset.assist;
+  if(!['backup','verify','audit'].includes(action))return;
+  b.disabled=true;
   busy=true;
   const status=$('assistStatus'),result=$('assistResults'),store=monthly;
   const token=store.text,active=()=>status.isConnected&&$('dialog').open&&monthly===store&&store.text===token&&!anyDirty();
@@ -478,7 +532,7 @@ function assistantHealth(){
    if(action==='backup'){
     const name=await saveVerifiedBackup(store,target,report,active);
     status.textContent=at('backed')+' '+name;
-    try{localStorage.setItem(backupKey(),String(Date.now()));$('as-reminder').textContent=at('recent');}catch{}
+    try{localStorage.setItem(backupKey(),String(Date.now()));$('as-reminder').hidden=true;}catch{}
    }else if(action==='verify'){
     const other=await inspectFolder(await M.Store.open(target,monthlyHooks()));
     await store.assertHead();
@@ -487,11 +541,10 @@ function assistantHealth(){
    }else status.textContent=at('healthy');
    const items=[['size',(report.bytes/1048576).toFixed(2)+' MB'],['unused',(report.unused/1048576).toFixed(2)+' MB'],['history',report.history],['files',report.inv.files.length],['pending',report.pending],['receipts',report.receipts]];
    result.innerHTML=`<div class="assist-metrics">${items.map(([k,v])=>`<div>${ah(k)}<strong>${v}</strong></div>`).join('')}</div>`;
-  }finally{busy=false;}
+  }catch(error){if(body.isConnected&&error.name!=='AbortError')status.textContent=error.message;}
+  finally{busy=false;b.disabled=false;}
  });
 }
-
-
 async function showSnapshotDiff(version){
  const store=monthly;
  openDialog(L.message('assist.compare'),fmtStamp(version.createdAt),`<section class="assist"><p id="as-diff" role="status">${ah('loading')}</p><div id="as-days"></div></section>`,[{text:L.message('assist.history'),action:showMonthlyHistory},{text:L.message('shell.close'),action:closeDialog}],'assistant');
