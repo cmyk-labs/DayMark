@@ -66,8 +66,27 @@ class Store{
  }
  months(){return Object.keys(this.index.months).sort();}
  closure(months){const set=new Set(months);let again=true;while(again){again=false;for(const g of this.index.cross)if(g.months.some(m=>set.has(m)))for(const m of g.months)if(!set.has(m)){set.add(m);again=true;}}return [...set].sort();}
- async month(month){if(!C.validMonth(month))throw fail(storageText('storage.invalidMonth',"月份无效"));const ref=this.index.months[month]?.file;if(!ref)return {version:FORMAT,datasetId:this.manifest.datasetId,month,records:[],merges:[],hours:{}};const key=ref.path;if(this.cache.has(key)){const x=this.cache.get(key);this.cache.delete(key);this.cache.set(key,x);return copy(x);}const x=await get(this.dir,ref);this.reads++;if(x.version!==FORMAT||x.datasetId!==this.manifest.datasetId||x.month!==month||!Array.isArray(x.records)||x.records.some(r=>!r.date.startsWith(month+'-')))throw fail(storageText('storage.monthFileIdentityOrDateDiffers',"月文件身份或日期不一致：")+month);C.validate({...this.manifest.metadata,records:x.records,merges:x.merges});this.hooks.parseHours(json({version:1,settings:this.config.settings,records:x.hours}));this.cache.set(key,x);while(this.cache.size>3)this.cache.delete(this.cache.keys().next().value);return copy(x);}
- async load(months,{signal,progress}={}){const needed=this.closure(months),parts=[];for(let i=0;i<needed.length;i++){if(signal?.aborted)throw new DOMException(storageText('storage.cancelled',"已取消"),'AbortError');parts.push(await this.month(needed[i]));progress?.(i+1,needed.length);}
+ async month(month,{cache=true}={}){
+  if(!C.validMonth(month))throw fail(storageText('storage.invalidMonth',"月份无效"));
+  const ref=this.index.months[month]?.file;
+  if(!ref)return {version:FORMAT,datasetId:this.manifest.datasetId,month,records:[],merges:[],hours:{}};
+  const key=ref.path;
+  if(this.cache.has(key)){const x=this.cache.get(key);this.cache.delete(key);this.cache.set(key,x);return copy(x);}
+  const x=await get(this.dir,ref);this.reads++;
+  if(x.version!==FORMAT||x.datasetId!==this.manifest.datasetId||x.month!==month||!Array.isArray(x.records)||x.records.some(r=>!r.date.startsWith(month+'-')))throw fail(storageText('storage.monthFileIdentityOrDateDiffers',"月文件身份或日期不一致：")+month);
+  C.validate({...this.manifest.metadata,records:x.records,merges:x.merges});
+  this.hooks.parseHours(json({version:1,settings:this.config.settings,records:x.hours}));
+  // Streaming readers own fresh bodies outright. Do not retain a second copy in the LRU.
+  if(!cache)return x;
+  this.cache.set(key,x);while(this.cache.size>3)this.cache.delete(this.cache.keys().next().value);
+  return copy(x);
+ }
+ async load(months,{signal,progress,cache=true}={}){
+  const needed=this.closure(months),parts=[];
+  for(let i=0;i<needed.length;i++){
+   if(signal?.aborted)throw new DOMException(storageText('storage.cancelled',"已取消"),'AbortError');
+   parts.push(await this.month(needed[i],{cache}));progress?.(i+1,needed.length);
+  }
   const set=new Set(needed),data={...copy(this.manifest.metadata),records:parts.flatMap(p=>p.records),merges:[...parts.flatMap(p=>p.merges),...this.index.cross.filter(g=>g.months.every(m=>set.has(m))).map(({months,...g})=>g)]};
   const hours=this.hooks.parseHours(json({version:1,settings:this.config.settings,records:Object.assign({},...parts.map(p=>p.hours))}));return {data:C.validate(data),hours,calendar:copy(this.config.calendar),catalog:copy(this.config.catalog),loaded:needed};
  }
@@ -154,16 +173,24 @@ class Store{
   if(json(directories.sort())!==json(latestDirectories.sort())||json(latest.sort((a,b)=>a.path.localeCompare(b.path)))!==json(files.map(({path,sha256})=>({path,sha256})).sort((a,b)=>a.path.localeCompare(b.path))))throw fail(storageText('storage.inventoryChanged',"迁移清单在读取期间发生变化"),'CONFLICT');
   return {version:1,datasetId:this.manifest.datasetId,revision:this.manifest.revision,sourceLayout:this.layout.id,targetLayout:destination.id,headSha256:await digest(this.text),directories:directories.map(path=>({path,targetPath:mapPath(path+'/').slice(0,-1)})),files:files.map(file=>({...file,targetPath:mapPath(file.path)})),canCommit:false,blockers:['PAGE_WRITE_AUTHORITY','OLD_TAB_AND_EXTERNAL_WRITER_FENCE','ATOMIC_ROOT_BINDING_CUTOVER','REHASH_INDEX_AND_HISTORY_REFERENCES']};
  }
- async readSnapshot(version,{current=false}={}){
+ async openSnapshot(version,{current=false}={}){
+  const head=this.text;
   await this.assertHead();
-  const v=current?{manifest:this.manifest}:(await this.history()).find(s=>s.name===version.name);
+  const v=current?{manifest:copy(this.manifest)}:(await this.history()).find(s=>s.name===version.name);
   if(!v||json(v.manifest)!==json(version.manifest))throw fail(storageText('storage.invalidSnapshot',"历史快照无效"));
   const s=validateRoot(v.manifest);
   const index=validateIndex(await get(this.dir,s.index),s.datasetId),config=await get(this.dir,s.config);
   this.hooks.validateConfig(config);
   if(!s.months||Object.keys(s.months).length!==Object.keys(index.months).length||Object.entries(index.months).some(([m,item])=>json(s.months[m])!==json(item.file)))throw fail(storageText('storage.monthInventoryDiffers',"清单月份目录不一致"));
-  const reader=new Store(this.dir,s,index,config,json(s),this.hooks,this.layout);
-  const result=await reader.load(reader.months());await this.assertHead();return result;
+  // A malformed digest must never qualify two unread months as identical.
+  for(const ref of Object.values(s.months))if(typeof ref.sha256!=='string'||!/^[a-f0-9]{64}$/.test(ref.sha256))throw fail(storageText('storage.invalidVersionReference',"版本引用无效"));
+  // Pin the active head even when reading a historical manifest.
+  const reader=new SnapshotReader(this.dir,s,index,config,head,this.hooks,this.layout);
+  await reader.assertHead();return reader;
+ }
+ async readSnapshot(version,options){
+  const reader=await this.openSnapshot(version,options);
+  const result=await reader.load(reader.months());await reader.assertHead();return result;
  }
  async restore(version){validateRoot(version.manifest);if(version.manifest.datasetId!==this.manifest.datasetId)throw fail(storageText('storage.theHistoricalVersionBelongsToAnotherDataset',"历史版本属于另一份数据"));const candidate=version.manifest,index=validateIndex(await get(this.dir,candidate.index),candidate.datasetId),config=await get(this.dir,candidate.config);this.hooks.validateConfig(config);const check=new Store(this.dir,candidate,index,config,json(candidate),this.hooks,this.layout);for(const m of check.months())await check.load([m]);const next={...candidate,revision:this.manifest.revision+1,updatedAt:new Date().toISOString()};next.metadata={...next.metadata,revision:next.revision,commitId:C.uid(),updatedAt:next.updatedAt};const ledger=mergeUpdateLedgers([this.manifest,candidate,...(await this.history()).map(v=>v.manifest)]);if(Object.keys(ledger).length)next.metadata.externalUpdates=ledger;const text=json(next);await writeAtomic(await fileAt(this.dir,this.layout.manifest),text,this.text,async()=>{await this.assertHead();await this.snapshot('restore');await this.assertHead();});this.manifest=next;this.index=index;this.config=config;this.text=text;this.cache.clear();}
  static async migrate(dir,bundle,hooks,{progress,beforeCommit,layout:layoutId='legacy'}={}){
@@ -179,6 +206,12 @@ class Store{
   // Original legacy files remain untouched. Only this final pointer activates v2.
   const text=json(manifest);await candidate.snapshot('migration');if(beforeCommit)await beforeCommit();if(await Store.exists(dir))throw fail(storageText('storage.headAppeared',"迁移期间出现另一份系统清单"),'CONFLICT');await writeAtomic(await fileAt(dir,layout.manifest,true),text,'',async()=>{const detected=await detectLayout(dir);if(detected?.id!==layout.id)throw fail(storageText('storage.layoutChanged',"存储布局发生变化"),'CONFLICT');for(const ref of [manifest.config,manifest.index,...Object.values(manifest.months)])await get(dir,ref);if(beforeCommit)await beforeCommit();if((await detectLayout(dir))?.id!==layout.id||await readText(dir,layout.manifest)!=='')throw fail(storageText('storage.layoutChanged','存储布局发生变化'),'CONFLICT');});candidate.text=text;return candidate;
  }
+}
+class SnapshotReader extends Store{
+ async save(){throw new TypeError('Read-only snapshot');}
+ async snapshot(){throw new TypeError('Read-only snapshot');}
+ async restore(){throw new TypeError('Read-only snapshot');}
+ async collectGarbage(){throw new TypeError('Read-only snapshot');}
 }
 const api={Store,FORMAT,CALC,SYSTEM,LAYOUTS,detectLayout,resolveRoot,t:storageText,h:storageHTML,digest,readText,json};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.WorklogMonthly=api;

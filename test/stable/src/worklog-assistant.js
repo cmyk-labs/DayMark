@@ -5,16 +5,16 @@ function withReportBundle(bundle,fn){
  try{
   monthlyDeriving=true;({data,hours,calendar,catalog}=bundle);rebuildHolidays();
   return fn();
- }finally{({data,hours,calendar,catalog,holidayDays,monthlyDeriving}=saved);}
+ }finally{releaseReportIndexes(bundle.data);({data,hours,calendar,catalog,holidayDays,monthlyDeriving}=saved);}
 }
-function reportReader(anchor){
+function reportReader(anchor,load=(source,months,options)=>source.load(months,options)){
  let request=0,controller;
  return (first,last,ready,failed,progress)=>{
   controller?.abort();
   const id=++request,source=monthly,serial=dialogGeneration;
   if(!source){try{ready(null);}catch(e){failed(e);}return;}
   const controllerForRequest=controller=new AbortController();
-  const signal=controller.signal,active=()=>id===request&&anchor.isConnected&&(anchor.id==='statsContent'||serial===dialogGeneration);
+  const signal=controller.signal,active=()=>!signal.aborted&&id===request&&anchor.isConnected&&(anchor.id==='statsContent'||serial===dialogGeneration);
   const run=async()=>{
    await monthlyBeforeSwitch();
    if(!active())return;
@@ -23,14 +23,17 @@ function reportReader(anchor){
    if(!C.validDate(first)||!C.validDate(last)||first>last)throw Error(L.t('exports.invalidDates'));
    const wanted=source.months().filter(m=>m>=first.slice(0,7)&&m<=last.slice(0,7));
    await source.assertHead();
-   const bundle=await source.load(wanted,{signal,progress:(n,total)=>{if(active())progress(n,total);else controllerForRequest.abort();}});
+   if(!active())return;
+   const result=await load(source,wanted,{signal,progress:(n,total)=>{if(active())progress(n,total);else controllerForRequest.abort();}},changed);
+   if(!active())return;
    await source.assertHead();
    if(!active())return;
    if(changed())throw Error(L.t('assist.changed'));
-   ready(bundle,changed);
+   ready(result,changed);
   };
 
   run().catch(e=>{if(active())failed(e);});
+  return controllerForRequest;
  };
 }
 function filterSnapshot(){
@@ -225,12 +228,15 @@ function templatePanel(context){
   render();
  };
 }
-function collectAssistantRows(tab,f){
- const list=[],seen=new Set(),terms=searchTerms(f.term),excluded=searchTerms(f.exclude);
+function collectAssistantRows(tab,f,scan){
+ const {list,seen}=scan||{list:[],seen:new Set()},terms=searchTerms(f.term),excluded=searchTerms(f.exclude);
  for(const date of calendarDates(f.start,f.end)){
   const rows=C.rowsBetween(data,date,date),type=dayType(date,rows),clock=hours.records[date]||{};
   const work=rows.filter(r=>r.work.trim()&&!isMarker(r.work,date));
-  const add=(kind,row,task=null)=>list.push({kind,date,row,task,key:JSON.stringify([kind,date,row?.id,task?.index])});
+  const add=(kind,row,task=null)=>{
+   const {id,project,work}=row;
+   list.push({kind,date,row:task?row:{id,project,work},task,key:JSON.stringify([kind,date,id,task?.index])});
+  };
   if(tab==='review'){
    if(date>now||calendar.marks[date]?.type==='rest'||rows.some(r=>isRestWord(r.work)))continue;
    if(type==='工作日'||type.startsWith('加班')||hasClock(date)){
@@ -250,13 +256,36 @@ function collectAssistantRows(tab,f){
    const hay=(row.work+'\n'+row.project).toLocaleLowerCase();
    if(!terms.every(t=>hay.includes(t))||excluded.some(t=>hay.includes(t)))continue;
    if(['open','done'].includes(f.status)){
-    const id=C.group(data,row.id,'work')?.rowIds[0]||row.id;
-    if(seen.has(id))continue;seen.add(id);
+    const id=C.group(data,row.id,'work')?.rowIds[0];
+    if(id){if(seen.has(id))continue;seen.add(id);}
     for(const task of taskBlocks(row))if(task.done===(f.status==='done'))add(f.status,row,task);
    }else if(f.status==='noText'||row.work.trim()||row.project.trim()||hasClock(date))add('result',row);
   }
  }
- return list.reverse();
+ if(!scan)return list.reverse();
+}
+async function streamAssistantRows(tab,f,source,wanted,{signal,progress},changed){
+ const scan={list:[],seen:new Set()},available=new Set(wanted);
+ // Only "no text" can match calendar placeholders in months without a file.
+ const months=f.status==='noText'?[]:wanted;
+ if(f.status==='noText'){
+  for(let m=f.start.slice(0,7);;m=C.addDays(C.monthEnd(m),1).slice(0,7)){
+   months.push(m);if(m===f.end.slice(0,7))break;
+  }
+ }
+ let done=0,empty;
+ for(const month of months){
+  if(signal.aborted)return;
+  const present=available.has(month);
+  const bundle=present?await source.load([month],{signal,cache:false}):(empty??=await source.load([],{signal}));
+  if(signal.aborted)return;
+  if(changed())throw Error(at('changed'));
+  const first=month+'-01',last=C.monthEnd(month);
+  // Scan forward so the first matching member owns a merged task, then reverse once.
+  withReportBundle(bundle,()=>collectAssistantRows(tab,{...f,start:f.start>first?f.start:first,end:f.end<last?f.end:last},scan));
+  if(present)progress(++done,available.size);
+ }
+ return scan.list.reverse();
 }
 function assistantRecords(tab,fromNotice=false){
  const review=tab==='review',search=tab==='search',saved=prefs().filters;
@@ -268,7 +297,7 @@ function assistantRecords(tab,fromNotice=false){
  const extra=search?assistInput('term','term',$('search').value)+assistInput('exclude','exclude')+assistSelect('type','type',assistOptions(['any','weekday','overtime','leave','vacation','rest','holiday']),'any'):'';
  const favorites=search?`<div class="assist-line">${assistSelect('saved','saved',[['',at('choose')],...saved.map((s,i)=>[String(i),s.name])],'')}${assistButton('save','saveFilter')}${assistButton('remove','remove')}</div>`:'';
  const actions=review?assistButton('ignored','ignored'):assistButton('review','review');
- let list=[],visible=[],limit=60,ignored=false,category='',read,stale=()=>false;
+ let list=[],visible=[],limit=60,ignored=false,category='',controller,stale=()=>false;
  const draw=()=>{
   const items=list.filter(item=>!review||prefs().ignored.includes(item.key)===ignored);
   const cats=[...new Set(items.map(item=>item.kind))];
@@ -285,11 +314,13 @@ function assistantRecords(tab,fromNotice=false){
  };
  const criteria=()=>Object.fromEntries(filterFields.map(k=>[k,$('as-'+k)?.value??(k==='status'?'open':'')]));
  const run=()=>{
-  const f=criteria();limit=60;category='';
+  controller?.abort();
+  const f=criteria(),read=reportReader($('assistResults'),streamAssistantRows.bind(null,tab,f));
+  limit=60;category='';list=[];visible=[];
   $('assistResults').replaceChildren();$('assistStatus').textContent=at('loading');
-  read(f.start,f.end,(bundle,changed)=>{
+  controller=read(f.start,f.end,(items,changed)=>{
    if(!C.validDate(f.start)||!C.validDate(f.end)||f.start>f.end)throw Error(L.t('exports.invalidDates'));
-   list=withReportBundle(bundle,()=>collectAssistantRows(tab,f));stale=changed||(()=>false);draw();
+   list=items??collectAssistantRows(tab,f);stale=changed||(()=>false);draw();
   },err=>$('assistStatus').textContent=err.message,(done,total)=>$('assistStatus').textContent=L.t('storage.loadingDoneTotalMonths',{done,total}));
  };
  filterDialog(tab,`<div class="assist-controls">${dates}${controls}${extra}${assistButton('run','run','',true)}</div>${favorites}<div class="assist-line">${actions}</div>`,async(action,i,b)=>{
@@ -332,7 +363,6 @@ function assistantRecords(tab,fromNotice=false){
   };
   if(guard()&&(!monthly||!monthlyNeed([date.slice(0,7)],execute)))execute();
  });
- read=reportReader($('assistResults'));
  if(search)$('as-saved').onchange=()=>{
   const n=assistValue('saved');if(n==='')return;
   const item=saved[Number(n)];
@@ -344,7 +374,13 @@ function assistantRecords(tab,fromNotice=false){
  if(search)$('as-status').onchange=run;
  if(review||$('as-term')?.value||$('as-project')?.value)run();
 }
-let statsYear='',statsDataset='',statsModel=null;
+let statsYear='',statsDataset='',statsModel=null,statsController=null,statsResize=null;
+function disposeStats(){
+ statsController?.abort();statsController=null;
+ statsResize?.disconnect();statsResize=null;
+ statsModel=null;
+ if(projectToolTipTarget?.hasAttribute('data-stats-tip'))hideProjectToolTip();
+}
 function showStats(){
  if(!dir){showFileSetup();return;}
  if(deferMonthlyNavigation(showStats))return;
@@ -355,35 +391,59 @@ function showStats(){
 }
 $('sideStats').onclick=showStats;
 function statsPeriod(year,end){
- const start=year+'-01-01',days=new Set(),projects=new Map(),values=[],cells=[];
- for(let i=1;i<=12;i++){
-  const month=year+'-'+C.pad(i),actual=actualWorkStats(month);
-  actual.dates.filter(d=>d<=end).forEach(d=>days.add(d));
-  const last=C.monthEnd(month);
-  const sum=month+'-01'>end?{total:0,ot:0}:sumRange(month+'-01',last>end?end:last,{live:true});
-  values.push({...sum,month});
- }
+ const values=Array.from({length:12},(_,i)=>({month:year+'-'+C.pad(i+1),total:0,ot:0}));
+ return {year,start:year+'-01-01',end,active:0,restDays:0,hours:0,extra:0,projects:new Map(),values,cells:[]};
+}
+// Keep only the reason while this month's rows are available. Localize it at draw time.
+function statsDayReason(date,rows){
+ const type=dayType(date,rows);
+ if(type==='休假')return rows.find(r=>['年假','调休'].includes(r.work.trim()))?.work.trim()||type;
+ if(type==='工作日'||type.startsWith('加班'))return calendarDay(date).type==='makeup'?'补班':'';
+ if(type==='休息日'&&calendarDay(date).type==='holiday'&&!rows.some(r=>r.work.trim()==='休息日'))return '节假日';
+ return type;
+}
+function addStatsMonth(period,value){
+ const {end,projects,cells}=period,{month}=value,last=C.monthEnd(month);
+ // Other months in the merge closure supply context only.
+ const days=new Set(actualWorkStats(month).dates.filter(d=>d<=end));
+ period.active+=days.size;
  for(const row of data.records)if(days.has(row.date)&&row.work.trim()&&!isMarker(row.work,row.date)&&row.project.trim()){
   const key=row.project.trim();if(!projects.has(key))projects.set(key,new Set());projects.get(key).add(row.date);
  }
- let rest=0;
- for(let date=start;date<=year+'-12-31';date=C.addDays(date,1)){
-  const actual=days.has(date),worked=workedHours(date,{live:true})||0;
+ for(let date=month+'-01';date<=last;date=C.addDays(date,1)){
+  const actual=days.has(date),worked=workedHours(date,{live:true})||0,ot=worked?overtimeHours(date,worked):0;
   const included=date<=end&&(date>=data.startDate||actual);
-  const off=included&&!actual&&/^(休息日|节假日|请假|休假)/.test(dayType(date,C.rowsBetween(data,date,date)));
-  if(off)rest++;
+  const reason=included&&!actual?statsDayReason(date,C.rowsBetween(data,date,date)):'';
+  const off=isRestWord(reason)||reason.startsWith('节假日');
+  if(off)period.restDays++;
+  // As in sumRange, punches count once per date, independently of activity and project rows.
+  if(date<=end){value.total=addH(value.total,worked);value.ot=addH(value.ot,ot);}
   const kind=!included?(date>end?'futureDay':'beforeStart'):actual?'active':off?'restDays':'noActivity';
-  cells.push({date,worked,actual,included,kind});
-  if(date===year+'-12-31')break;
+  cells.push({date,worked,ot,reason,included,kind});
+  if(date===last)break;
  }
- const sum=sumRange(start,end,{live:true});
- return {year,start,end,active:days.size,restDays:rest,hours:sum.total,extra:sum.ot,projects,values,cells};
+ period.hours=addH(period.hours,value.total);period.extra=addH(period.extra,value.ot);
+}
+async function streamStats(periods,source,wanted,{signal,progress},changed){
+ const available=new Set(wanted);
+ let done=0,empty;
+ for(const period of periods)for(const value of period.values){
+  if(signal.aborted)return;
+  const present=available.has(value.month);
+  // Store.load expands [month] to its cross-month closure. Gaps need only the calendar.
+  const bundle=present?await source.load([value.month],{signal}):(empty??=await source.load([],{signal}));
+  if(signal.aborted)return;
+  if(changed())throw Error(at('changed'));
+  withReportBundle(bundle,()=>addStatsMonth(period,value));
+  if(present)progress(++done,available.size);
+ }
 }
 function renderStats(){
- const periods=monthly?monthly.months():[...data.records.map(r=>r.date),...Object.keys(hours.records)];
- const years=[...new Set([now,data.startDate,...periods].map(m=>m.slice(0,4)))].filter(y=>y<=now.slice(0,4)).sort().reverse();
+ disposeStats();
+ const dates=monthly?monthly.months():[...data.records.map(r=>r.date),...Object.keys(hours.records)];
+ const years=[...new Set([now,data.startDate,...dates].map(m=>m.slice(0,4)))].filter(y=>y<=now.slice(0,4)).sort().reverse();
  if(statsDataset!==data.datasetId||!years.includes(statsYear))statsYear=years[0];
- statsDataset=data.datasetId;statsModel=null;
+ statsDataset=data.datasetId;
  $('recordsView').innerHTML=`<div class="stats-page">
  <div class="stats-actions"><select id="statsYear" aria-label="${esc(at('year'))}" data-i18n-label="assist.year">${years.map(y=>`<option value="${y}" ${y===statsYear?'selected':''}>${y}</option>`).join('')}</select><span id="statsPeriod"></span>
  <button type="button" id="statsSummary" class="button primary">${icon('summary')}${ah('annual')}</button></div>
@@ -395,19 +455,56 @@ function renderStats(){
  $('statsYear').onchange=e=>{statsYear=e.target.value;renderStats();};
  $('statsSummary').onclick=()=>{showSummaryDialog();$('summaryStart').value=start;$('summaryEnd').value=end;$('summaryEnd').dispatchEvent(new Event('change'));};
  host.onclick=e=>{
-  const day=e.target.closest('[data-stats-date]'),month=e.target.closest('[data-stats-month]');
+  const day=e.target.closest('[data-stats-date]'),month=e.target.closest('[data-stats-month]'),rank=e.target.closest('[data-stats-project]');
   if(day)navigate(day.dataset.statsDate,undefined,{peek:true});
   if(month)pickPeriod('month',month.dataset.statsMonth);
+  if(rank)showProjects({project:rank.dataset.statsProject});
  };
- reportReader(host)(compare?prior+'-01-01':start,end,bundle=>withReportBundle(bundle,()=>{
-  statsModel={current:statsPeriod(year,end),previous:compare?statsPeriod(prior,previousEnd):null};
+ const current=statsPeriod(year,end),previous=compare?statsPeriod(prior,previousEnd):null;
+ const periods=previous?[previous,current]:[current];
+ const read=reportReader(host,streamStats.bind(null,periods));
+ statsController=read(previous?.start||start,end,()=>{
+  if(!monthly)for(const period of periods)for(const value of period.values)addStatsMonth(period,value);
+  statsModel={current,previous};
   drawStats();host.setAttribute('aria-busy','false');
- }),err=>{host.textContent=err.message;host.setAttribute('aria-busy','false');},(done,total)=>L.bind(host,'storage.loadingDoneTotalMonths',{done,total}));
+ },err=>{L.bindText(host,err.message);host.setAttribute('aria-busy','false');},(done,total)=>L.bind(host,'storage.loadingDoneTotalMonths',{done,total}));
+}
+function statsRestLabel(reason){
+ if(reason==='年假')return L.t('records.annualLeave');
+ if(reason==='调休')return L.t('records.timeOff');
+ if(reason.startsWith('节假日-')){
+  const name=reason.slice('节假日-'.length);
+  if(!name.trim())return at('holiday');
+  if(L.getLanguage()==='zh-CN')return name;
+ }
+ return L.displayDayType(reason);
+}
+// Both the aria-label and the single live bubble use the same escaped text.
+function statsTipMarkup({date,month,kind,reason,worked,total,ot},rich=false){
+ const part=(style,text)=>rich?`<span class="stats-tip-${style}">${esc(text)}</span>`:esc(text);
+ const sep=' '+part('sep','·')+' ';
+ let tip=part('date',month||date+' '+L.weekday(date,{short:true}))+sep;
+ if(month||(kind==='active'&&worked>0)){
+  if(month)tip+=esc(at('tipTotal'))+' ';
+  tip+=part('hours',fmtH(month?total:worked)+' h');
+  const overtime=fmtH(ot);
+  if(Number(overtime)>0)tip+=sep+esc(at('overtime'))+' '+part('ot',overtime+' h');
+ }else{
+  if(reason==='补班')tip+=part('status',L.displayDayType(reason))+sep;
+  tip+=part('status',kind==='restDays'?statsRestLabel(reason):at(kind==='active'?'workLogged':kind));
+ }
+ return tip;
+}
+function statsTipHTML(target){
+ const {cells,values}=statsModel.current;
+ const items=target.hasAttribute('data-stats-date')?cells:values;
+ return statsTipMarkup(items[target.dataset.statsTip],true);
 }
 function drawStats(){
+ statsResize?.disconnect();statsResize=null;
  const host=$('statsContent');if(!host||!statsModel)return;
  const {current:s,previous:p}=statsModel;
- const focus=document.activeElement?.dataset?.statsDate,left=host.querySelector('.stats-scroll')?.scrollLeft;
+ const focus=document.activeElement?.dataset,left=host.querySelector('.stats-scroll')?.scrollLeft;
  host.removeAttribute('data-i18n');host.removeAttribute('data-i18n-params');
  $('statsPeriod').textContent=at('through',{date:s.end})+(p?'':' · '+at('noPrior'));
  const number=(k,v)=>['hours','extra'].includes(k)?fmtH(v):String(v);
@@ -416,24 +513,27 @@ function drawStats(){
   const change=p?at('vs',{diff:(delta>0?'+':'')+number(key,delta)}) : '';
   return `<article><span>${ah(key)}</span><strong>${number(key,s[key])}</strong><small>${change?`<span aria-hidden="true">${delta>0?"↑":delta<0?"↓":"="}</span> ${esc(change)}`:""}</small></article>`;
  });
- const offset=(new Date(s.start+'T12:00:00').getDay()+6)%7;
+ const offset=new Date(s.start+'T12:00:00').getDay();
  const cols=Math.ceil((s.cells.length+offset)/7);
  const months=s.cells.map(({date},i)=>date.endsWith('-01')?`<span style="grid-column:${Math.floor((i+offset)/7)+1}/span 3">${ah('monthShort',{n:+date.slice(5,7)})}</span>`:'').join('');
- const weekdays=[1,2,3,4,5,6,0].map(n=>`<span>${L.h('records.weekday'+n)}</span>`).join('');
- const cells=s.cells.map(({date,worked,actual,included,kind})=>{
-  const label=date+' '+L.weekday(date,{short:true})+' · '+at(kind)+(actual?' '+fmtH(worked)+' h':'');
-  return `<button type="button" data-stats-date="${date}" data-kind="${kind}" data-level="${actual?worked>=8?3:worked>0?2:1:0}" aria-label="${esc(label)}" ${included?'':'disabled'}></button>`;
+ const weekdays=[0,1,2,3,4,5,6].map(n=>L.h('records.weekHeader'+n)).join('');
+ const tipAttrs=(item,i,enabled)=>`aria-label="${statsTipMarkup(item)}" ${enabled?`data-stats-tip="${i}"`:'disabled'}`;
+ const cells=s.cells.map((cell,i)=>{
+  const {date,worked,kind,included}=cell;
+  return `<button type="button" data-stats-date="${date}" data-kind="${kind}" data-level="${kind==='active'?worked>=8?3:worked>0?2:1:0}" ${tipAttrs(cell,i,included)}></button>`;
  });
  const max=Math.max(1,...s.values.map(v=>v.total));
- const trend=s.values.map(v=>`<button type="button" class="stats-month" data-stats-month="${v.month}" ${v.month>s.end.slice(0,7)?'disabled':''} title="${v.month} · ${fmtH(v.total)} h / ${fmtH(v.ot)} h"><span>${v.total?fmtH(v.total):''}</span><i style="height:${v.total/max*100}%"><b style="height:${v.total?Math.min(100,v.ot/v.total*100):0}%"></b></i><small>${v.month.slice(5)}</small></button>`).join('');
- const ranks=[...s.projects].sort((a,b)=>b[1].size-a[1].size).map(([name,set])=>`<div class="assist-rank"><span>${esc(name)}</span><strong>${set.size}</strong><div><i style="width:${set.size*100/s.active}%"></i></div></div>`).join('');
+ const trend=s.values.map((v,i)=>{
+  return `<button type="button" class="stats-month" data-stats-month="${v.month}" ${tipAttrs(v,i,v.month<=s.end.slice(0,7))}><span>${v.total?fmtH(v.total):''}</span><i style="height:${v.total/max*100}%"><b style="height:${v.total?Math.min(100,v.ot/v.total*100):0}%"></b></i><small>${v.month.slice(5)}</small></button>`;
+ }).join('');
+ const ranks=[...s.projects].sort((a,b)=>b[1].size-a[1].size).map(([name,set])=>`<button type="button" class="assist-rank" data-stats-project="${esc(name)}"><span>${esc(name)}</span><strong>${set.size}</strong><span class="rank-track"><i style="width:${set.size*100/s.active}%"></i></span></button>`).join('');
  host.innerHTML=`<div class="stats-cards">${cards.join('')}</div>
  <section class="stats-box"><div class="stats-head"><h2>${ah('heat')}</h2><span class="stats-key">${ah('less')} <i></i><i></i><i></i><i></i> ${ah('moreWork')}</span></div>
  <div class="heat-layout"><div class="heat-weekdays" aria-hidden="true">${weekdays}</div><div class="stats-scroll"><div class="stats-grid" style="--weeks:${cols};--offset:${offset+1}"><div class="stats-months">${months}</div><div class="assist-heat">${cells.join('')}</div></div></div></div>
   <div class="heat-caption"><span id="heatReadout">${ah(s.active?'heatHelp':'noStats')}</span><span class="heat-status"><span><i></i>${ah('restDays')}</span><span><i></i>${ah('noActivity')}</span><span><i></i>${ah('untracked')}</span></span></div><small>${ah('legend')}</small></section>
  <div class="stats-split"><section class="stats-box"><div class="stats-head"><h2>${ah('trend')}</h2><span class="stats-key"><i></i>${ah('total')} <i></i>${ah('overtime')}</span></div><div class="stats-chart">${trend}</div></section>
  <section class="stats-box"><h2>${ah('ranking')}</h2><small>${ah('rankHint')}</small><div class="stats-rank">${ranks||ah('emptyRank')}</div></section></div>`;
- const scroll=host.querySelector('.stats-scroll'),hint=$('heatReadout');
+ const scroll=host.querySelector('.stats-scroll');
  const latest=Array.from(scroll.querySelectorAll('[data-kind="active"]')).pop()||scroll.querySelector('[data-stats-date="'+s.end+'"]');
  function centerLatest(){
   if(!latest||scroll.scrollWidth<=scroll.clientWidth)return;
@@ -442,26 +542,20 @@ function drawStats(){
  }
  if(left!=null)scroll.scrollLeft=left;else centerLatest();
  let overflow=scroll.scrollWidth>scroll.clientWidth;
- const resize=new ResizeObserver(()=>{
-  if(!scroll.isConnected){resize.disconnect();return;}
+ statsResize=new ResizeObserver(()=>{
   const narrow=scroll.scrollWidth>scroll.clientWidth;
   if(narrow&&!overflow)centerLatest();
   overflow=narrow;
  });
- resize.observe(scroll);
+ statsResize.observe(scroll);
  // Tab enters the year once. Arrow keys move by day or week inside the grid.
  let tabStop=latest;
  for(const day of scroll.querySelectorAll('[data-stats-date]'))day.tabIndex=day===tabStop?0:-1;
- const show=el=>{hint.textContent=el?.dataset?.statsDate?el.getAttribute('aria-label'):at(s.active?'heatHelp':'noStats');};
- scroll.onpointerover=e=>show(e.target.dataset.statsDate?e.target:document.activeElement);
  scroll.addEventListener('focusin',e=>{
   if(!e.target.dataset.statsDate)return;
   if(tabStop)tabStop.tabIndex=-1;
   tabStop=e.target;tabStop.tabIndex=0;
-  show(tabStop);
  });
- scroll.onpointerleave=()=>show(document.activeElement);
- scroll.addEventListener('focusout',()=>show(null));
  scroll.onkeydown=e=>{
   const date=e.target.dataset.statsDate;
   const step={ArrowLeft:-7,ArrowRight:7,ArrowUp:-1,ArrowDown:1}[e.key];
@@ -469,7 +563,12 @@ function drawStats(){
   e.preventDefault();
   scroll.querySelector('[data-stats-date="'+C.addDays(date,step)+'"]:enabled')?.focus();
  };
- if(focus)host.querySelector(`[data-stats-date="${focus}"]`)?.focus({preventScroll:true});
+ if(focus?.statsDate||focus?.statsMonth){
+  const selector=focus.statsDate?`[data-stats-date="${focus.statsDate}"]`:`[data-stats-month="${focus.statsMonth}"]`;
+  host.querySelector(selector)?.focus({preventScroll:true});
+  hideProjectToolTip();
+ }
+ if(focus?.statsProject)host.querySelector(`[data-stats-project="${CSS.escape(focus.statsProject)}"]`)?.focus({preventScroll:true});
 }
 L.subscribe(()=>{if(viewMode==='stats')drawStats();});
 async function inspectFolder(store){
@@ -585,77 +684,147 @@ function attachBackupActions(){
   finally{activeBackupJobs--;busy=false;b.disabled=false;}
  });
 }
+const sameSnapshotValue=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function snapshotMonth(bundle,month){
+ const belongs=date=>date.startsWith(month+'-');
+ const rows=new Map(bundle.data.records.filter(r=>belongs(r.date)).map(r=>[r.id,r]));
+ const local=[],merged=new Set(),work=new Set(),locked=new Set();
+ for(const group of bundle.data.merges){
+  if(group.rowIds.every(id=>rows.has(id)))local.push(group);
+  for(const id of group.rowIds)if(rows.has(id)){
+   merged.add(id);locked.add(rows.get(id).date);
+   if(group.col==='work')work.add(id);
+  }
+ }
+ const clocks=Object.fromEntries(Object.entries(bundle.hours.records).filter(([date])=>belongs(date)));
+ const total=withReportBundle(bundle,()=>Object.keys(clocks).reduce((sum,date)=>addH(sum,workedHours(date)||0),0));
+ return {rows,local,merged,work,locked,clocks,total};
+}
+async function snapshotReaders(store,version,check){
+ const past=await store.openSnapshot(version);check();
+ const live=await store.openSnapshot({manifest:store.manifest},{current:true});check();
+ return [past,live];
+}
+async function streamSnapshotDiff(store,version,check){
+ const [past,live]=await snapshotReaders(store,version,check);
+ const equal=sameSnapshotValue,configs=['calendar','catalog'].filter(k=>!equal(past.config[k],live.config[k]));
+ // Compare the normalized settings used by Store.load, including defaults for old files.
+ const settings=s=>s.hooks.parseHours(JSON.stringify({version:1,settings:s.config.settings,records:{}})).settings;
+ if(!equal(settings(past),settings(live)))configs.push('rules');
+ const recalculate=configs.includes('calendar')||!equal(past.config.settings,live.config.settings);
+ const oldProjects=past.config.catalog.projects,projects=live.config.catalog.projects;
+ const counts={a:0,b:0,c:0,d:0,p:0};
+ for(const key of new Set([...Object.keys(oldProjects),...Object.keys(projects)]))if(!equal(oldProjects[key],projects[key]))counts.p++;
+ const sameCross=equal(past.index.cross,live.index.cross),cross=s=>s.index.cross.map(({months,...group})=>group);
+ let merges=!sameCross&&!equal(cross(past),cross(live)),before=0,after=0;
+ const changes=new Map(),days=new Map();
+ const day=date=>{
+  if(!days.has(date))days.set(date,{date,rows:[]});
+  return days.get(date);
+ };
+ const display=r=>[r.project,r.work].filter(Boolean).join('\n')||'—';
+ const clock=c=>c?[c.start,c.endDate,c.end].filter(Boolean).join(' '):'—';
+ const read=async(reader,month)=>{
+  const bundle=await reader.load([month],{cache:false,progress:check});
+  check();return snapshotMonth(bundle,month);
+ };
+ for(const month of [...new Set([...past.months(),...live.months()])].sort()){
+  const a=past.index.months[month]?.file,b=live.index.months[month]?.file;
+  const involved=s=>s.index.cross.filter(g=>g.months.includes(month));
+  if(!recalculate&&a&&b&&a.path===b.path&&a.sha256===b.sha256&&(sameCross||equal(involved(past),involved(live))))continue;
+  const old=await read(past,month),current=await read(live,month);
+  before=addH(before,old.total);after=addH(after,current.total);
+  if(!equal(old.local,current.local))merges=true;
+  const changedDay=date=>{
+   const item=day(date);item.locked=old.locked.has(date)||current.locked.has(date);return item;
+  };
+  for(const id of new Set([...old.rows.keys(),...current.rows.keys()])){
+   const a=old.rows.get(id),b=current.rows.get(id);
+   if(equal(a,b))continue;
+   // An extra row can move across months. Join both sides by ID and count it once.
+   const item=changes.get(id)||{id};
+   if(a){item.oldDate=a.date;item.before=display(a);}
+   if(b){item.newDate=b.date;item.after=display(b);}
+   item.single=a&&b&&a.date===b.date&&a.order===b.order&&
+    ((!old.merged.has(id)&&!current.merged.has(id))||
+     (a.project===b.project&&!old.work.has(id)&&!current.work.has(id)));
+   changes.set(id,item);changedDay((a||b).date);
+  }
+  for(const date of new Set([...Object.keys(old.clocks),...Object.keys(current.clocks)])){
+   const a=old.clocks[date],b=current.clocks[date];
+   if(!equal(a,b)){counts.d++;changedDay(date).clock=[clock(a),clock(b)];}
+  }
+ }
+ await store.assertHead();check();
+ if(merges)configs.push('merges');
+ counts.h=(after-before).toFixed(2);
+ for(const item of changes.values()){
+  if(!item.oldDate)counts.a++;else if(!item.newDate)counts.c++;else counts.b++;
+  const d=day(item.oldDate||item.newDate);
+  if(item.oldDate&&item.newDate&&item.oldDate!==item.newDate)d.moved=true;
+  d.rows.push(item);
+ }
+ const sorted=[...days.values()].filter(d=>d.clock||d.rows.length).sort((a,b)=>b.date.localeCompare(a.date));
+ return {counts,configs,sorted};
+}
 async function showSnapshotDiff(version){
  const store=monthly;
  openDialog(L.message('assist.compare'),fmtStamp(version.createdAt),`<section class="assist"><p id="as-diff" role="status">${ah('loading')}</p><div id="as-days"></div></section>`,[{text:L.message('assist.history'),action:showMonthlyHistory},{text:L.message('shell.close'),action:closeDialog}],'assistant');
- const status=$('as-diff'),host=$('as-days');
+ const status=$('as-diff'),host=$('as-days'),serial=dialogGeneration;
+ const open=()=>serial===dialogGeneration&&host.isConnected&&$('dialog').open;
  try{
   await monthlyBeforeSwitch();
-  const token=store.text;
-  const active=()=>host.isConnected&&$('dialog').open&&monthly===store&&store.text===token&&!anyDirty();
-  const past=await store.readSnapshot(version);
-  const current=await store.readSnapshot({manifest:store.manifest},{current:true});
-  await store.assertHead();
-  if(!active())throw Error(at('changed'));
-  const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
-  const byId=bundle=>new Map(bundle.data.records.map(r=>[r.id,r]));
-  const old=byId(past),live=byId(current),changes=[],dates=new Set();
-  let added=0,removed=0,modified=0;
-  for(const id of new Set([...old.keys(),...live.keys()])){
-   const a=old.get(id),b=live.get(id);
-   if(equal(a,b))continue;
-   if(!a)added++;else if(!b)removed++;else modified++;
-   dates.add((a||b).date);changes.push({a,b});
-  }
-  const clocks=new Set([...Object.keys(past.hours.records),...Object.keys(current.hours.records)].filter(d=>!equal(past.hours.records[d],current.hours.records[d])));
-  for(const d of clocks)dates.add(d);
-  const projectCount=[...new Set([...Object.keys(past.catalog.projects),...Object.keys(current.catalog.projects)])].filter(k=>!equal(past.catalog.projects[k],current.catalog.projects[k])).length;
-  const delta=[current,past].map(bundle=>withReportBundle(bundle,()=>Object.keys(bundle.hours.records).reduce((total,d)=>addH(total,workedHours(d)||0),0)));
-  const configs=['calendar','catalog'].filter(k=>!equal(past[k],current[k]));
-  if(!equal(past.hours.settings,current.hours.settings))configs.push('rules');
-  if(!equal(past.data.merges,current.data.merges))configs.push('merges');
-  status.textContent=at('counts',{a:added,b:modified,c:removed,d:clocks.size,p:projectCount,h:(delta[0]-delta[1]).toFixed(2)})+' '+configs.map(k=>at(k)).join(' · ');
-  const display=row=>row?esc([row.project,row.work].filter(Boolean).join('\n')||'—'):'—';
-  const pair=(a,b)=>`<div class="assist-cols"><section><small>${ah('before')}</small><pre>${a}</pre></section><section><small>${ah('current')}</small><pre>${b}</pre></section></div>`;
-  const clock=c=>c?esc([c.start,c.endDate,c.end].filter(Boolean).join(' ')):'—';
-  const merged=(d,one)=>[past,current].some(({data})=>data.merges.some(g=>g.rowIds.some(id=>one?id===one:C.getRow(data,id)?.date===d)));
-  const sorted=[...dates].sort().reverse();
-  host.innerHTML=`<p class="field-note">${ah('restoreHint')}</p>`+sorted.map((d,n)=>{
-   const items=changes.map(({a,b},i)=>{
-    if((a||b).date!==d)return '';
-    const single=a&&b&&a.date===b.date&&a.order===b.order&&(!merged(d,a.id)||(a.project===b.project&&[past,current].every(s=>!C.group(s.data,a.id,'work'))));
-    return pair(display(a),display(b))+(single?assistButton('row','restoreRow',i):'');
+  const token=store.text,active=()=>open()&&monthly===store&&store.text===token&&!anyDirty();
+  const check=()=>{if(!active())throw Error(at('changed'));};
+  check();
+  const {counts,configs,sorted}=await streamSnapshotDiff(store,version,check);
+  check();
+  status.textContent=at('counts',counts)+' '+configs.map(k=>at(k)).join(' · ');
+  const pair=(a='—',b='—')=>`<div class="assist-cols"><section><small>${ah('before')}</small><pre>${esc(a)}</pre></section><section><small>${ah('current')}</small><pre>${esc(b)}</pre></section></div>`;
+  const singles=[],dates=[];
+  host.innerHTML=`<p class="field-note">${ah('restoreHint')}</p>`+sorted.map(({date,rows,clock,locked,moved},n)=>{
+   dates.push({date,locked,moved});
+   const items=rows.map(r=>{
+    const content=pair(r.before,r.after);
+    if(!r.single)return content;
+    singles.push({date,id:r.id});
+    return content+assistButton('row','restoreRow',singles.length-1);
    }).join('');
-   return `<details><summary>${d}</summary>${items}${clocks.has(d)?pair(clock(past.hours.records[d]),clock(current.hours.records[d])):''}${merged(d)?ah('locked'):assistButton('date','restoreDate',n)}</details>`;
+   return `<details><summary>${date}</summary>${items}${clock?pair(...clock):''}${locked?ah('locked'):assistButton('date','restoreDate',n)}</details>`;
   }).join('');
   host.onclick=async event=>{
    const b=event.target.closest('[data-assist]');if(!b||!guard())return;
-   const i=+b.dataset.index,single=b.dataset.assist==='row',source=single?changes[i].a:null,date=single?source.date:sorted[i];
+   const i=+b.dataset.index,single=b.dataset.assist==='row',item=single?singles[i]:dates[i];
+   if(!item||item.locked)return;
+   const {date,id}=item,month=date.slice(0,7);
    if(!confirm(at(single?'rowConfirm':'dayConfirm',{date})))return;
-   b.disabled=true;
-   try{
-    if(!active()||saving||monthlyBusy)throw Error(at('changed'));
-    await monthlyBeforeSwitch();await store.assertHead();
-    if(!active())throw Error(at('changed'));
-    await store.snapshot('restore');await store.assertHead();
-    if(!active())throw Error(at('changed'));
-    const apply=()=>{
-     if(!active())throw Error(at('changed'));
+   const restore=async()=>{
+    b.disabled=true;
+    try{
+     check();if(saving||monthlyBusy||item.moved)throw Error(at('changed'));
+     await monthlyBeforeSwitch();check();
+     // Reverify the selected month at restore time. The dialog retains only display text and IDs.
+     const [past,live]=await snapshotReaders(store,version,check);
+     const old=await past.load([month],{cache:false,progress:check});check();
+     const current=await live.load([month],{cache:false,progress:check});check();
+     await store.assertHead();check();
+     await store.snapshot('restore');await store.assertHead();check();
      if(mutate(()=>{
       if(single){
-       const row=C.getRow(data,source.id);if(!equal(row,changes[i].b))throw Error(at('changed'));
+       const source=C.getRow(old.data,id),row=C.getRow(data,id);
+       if(!source||!row||!sameSnapshotValue(row,C.getRow(current.data,id)))throw Error(at('changed'));
        row.work=source.work;row.project=source.project;
        if(source.workRich)row.workRich=C.clone(source.workRich);else delete row.workRich;
       }else{
-       const restored=past.data.records.filter(r=>r.date===date);
-       if(restored.some(r=>live.has(r.id)&&live.get(r.id).date!==date))throw Error(at('changed'));
+       const restored=old.data.records.filter(r=>r.date===date);
        data.records=data.records.filter(r=>r.date!==date).concat(C.clone(restored)).sort(C.compare);
-       if(past.hours.records[date])hours.records[date]=C.clone(past.hours.records[date]);else delete hours.records[date];
+       if(old.hours.records[date])hours.records[date]=C.clone(old.hours.records[date]);else delete hours.records[date];
       }
-     },{autoGroup:false})){closeDialog();navigate(date,source?.id||'d:'+date,{peek:true});}
-    };
-    if(!monthlyNeed([date.slice(0,7)],apply))apply();
-   }catch(e){status.textContent=e.message;}finally{b.disabled=false;}
+     },{autoGroup:false})){closeDialog();navigate(date,id||'d:'+date,{peek:true});}
+    }catch(e){if(open())status.textContent=e.message;}finally{b.disabled=false;}
+   };
+   if(!active()||saving||monthlyBusy){status.textContent=at('changed');return;}
+   if(!monthlyNeed([month],restore))await restore();
   };
- }catch(e){status.textContent=e.message;}
+ }catch(e){if(open())status.textContent=e.message;}
 }

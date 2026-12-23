@@ -1,18 +1,16 @@
 {
-  "tag": "v1.5.0",
+  "tag": "v1.5.1",
   "requiresMigration": false,
   "notes": {
     "zh-CN": [
-      "新增年度统计，点击热力图日期可跳转到当天记录。",
-      "搜索可组合日期、项目和关键词，未完成的任务可带到今天。",
-      "在保存状态中备份、核验数据并按记录恢复。",
-      "可开启每日更新检查，确认后自动备份旧程序并安装新版。"
+      "年度热力图从周日排到周六。悬停或聚焦日期可查看工时、假别和记录状态。",
+      "日、月气泡用不同颜色区分工时与加班，省略显示为 0.0 小时的加班项。",
+      "点击年度项目排名可打开对应项目。跨月统计、筛选和历史比较按月读取，减少内存占用。"
     ],
     "en": [
-      "Explore annual trends and jump from the heatmap to a workday.",
-      "Combine search filters and carry unfinished tasks into today.",
-      "Verify backups and restore individual records from the save menu.",
-      "Choose daily checks and install updates with a backup of the previous app."
+      "The heatmap runs from Sunday to Saturday. Hover over a date or focus it to see hours, leave and entry status.",
+      "Daily and monthly tooltips distinguish total hours from overtime by color and omit overtime that rounds to 0.0 h.",
+      "Open a project from the annual ranking. Statistics, filters and history comparisons read one month at a time to reduce memory use."
     ]
   }
 }

@@ -17,10 +17,12 @@ function monthlyRebaseUndo(base,remote){
  let removed=0;const rebase=stack=>stack.flatMap(e=>{
   if(!WS.equal([...(e.loaded||[])].sort(),[...base.loaded].sort())){removed++;return [];}
   try{const local={data:e.data,hours:JSON.parse(e.hours),calendar:JSON.parse(e.calendar),catalog:JSON.parse(e.catalog),loaded:e.loaded},r=WS.merge(base,local,remote);
-   if(r.conflicts.length){removed++;return [];}if(remote.data.externalUpdates)r.bundle.data.externalUpdates=C.clone(remote.data.externalUpdates);else delete r.bundle.data.externalUpdates;monthlyValidateBundle(r.bundle);return [{...e,data:r.bundle.data,hours:JSON.stringify(r.bundle.hours),calendar:JSON.stringify(r.bundle.calendar),marks:JSON.stringify(r.bundle.calendar.marks),catalog:JSON.stringify(r.bundle.catalog),loaded:r.bundle.loaded}];
+   if(r.conflicts.length){removed++;return [];}if(remote.data.externalUpdates)r.bundle.data.externalUpdates=C.clone(remote.data.externalUpdates);else delete r.bundle.data.externalUpdates;monthlyValidateBundle(r.bundle);
+   return [undoEntry(r.bundle,e._sequence)];
   }catch{removed++;return [];}
  });undoStack=rebase(undoStack);redoStack=rebase(redoStack);
  if(removed)notify(storageMessage('storage.externalChangesWereSyncedOverlappingOrOutOf',"已同步外部修改；重叠或跨范围的旧撤销步骤已失效，其他撤销保留。"));
+ monthlyUndoBudget();
 }
 async function monthlyRestoreDraft(draft,disk){
  const b=draft.bundle;monthlyValidateBundle(b);

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-<head><meta charset="UTF-8"><meta name="daymark-version" content="v1.5.0"><meta name="daymark-self" content="0000000000000000000000000000000000000000000000000000000000000000"><meta name="daymark-release-date" content="2026-12-16"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title data-i18n="shell.appName">DayMark</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='3' y1='2' x2='29' y2='30' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%235b90f6'/%3E%3Cstop offset='1' stop-color='%232a59d6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M10.5 7.5h7.6l4.4 4.4v11.6a1.5 1.5 0 0 1-1.5 1.5H10.5A1.5 1.5 0 0 1 9 23.5V9a1.5 1.5 0 0 1 1.5-1.5Z' fill='%23fff'/%3E%3Cpath d='M18.1 7.5v3.4a1 1 0 0 0 1 1h3.4Z' fill='%23c4d7ff'/%3E%3Cpath d='m12.4 17.7 2.5 2.5 4.8-4.9' fill='none' stroke='%232a59d6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"><script>try{const t=localStorage.getItem('work-journal:theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch{}</script><style>
+<head><meta charset="UTF-8"><meta name="daymark-version" content="v1.5.1"><meta name="daymark-self" content="0000000000000000000000000000000000000000000000000000000000000000"><meta name="daymark-release-date" content="2026-12-23"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title data-i18n="shell.appName">DayMark</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='3' y1='2' x2='29' y2='30' gradientUnits='userSpaceOnUse'%3E%3Cstop stop-color='%235b90f6'/%3E%3Cstop offset='1' stop-color='%232a59d6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='url(%23g)'/%3E%3Cpath d='M10.5 7.5h7.6l4.4 4.4v11.6a1.5 1.5 0 0 1-1.5 1.5H10.5A1.5 1.5 0 0 1 9 23.5V9a1.5 1.5 0 0 1 1.5-1.5Z' fill='%23fff'/%3E%3Cpath d='M18.1 7.5v3.4a1 1 0 0 0 1 1h3.4Z' fill='%23c4d7ff'/%3E%3Cpath d='m12.4 17.7 2.5 2.5 4.8-4.9' fill='none' stroke='%232a59d6' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"><script>try{const t=localStorage.getItem('work-journal:theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch{}</script><style>
 /* ===== Design tokens ===== */
 :root,:root[data-theme="light"]{
   color-scheme:light;
@@ -1523,7 +1523,8 @@ body.cell-editing:has(.rt-shell) #editBar{display:none!important}
 .assist-heat [data-level="1"]{background:var(--heat-light)}
 .assist-heat [data-level="2"]{background:var(--heat-mid)}
 .assist-heat [data-level="3"]{background:var(--heat-strong)}
-.assist-heat button:is(:hover,:focus-visible):enabled{outline:2px solid var(--text);outline-offset:1px;z-index:1}
+.assist-heat button:hover:enabled{outline:1.5px solid color-mix(in srgb,var(--text) 58%,transparent);outline-offset:1px;z-index:1}
+.assist-heat button:focus-visible:enabled{outline:2px solid var(--primary-ink);outline-offset:1px;z-index:1}
 .assist-heat [data-kind="noActivity"],.heat-status>span:nth-child(2) i{background:var(--heat-none)}
 .assist-heat [data-kind="restDays"],.heat-status>span:first-child i{background:var(--heat-rest);box-shadow:inset 0 0 0 1px var(--heat-none)}
 .assist-heat button:disabled,.heat-status>span:nth-child(3) i{background:repeating-linear-gradient(135deg,var(--surface-2) 0 3px,var(--grid) 3px 4px)}
@@ -1531,15 +1532,24 @@ body.cell-editing:has(.rt-shell) #editBar{display:none!important}
 .heat-layout{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:stretch;gap:8px;margin-top:14px}
 .heat-weekdays{display:grid;grid-template-rows:repeat(7,1fr);gap:3px;margin:27px 0 8px;align-items:center;font-size:11px;color:var(--text-3)}
 .heat-weekdays span{height:0;line-height:0}
-.heat-weekdays span:nth-child(even){visibility:hidden}
 .heat-caption,.heat-status{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12px;color:var(--text-3)}
 .heat-caption{justify-content:space-between;margin-top:10px}
 .heat-status{column-gap:12px}.heat-status>span{display:inline-flex;align-items:center;gap:5px}.heat-status i{flex:none;width:11px;height:11px;border-radius:3px}
 #heatReadout{font-weight:500;color:var(--text-2)}
 .stats-box:has(.heat-layout)>small{margin-top:3px}
 @media(max-width:620px){.heat-caption{align-items:flex-start;flex-direction:column}.heat-status{gap:5px 10px}}
-.assist-rank{display:grid;grid-template-columns:minmax(0,1fr) auto;margin-bottom:10px;gap:3px}
-.assist-rank div{grid-column:1/-1;background:var(--surface-3);border-radius:4px}
+.project-tool-tip.stats-tip{pointer-events:none;user-select:none;padding:5px 10px;line-height:1.4;border-radius:8px;font-size:12px;font-variant-numeric:tabular-nums}
+.project-tool-tip.stats-tip::after{box-sizing:border-box;width:7px;height:7px;top:-4.5px}
+.project-tool-tip.stats-tip[data-side="above"]::after{top:auto;bottom:-4.5px}
+.project-tool-tip.stats-tip .stats-tip-date{color:#4b5563;font-weight:400;white-space:nowrap}
+.project-tool-tip.stats-tip .stats-tip-sep{color:#303640;opacity:.76}
+.project-tool-tip.stats-tip .stats-tip-status{color:#5b6471}
+.project-tool-tip.stats-tip .stats-tip-hours,.project-tool-tip.stats-tip .stats-tip-ot{font-weight:600;white-space:nowrap;color:#1d5bd6}
+.project-tool-tip.stats-tip .stats-tip-ot{color:#b3422b}
+.assist-rank{display:grid;grid-template-columns:minmax(0,1fr) auto;width:100%;text-align:left;overflow-wrap:anywhere;border-radius:5px;margin-bottom:10px;gap:3px}
+.assist-rank:is(:hover,:focus-visible){background:var(--primary-soft)}
+.assist-rank:focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
+.assist-rank .rank-track{grid-column:1/-1;background:var(--surface-3);border-radius:4px}
 .assist-rank i{display:block;height:6px;border-radius:4px;background:var(--mint)}
 @media(max-width:650px){.assist-cols{grid-template-columns:minmax(0,1fr);gap:8px}.assist-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.assist-heat{gap:1px}.assist-heat button{border-radius:1px;min-height:8px}.assist-line .button,.assist .button{white-space:normal;height:auto;min-height:36px}.assist-history{flex-wrap:wrap}.assist-history .history-item{grid-template-columns:1fr}}
 @media(min-width:901px) and (max-height:800px){.sidebar .side-today{margin-bottom:3px}}
@@ -1590,8 +1600,9 @@ body.is-stats #main{max-width:1420px}
 .stats-split{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
 .stats-split .stats-key i:first-of-type{background:var(--primary)}
 .stats-split .stats-key i:last-of-type{background:var(--coral);margin-left:6px}
-.stats-chart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));height:132px;margin:38px 0 28px;align-items:end;background:repeating-linear-gradient(to bottom,var(--grid) 0 1px,transparent 1px 25%);border-bottom:1px solid var(--border)}
-.stats-month{height:100%;min-width:0;display:flex;justify-content:flex-end;flex-direction:column;align-items:center;position:relative;padding:0;overflow:visible}
+/* Keep even the tallest bar's label inside the tooltip anchor, above the plot. */
+.stats-chart{--label-space:20px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));height:132px;margin:46px 0 28px;align-items:end;background:repeating-linear-gradient(to bottom,var(--grid) 0 1px,transparent 1px 25%) bottom/100% calc(100% - var(--label-space)) no-repeat;border-bottom:1px solid var(--border)}
+.stats-month{height:100%;min-width:0;display:flex;justify-content:flex-end;flex-direction:column;align-items:center;position:relative;padding:var(--label-space) 0 0;overflow:visible}
 .stats-month:not(:disabled):hover{background:var(--primary-soft)}
 .stats-month i{display:block;flex:none;background:var(--primary);width:min(58%,32px);border-radius:5px 5px 0 0;overflow:hidden}
 .stats-month b{display:block;background:var(--coral)}
@@ -1609,7 +1620,7 @@ body.is-stats #main{max-width:1420px}
  .stats-actions select{min-width:80px;padding:0 6px}
  .stats-actions .button{font-size:12px;padding:0 10px}
  .stats-grid{min-width:960px}
- .stats-chart{margin-top:28px}
+ .stats-chart{--label-space:32px}
  .stats-month span{font-size:10px;writing-mode:vertical-rl;transform:rotate(180deg);padding:3px 0 0}
  .mobile-nav{gap:3px;padding-inline:8px}
  .mobile-nav button{font-size:12px;gap:4px}
@@ -1883,7 +1894,7 @@ if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.Work
 })(globalThis);
 
 WorklogI18n.register({"zh-CN":{"about.tap":"摸鱼一下","about.reward":"摸鱼 +1","about.critical":"暴击 ×{n}","about.criticalSpeech":"暴击，第 {n} 级"},"en":{"about.tap":"Take a tiny break","about.reward":"Break +1","about.critical":"Crit ×{n}","about.criticalSpeech":"Critical hit, level {n}"}});
-WorklogI18n.register({"zh-CN":{"assist.review":"查漏补缺","assist.search":"高级搜索","assist.stats":"年度统计","assist.templates":"记录模板","assist.health":"数据健康","assist.changed":"数据已变化，请重新打开后核对。","assist.searchWait":"请等搜索完成。搜索失败时请重新搜索。","assist.filtered":"筛选结果","assist.loading":"正在读取，请稍候…","assist.replace":"重新生成将替换手动编辑的内容。可在本窗口恢复上次编辑，继续吗？","assist.invalid":"内容无效，请核对名称、日期范围和填写内容。","assist.done":"已完成","assist.open":"待办","assist.project":"项目","assist.any":"全部","assist.date":"日期","assist.start":"开始日期","assist.end":"结束日期","assist.daily":"日常工作","assist.dev":"开发进度","assist.meeting":"会议纪要","assist.fix":"问题排查","assist.release":"项目交付","assist.weekly":"周报汇总","assist.dailyBody":"[[date]] · [[project]]\n1. 今日进展：[[进展]]\n- [ ] [[下一步]]","assist.devBody":"[[date]] · [[project]]\n1. 实现：[[功能]]\n2. 验证：[[验证结果]]\n- [ ] [[待解决问题]]","assist.meetingBody":"[[date]] · [[主题]]\n1. 结论：[[结论]]\n- [ ] [[行动项]]","assist.fixBody":"[[date]] · [[project]]\n1. 现象：[[现象]]\n2. 原因：[[原因]]\n3. 处理：[[结果]]","assist.releaseBody":"[[project]] · [[版本]]\n1. 交付：[[交付内容]]\n2. 验收：[[验收状态]]","assist.weeklyBody":"[[date]] · [[project]]\n1. 本周成果：[[成果]]\n2. 风险：[[风险]]\n- [ ] [[下周计划]]","assist.name":"名称","assist.body":"模板正文","assist.saveTemplate":"保存为自定义模板","assist.remove":"删除","assist.variables":"[[date]] 和 [[project]] 取自当前记录。可使用 [[字段名]] 添加自定义字段。","assist.insert":"插入正文","assist.removeConfirm":"删除选中项？","assist.overwrite":"同名项已存在，确认替换？","assist.added":"已更新，保存进度见页面保存状态。","assist.noText":"缺少正文","assist.noProject":"未关联项目","assist.noClock":"缺少打卡","assist.noStart":"缺少上班卡","assist.noEnd":"缺少下班卡","assist.result":"工作记录","assist.week":"本周","assist.month":"本月","assist.status":"筛选条件","assist.term":"包含关键词","assist.exclude":"排除关键词","assist.type":"日期类型","assist.weekday":"工作日","assist.overtime":"加班","assist.leave":"请假","assist.vacation":"休假","assist.rest":"休息日","assist.holiday":"节假日","assist.saved":"常用筛选","assist.choose":"选择筛选","assist.saveFilter":"保存筛选","assist.ignored":"已忽略","assist.count":"共 {n} 条","assist.locate":"定位记录","assist.finish":"完成","assist.reopen":"重新打开","assist.carry":"带到今天","assist.carryConfirm":"复制任务到今天并保留原任务？","assist.clock":"补卡","assist.undoIgnore":"取消忽略","assist.ignore":"忽略","assist.more":"加载更多","assist.run":"查询","assist.year":"年度","assist.annual":"生成年度总结","assist.active":"实际工作日","assist.inactive":"无有效工作","assist.restDays":"休息及休假日","assist.hours":"总工时 (h)","assist.extra":"加班 (h)","assist.heat":"年度工作热力图","assist.legend":"蓝色越深，工时越多。浅蓝表示仅有正文，深蓝表示满 8 小时。","assist.trend":"每月工时 / 加班（小时）","assist.ranking":"项目参与天数","assist.rankHint":"同一项目每天只计一次，工时不按项目分摊。","assist.empty":"暂无数据","assist.outside":"请选择当前业务目录以外的独立位置。","assist.badCopy":"备份未通过完整核验，请保留原目录并重新备份。","assist.backupInfo":"检查清单、历史引用和校验值。备份会在所选位置新建目录并逐文件核验。请另存程序文件。验证时请选择副本内的数据目录。","assist.audit":"完整性检查","assist.backup":"创建备份","assist.verify":"验证副本","assist.history":"历史版本","assist.reminder":"本浏览器近 30 天内未记录已核验的备份，建议备份到其他磁盘。","assist.recent":"本浏览器近 30 天内有已核验的备份。","assist.saveFirst":"请先确认页面已保存。","assist.backed":"备份已创建并核验","assist.different":"副本与当前目录有差异，可能是不同时间的版本。","assist.verified":"副本与当前数据目录完全一致。","assist.healthy":"当前清单及历史引用校验通过。","assist.size":"目录大小","assist.unused":"未引用对象","assist.files":"文件数","assist.pending":"待处理请求","assist.receipts":"更新回执","assist.compare":"比较差异","assist.calendar":"日历有变化","assist.catalog":"项目、模板或筛选偏好有变化","assist.rules":"工时规则有变化","assist.merges":"合并关系有变化","assist.counts":"相较历史版本，新增 {a} 条，修改 {b} 条，删除 {c} 条，打卡变更 {d} 天，工时变化 {h} h，项目变更 {p} 个。","assist.before":"历史版本","assist.current":"当前版本","assist.restoreHint":"按记录恢复正文和项目，按日恢复记录和打卡。配置与合并关系保持不变。均先创建恢复前快照。","assist.restoreRow":"恢复这条记录","assist.restoreDate":"恢复这一天","assist.locked":"涉及合并单元格，请使用整套恢复。","assist.rowConfirm":"恢复 {date} 的这条记录？","assist.dayConfirm":"替换 {date} 全部记录和打卡？","assist.nav":"统计","assist.notice":"{n} 天待补全 ›","assist.backupLabel":"数据备份","assist.verifyHint":"与当前目录比较","assist.through":"截至 {date}","assist.vs":"较去年同期 {diff}","assist.noPrior":"暂无完整同期记录","assist.monthShort":"{n}月","assist.less":"少","assist.moreWork":"多","assist.total":"总工时","assist.taskFilter":"未完成任务","assist.beforeStart":"起始日前","assist.futureDay":"未来日期","assist.noActivity":"无工作记录","assist.noStats":"本年度暂无工作记录","assist.emptyRank":"暂无关联项目","assist.heatHelp":"选择日期查看记录","assist.untracked":"记录范围外"},"en":{"assist.review":"Review","assist.search":"Advanced search","assist.stats":"Annual statistics","assist.templates":"Templates","assist.health":"Data health","assist.changed":"Data changed. Reopen and review.","assist.searchWait":"Wait for the search to finish. Retry failed searches.","assist.filtered":"Filtered","assist.loading":"Loading…","assist.replace":"Regenerate and replace your edits? You can recover the previous edit in this dialog.","assist.invalid":"Check the name, date range and content.","assist.done":"Completed","assist.open":"Open tasks","assist.project":"Project","assist.any":"All","assist.date":"Date","assist.start":"Start date","assist.end":"End date","assist.daily":"Daily log","assist.dev":"Development","assist.meeting":"Meeting notes","assist.fix":"Investigation","assist.release":"Delivery","assist.weekly":"Weekly report","assist.dailyBody":"[[date]] · [[project]]\n1. Progress: [[Progress]]\n- [ ] [[Next step]]","assist.devBody":"[[date]] · [[project]]\n1. Implementation: [[Feature]]\n2. Verification: [[Result]]\n- [ ] [[Open issue]]","assist.meetingBody":"[[date]] · [[Topic]]\n1. Decisions: [[Decisions]]\n- [ ] [[Action item]]","assist.fixBody":"[[date]] · [[project]]\n1. Symptom: [[Symptom]]\n2. Cause: [[Cause]]\n3. Outcome: [[Outcome]]","assist.releaseBody":"[[project]] · [[Version]]\n1. Delivered: [[Scope]]\n2. Acceptance: [[Status]]","assist.weeklyBody":"[[date]] · [[project]]\n1. Results: [[Results]]\n2. Risks: [[Risks]]\n- [ ] [[Next week]]","assist.name":"Name","assist.body":"Template text","assist.saveTemplate":"Save custom template","assist.remove":"Delete","assist.variables":"Use [[date]] and [[project]] from the current entry, or [[field name]] for a custom field.","assist.insert":"Insert text","assist.removeConfirm":"Delete the selected item?","assist.overwrite":"Replace the item with this name?","assist.added":"Updated. Check the save indicator for progress.","assist.noText":"Missing text","assist.noProject":"No project","assist.noClock":"Missing punches","assist.noStart":"Missing start","assist.noEnd":"Missing end","assist.result":"Work log","assist.week":"This week","assist.month":"This month","assist.status":"Filter","assist.term":"Include keywords","assist.exclude":"Exclude keywords","assist.type":"Day type","assist.weekday":"Workday","assist.overtime":"Overtime","assist.leave":"Leave","assist.vacation":"Vacation","assist.rest":"Rest day","assist.holiday":"Holiday","assist.saved":"Saved filters","assist.choose":"Select a filter","assist.saveFilter":"Save filter","assist.ignored":"Ignored","assist.count":"Results · {n}","assist.locate":"Go to record","assist.finish":"Complete","assist.reopen":"Reopen","assist.carry":"Copy to today","assist.carryConfirm":"Copy this task to today and keep the original?","assist.clock":"Edit time","assist.undoIgnore":"Unignore","assist.ignore":"Ignore","assist.more":"Show more","assist.run":"Show results","assist.year":"Year","assist.annual":"Annual summary","assist.active":"Days worked","assist.inactive":"No work recorded","assist.restDays":"Days off","assist.hours":"Total hours","assist.extra":"Overtime hours","assist.heat":"Activity calendar","assist.legend":"Blue deepens with hours worked. Pale blue is text only, dark blue is 8 h or more.","assist.trend":"Monthly hours / overtime (h)","assist.ranking":"Days per project","assist.rankHint":"Each project counts once per day. Hours are not split between projects.","assist.empty":"No data","assist.outside":"Select a separate location outside the active data folder.","assist.badCopy":"Backup verification failed. Keep the original and retry.","assist.backupInfo":"Check manifest, history and hashes. Backup creates a new folder and verifies every file. Keep the HTML separately. Select the copied data folder to verify.","assist.audit":"Run checks","assist.backup":"Create backup","assist.verify":"Verify copy","assist.history":"History","assist.reminder":"No verified backup recorded in this browser in 30 days. Back up to another drive.","assist.recent":"Verified backup recorded in this browser within 30 days.","assist.saveFirst":"Wait until changes are saved.","assist.backed":"Backup created and verified","assist.different":"Copy differs from the current folder. It may be an earlier version.","assist.verified":"Copy matches the current data folder.","assist.healthy":"Current and historical references verified.","assist.size":"Folder size","assist.unused":"Unreferenced objects","assist.files":"Files","assist.pending":"Pending updates","assist.receipts":"Receipts","assist.compare":"Compare","assist.calendar":"Calendar changed","assist.catalog":"Projects or preferences changed","assist.rules":"Time rules changed","assist.merges":"Merges changed","assist.counts":"Since snapshot · Added {a}, edited {b}, deleted {c}, time changes {d} days, hours change {h} h, changed projects {p}.","assist.before":"Snapshot","assist.current":"Current","assist.restoreHint":"Restore one entry’s text and project, or a day’s rows and punches. Settings and merges are preserved. A snapshot is created first.","assist.restoreRow":"Restore entry","assist.restoreDate":"Restore day","assist.locked":"Merged cells require a full restore.","assist.rowConfirm":"Restore this entry on {date}?","assist.dayConfirm":"Replace all records and punches on {date}?","assist.nav":"Stats","assist.notice":"Review {n} incomplete {n|day|days} ›","assist.backupLabel":"Data backup","assist.verifyHint":"Compare with current folder","assist.through":"Through {date}","assist.vs":"vs. last year {diff}","assist.noPrior":"No comparable period","assist.monthShort":"{n}","assist.less":"Less","assist.moreWork":"More","assist.total":"Hours","assist.taskFilter":"Open tasks","assist.beforeStart":"Before tracking began","assist.futureDay":"Future date","assist.noActivity":"No work logged","assist.noStats":"No work logged this year","assist.emptyRank":"No linked projects","assist.heatHelp":"Select a day to open its entries","assist.untracked":"Outside tracking period"}});
+WorklogI18n.register({"zh-CN":{"assist.review":"查漏补缺","assist.search":"高级搜索","assist.stats":"年度统计","assist.templates":"记录模板","assist.health":"数据健康","assist.changed":"数据已变化，请重新打开后核对。","assist.searchWait":"请等搜索完成。搜索失败时请重新搜索。","assist.filtered":"筛选结果","assist.loading":"正在读取，请稍候…","assist.replace":"重新生成将替换手动编辑的内容。可在本窗口恢复上次编辑，继续吗？","assist.invalid":"内容无效，请核对名称、日期范围和填写内容。","assist.done":"已完成","assist.open":"待办","assist.project":"项目","assist.any":"全部","assist.date":"日期","assist.start":"开始日期","assist.end":"结束日期","assist.daily":"日常工作","assist.dev":"开发进度","assist.meeting":"会议纪要","assist.fix":"问题排查","assist.release":"项目交付","assist.weekly":"周报汇总","assist.dailyBody":"[[date]] · [[project]]\n1. 今日进展：[[进展]]\n- [ ] [[下一步]]","assist.devBody":"[[date]] · [[project]]\n1. 实现：[[功能]]\n2. 验证：[[验证结果]]\n- [ ] [[待解决问题]]","assist.meetingBody":"[[date]] · [[主题]]\n1. 结论：[[结论]]\n- [ ] [[行动项]]","assist.fixBody":"[[date]] · [[project]]\n1. 现象：[[现象]]\n2. 原因：[[原因]]\n3. 处理：[[结果]]","assist.releaseBody":"[[project]] · [[版本]]\n1. 交付：[[交付内容]]\n2. 验收：[[验收状态]]","assist.weeklyBody":"[[date]] · [[project]]\n1. 本周成果：[[成果]]\n2. 风险：[[风险]]\n- [ ] [[下周计划]]","assist.name":"名称","assist.body":"模板正文","assist.saveTemplate":"保存为自定义模板","assist.remove":"删除","assist.variables":"[[date]] 和 [[project]] 取自当前记录。可使用 [[字段名]] 添加自定义字段。","assist.insert":"插入正文","assist.removeConfirm":"删除选中项？","assist.overwrite":"同名项已存在，确认替换？","assist.added":"已更新，保存进度见页面保存状态。","assist.noText":"缺少正文","assist.noProject":"未关联项目","assist.noClock":"缺少打卡","assist.noStart":"缺少上班卡","assist.noEnd":"缺少下班卡","assist.result":"工作记录","assist.week":"本周","assist.month":"本月","assist.status":"筛选条件","assist.term":"包含关键词","assist.exclude":"排除关键词","assist.type":"日期类型","assist.weekday":"工作日","assist.overtime":"加班","assist.leave":"请假","assist.vacation":"休假","assist.rest":"休息日","assist.holiday":"节假日","assist.saved":"常用筛选","assist.choose":"选择筛选","assist.saveFilter":"保存筛选","assist.ignored":"已忽略","assist.count":"共 {n} 条","assist.locate":"定位记录","assist.finish":"完成","assist.reopen":"重新打开","assist.carry":"带到今天","assist.carryConfirm":"复制任务到今天并保留原任务？","assist.clock":"补卡","assist.undoIgnore":"取消忽略","assist.ignore":"忽略","assist.more":"加载更多","assist.run":"查询","assist.year":"年度","assist.annual":"生成年度总结","assist.active":"实际工作日","assist.inactive":"无有效工作","assist.restDays":"休息及休假日","assist.hours":"总工时 (h)","assist.extra":"加班 (h)","assist.heat":"年度工作热力图","assist.legend":"蓝色越深，工时越多。浅蓝表示仅有正文，深蓝表示满 8 小时。","assist.trend":"每月工时 / 加班（小时）","assist.ranking":"项目参与天数","assist.rankHint":"同一项目每天只计一次，工时不按项目分摊。","assist.empty":"暂无数据","assist.outside":"请选择当前业务目录以外的独立位置。","assist.badCopy":"备份未通过完整核验，请保留原目录并重新备份。","assist.backupInfo":"检查清单、历史引用和校验值。备份会在所选位置新建目录并逐文件核验。请另存程序文件。验证时请选择副本内的数据目录。","assist.audit":"完整性检查","assist.backup":"创建备份","assist.verify":"验证副本","assist.history":"历史版本","assist.reminder":"本浏览器近 30 天内未记录已核验的备份，建议备份到其他磁盘。","assist.recent":"本浏览器近 30 天内有已核验的备份。","assist.saveFirst":"请先确认页面已保存。","assist.backed":"备份已创建并核验","assist.different":"副本与当前目录有差异，可能是不同时间的版本。","assist.verified":"副本与当前数据目录完全一致。","assist.healthy":"当前清单及历史引用校验通过。","assist.size":"目录大小","assist.unused":"未引用对象","assist.files":"文件数","assist.pending":"待处理请求","assist.receipts":"更新回执","assist.compare":"比较差异","assist.calendar":"日历有变化","assist.catalog":"项目、模板或筛选偏好有变化","assist.rules":"工时规则有变化","assist.merges":"合并关系有变化","assist.counts":"相较历史版本，新增 {a} 条，修改 {b} 条，删除 {c} 条，打卡变更 {d} 天，工时变化 {h} h，项目变更 {p} 个。","assist.before":"历史版本","assist.current":"当前版本","assist.restoreHint":"按记录恢复正文和项目，按日恢复记录和打卡。配置与合并关系保持不变。均先创建恢复前快照。","assist.restoreRow":"恢复这条记录","assist.restoreDate":"恢复这一天","assist.locked":"涉及合并单元格，请使用整套恢复。","assist.rowConfirm":"恢复 {date} 的这条记录？","assist.dayConfirm":"替换 {date} 全部记录和打卡？","assist.nav":"统计","assist.notice":"{n} 天待补全 ›","assist.backupLabel":"数据备份","assist.verifyHint":"与当前目录比较","assist.through":"截至 {date}","assist.vs":"较去年同期 {diff}","assist.noPrior":"暂无完整同期记录","assist.monthShort":"{n}月","assist.less":"少","assist.moreWork":"多","assist.total":"总工时","assist.taskFilter":"未完成任务","assist.beforeStart":"起始日前","assist.futureDay":"未来日期","assist.noActivity":"无工作记录","assist.noStats":"本年度暂无工作记录","assist.emptyRank":"暂无关联项目","assist.heatHelp":"选择日期查看记录","assist.workLogged":"已记录工作","assist.tipTotal":"总工时","assist.untracked":"记录范围外"},"en":{"assist.review":"Review","assist.search":"Advanced search","assist.stats":"Annual statistics","assist.templates":"Templates","assist.health":"Data health","assist.changed":"Data changed. Reopen and review.","assist.searchWait":"Wait for the search to finish. Retry failed searches.","assist.filtered":"Filtered","assist.loading":"Loading…","assist.replace":"Regenerate and replace your edits? You can recover the previous edit in this dialog.","assist.invalid":"Check the name, date range and content.","assist.done":"Completed","assist.open":"Open tasks","assist.project":"Project","assist.any":"All","assist.date":"Date","assist.start":"Start date","assist.end":"End date","assist.daily":"Daily log","assist.dev":"Development","assist.meeting":"Meeting notes","assist.fix":"Investigation","assist.release":"Delivery","assist.weekly":"Weekly report","assist.dailyBody":"[[date]] · [[project]]\n1. Progress: [[Progress]]\n- [ ] [[Next step]]","assist.devBody":"[[date]] · [[project]]\n1. Implementation: [[Feature]]\n2. Verification: [[Result]]\n- [ ] [[Open issue]]","assist.meetingBody":"[[date]] · [[Topic]]\n1. Decisions: [[Decisions]]\n- [ ] [[Action item]]","assist.fixBody":"[[date]] · [[project]]\n1. Symptom: [[Symptom]]\n2. Cause: [[Cause]]\n3. Outcome: [[Outcome]]","assist.releaseBody":"[[project]] · [[Version]]\n1. Delivered: [[Scope]]\n2. Acceptance: [[Status]]","assist.weeklyBody":"[[date]] · [[project]]\n1. Results: [[Results]]\n2. Risks: [[Risks]]\n- [ ] [[Next week]]","assist.name":"Name","assist.body":"Template text","assist.saveTemplate":"Save custom template","assist.remove":"Delete","assist.variables":"Use [[date]] and [[project]] from the current entry, or [[field name]] for a custom field.","assist.insert":"Insert text","assist.removeConfirm":"Delete the selected item?","assist.overwrite":"Replace the item with this name?","assist.added":"Updated. Check the save indicator for progress.","assist.noText":"Missing text","assist.noProject":"No project","assist.noClock":"Missing punches","assist.noStart":"Missing start","assist.noEnd":"Missing end","assist.result":"Work log","assist.week":"This week","assist.month":"This month","assist.status":"Filter","assist.term":"Include keywords","assist.exclude":"Exclude keywords","assist.type":"Day type","assist.weekday":"Workday","assist.overtime":"Overtime","assist.leave":"Leave","assist.vacation":"Vacation","assist.rest":"Rest day","assist.holiday":"Holiday","assist.saved":"Saved filters","assist.choose":"Select a filter","assist.saveFilter":"Save filter","assist.ignored":"Ignored","assist.count":"Results · {n}","assist.locate":"Go to record","assist.finish":"Complete","assist.reopen":"Reopen","assist.carry":"Copy to today","assist.carryConfirm":"Copy this task to today and keep the original?","assist.clock":"Edit time","assist.undoIgnore":"Unignore","assist.ignore":"Ignore","assist.more":"Show more","assist.run":"Show results","assist.year":"Year","assist.annual":"Annual summary","assist.active":"Days worked","assist.inactive":"No work recorded","assist.restDays":"Days off","assist.hours":"Total hours","assist.extra":"Overtime hours","assist.heat":"Activity calendar","assist.legend":"Blue deepens with hours worked. Pale blue is text only, dark blue is 8 h or more.","assist.trend":"Monthly hours / overtime (h)","assist.ranking":"Days per project","assist.rankHint":"Each project counts once per day. Hours are not split between projects.","assist.empty":"No data","assist.outside":"Select a separate location outside the active data folder.","assist.badCopy":"Backup verification failed. Keep the original and retry.","assist.backupInfo":"Check manifest, history and hashes. Backup creates a new folder and verifies every file. Keep the HTML separately. Select the copied data folder to verify.","assist.audit":"Run checks","assist.backup":"Create backup","assist.verify":"Verify copy","assist.history":"History","assist.reminder":"No verified backup recorded in this browser in 30 days. Back up to another drive.","assist.recent":"Verified backup recorded in this browser within 30 days.","assist.saveFirst":"Wait until changes are saved.","assist.backed":"Backup created and verified","assist.different":"Copy differs from the current folder. It may be an earlier version.","assist.verified":"Copy matches the current data folder.","assist.healthy":"Current and historical references verified.","assist.size":"Folder size","assist.unused":"Unreferenced objects","assist.files":"Files","assist.pending":"Pending updates","assist.receipts":"Receipts","assist.compare":"Compare","assist.calendar":"Calendar changed","assist.catalog":"Projects or preferences changed","assist.rules":"Time rules changed","assist.merges":"Merges changed","assist.counts":"Since snapshot · Added {a}, edited {b}, deleted {c}, time changes {d} days, hours change {h} h, changed projects {p}.","assist.before":"Snapshot","assist.current":"Current","assist.restoreHint":"Restore one entry’s text and project, or a day’s rows and punches. Settings and merges are preserved. A snapshot is created first.","assist.restoreRow":"Restore entry","assist.restoreDate":"Restore day","assist.locked":"Merged cells require a full restore.","assist.rowConfirm":"Restore this entry on {date}?","assist.dayConfirm":"Replace all records and punches on {date}?","assist.nav":"Stats","assist.notice":"Review {n} incomplete {n|day|days} ›","assist.backupLabel":"Data backup","assist.verifyHint":"Compare with current folder","assist.through":"Through {date}","assist.vs":"vs. last year {diff}","assist.noPrior":"No comparable period","assist.monthShort":"{n}","assist.less":"Less","assist.moreWork":"More","assist.total":"Hours","assist.taskFilter":"Open tasks","assist.beforeStart":"Before tracking began","assist.futureDay":"Future date","assist.noActivity":"No work logged","assist.noStats":"No work logged this year","assist.emptyRank":"No linked projects","assist.heatHelp":"Select a day to open its entries","assist.workLogged":"Work logged","assist.tipTotal":"Total","assist.untracked":"Outside tracking period"}});
 WorklogI18n.register({"zh-CN":{"exports.taskList":"附上任务清单","exports.recoverDraft":"恢复上次编辑","exports.date":"日期","exports.type":"类型","exports.work":"工作内容","exports.project":"项目","exports.start":"上班","exports.end":"下班","exports.hours":"工时","exports.status":"状态","exports.days":"天数","exports.first":"开始","exports.last":"结束","exports.description":"介绍","exports.version":"版本","exports.note":"说明","exports.sequence":"同日序号","exports.weekday":"星期","exports.clockStart":"上班时间","exports.clockEnd":"下班时间","exports.duration":"工作时长(h)","exports.overtime":"加班(h)","exports.weekPeriod":"周周期","exports.startDate":"开始日期","exports.endDate":"结束日期","exports.validDays":"有效打卡(天)","exports.totalHours":"总工时(h)","exports.averageHours":"日均工时(h)","exports.overtimeHours":"加班时长(h)","exports.missingDays":"待补卡(天)","exports.month":"月份","exports.workSheet":"工作记录","exports.projectsSheet":"项目","exports.versionsSheet":"版本记录","exports.relatedSheet":"相关工作记录","exports.weeklySheet":"按周工时汇总","exports.monthlySheet":"按月工时汇总","exports.dailySheet":"打卡明细","exports.weeksSheet":"按周汇总","exports.monthsSheet":"按月汇总","exports.hoursSheet":"工时","exports.nextDay":"次日 {time}","exports.invalidScope":"请选择有效的导出范围","exports.invalidDates":"请选择有效日期，开始日期不能晚于结束日期","exports.noRecords":"所选范围没有可导出的记录","exports.noClock":"所选范围没有打卡记录","exports.failure":"导出失败：{message}","exports.workDone":"已导出全部记录，含类型、上班、下班、工时，保留列表、任务状态、加粗、删除线和合并关系","exports.projectsDone":"已导出项目介绍、状态、版本及全部相关工作记录","exports.workRowsDone":"已导出 {count} 行记录（含类型、打卡时间与工时）","exports.weeklyDone":"已导出按周工时汇总，共 {count} 周","exports.monthlyDone":"已导出按月工时汇总，共 {count} 个月","exports.workbookDone":"已导出工时综合报表（{rows} 条明细 · {weeks} 周 · {months} 个月）","exports.dailyDone":"已导出打卡明细，共 {count} 条","exports.summaryHeading":"工作汇总（{start} — {end}）","exports.summaryProjectDays":"项目记录 **{days}** 天（共 **{count}** 条）","exports.summaryActualDays":"实际工作 **{days}** 天","exports.summaryRecords":"工作记录 **{count}** 条","exports.summaryPeriodHours":"期间总工时 **{hours}** h","exports.summaryTotalHours":"总工时 **{hours}** h","exports.summaryOvertime":"（加班 **{hours}** h）","exports.summaryProjects":"涉及项目 **{count}** 个","exports.otherWork":"其他工作","exports.summaryEntryDate":"{date}（{weekday}）","exports.cancel":"取消","exports.export":"导出","exports.close":"关闭","exports.to":"至","exports.allRecords":"全部记录","exports.customRange":"自定义日期范围","exports.customDates":"自定义日期","exports.currentMonth":"当前查看月份 · {month}","exports.currentYear":"当前查看年份 · {year}年","exports.currentWeek":"当前查看周 · {start} — {end}","exports.filtered":"当前搜索 / 项目筛选结果（{count} 条）","exports.workTitle":"导出工作记录 Excel","exports.workSubtitle":"选择导出范围","exports.workPreview":"将导出 {rows} 行（涉及 {days} 天），日期范围：{first} — {last}。","exports.workEmpty":"所选范围还没有记录或打卡数据，请更换范围。","exports.hoursTitle":"导出工时 Excel","exports.hoursSubtitle":"选择报表类型与日期范围","exports.reportType":"报表类型","exports.dateRange":"日期范围","exports.dailyTitle":"每日打卡明细","exports.dailyDescription":"上下班时间、时长、加班与类型","exports.weeklyTitle":"按周汇总表","exports.weeklyDescription":"各周出勤天数、总工时、日均与加班","exports.monthlyTitle":"按月汇总表","exports.monthlyDescription":"各月出勤天数、总工时、日均与加班","exports.workbookTitle":"完整三表工作簿","exports.workbookDescription":"同时含打卡明细、周汇总、月汇总","exports.hoursEmpty":"所选范围没有打卡记录，请更换日期范围。","exports.dailyPreview":"将导出 {rows} 条记录，记录日期：{first} — {last}。","exports.weeklyPreview":"将导出 {weeks} 周工时汇总（基于 {rows} 条打卡），记录日期：{first} — {last}。","exports.monthlyPreview":"将导出 {months} 个月工时汇总（基于 {rows} 条打卡），记录日期：{first} — {last}。","exports.workbookPreview":"将导出完整三表工作簿（{rows} 条明细 · {weeks} 周汇总 · {months} 个月汇总），记录日期：{first} — {last}。","exports.nothingToCopy":"当前没有可复制的内容","exports.copyFailed":"复制未完成，请手动选中后按 Ctrl+C","exports.thisWeek":"本周","exports.lastWeek":"上周","exports.biweek":"近两周（双周）","exports.thisMonth":"本月","exports.presetMonth":"{month}月","exports.summaryTitle":"阶段工作汇总","exports.summarySubtitle":"周报 · 双周组会 · 月度复盘","exports.quickPeriods":"快捷时间段","exports.quickRange":"快捷范围","exports.groupBy":"组织方式","exports.byProject":"按项目归类","exports.byDate":"按日期时间线","exports.filterProject":"筛选项目","exports.allProjects":"全部项目","exports.includeHours":"附带工时与天数","exports.markdownAria":"汇总 Markdown 预览与编辑","exports.summaryNote":"自动过滤休息日、请假、休假等非工作标记，保留加粗小标题、列表、任务框与链接；复制前可直接在上方编辑微调。","exports.downloadMd":"下载 .md","exports.copyPlain":"复制纯文本","exports.copyMarkdown":"复制 Markdown","exports.noSummary":"当前范围没有可导出的汇总内容","exports.markdownDone":"已下载 Markdown 汇总文件","exports.plainCopied":"已复制纯文本汇总","exports.markdownCopied":"已复制 Markdown 汇总","exports.statDays":"实际工作 {count} 天","exports.statRecords":"有效记录 {count} 条","exports.statHours":"总工时 {hours} h","exports.statOvertime":"加班 {hours} h","exports.statProjects":"涉及项目 {count} 个","exports.summaryEmpty":"{start} — {end} 暂无有效工作记录（休息、请假等标记已自动排除）","exports.summaryPlaceholder":"所选日期范围内没有工作内容，可切换“近两周”或“本月”查看。","exports.empty":""},"en":{"exports.taskList":"Include task list","exports.recoverDraft":"Recover previous edit","exports.date":"Date","exports.type":"Type","exports.work":"Work description","exports.project":"Project","exports.start":"Clock in","exports.end":"Clock out","exports.hours":"Hours","exports.status":"Status","exports.days":"Days","exports.first":"Start","exports.last":"End","exports.description":"Description","exports.version":"Version","exports.note":"Notes","exports.sequence":"Same-day sequence","exports.weekday":"Weekday","exports.clockStart":"Clock-in time","exports.clockEnd":"Clock-out time","exports.duration":"Worked hours (h)","exports.overtime":"Overtime (h)","exports.weekPeriod":"Week period","exports.startDate":"Start date","exports.endDate":"End date","exports.validDays":"Valid clock days","exports.totalHours":"Total hours (h)","exports.averageHours":"Daily average (h)","exports.overtimeHours":"Overtime hours (h)","exports.missingDays":"Incomplete clock days","exports.month":"Month","exports.workSheet":"Work Records","exports.projectsSheet":"Projects","exports.versionsSheet":"Versions","exports.relatedSheet":"Related Work","exports.weeklySheet":"Weekly Hours Summary","exports.monthlySheet":"Monthly Hours Summary","exports.dailySheet":"Clock Entries","exports.weeksSheet":"Weekly Summary","exports.monthsSheet":"Monthly Summary","exports.hoursSheet":"Hours","exports.nextDay":"Next day {time}","exports.invalidScope":"Select a valid export scope","exports.invalidDates":"Select valid dates; the start date must not be after the end date","exports.noRecords":"No records to export in this range","exports.noClock":"No clock entries in this range","exports.failure":"Export failed: {message}","exports.workDone":"Exported all records with types, clock times and hours; lists, task states, bold, strikethrough and merged cells are preserved","exports.projectsDone":"Exported project descriptions, statuses, versions and all related work records","exports.workRowsDone":"Exported {count} rows with types, clock times and hours","exports.weeklyDone":"Exported hours summaries for {count} weeks","exports.monthlyDone":"Exported hours summaries for {count} months","exports.workbookDone":"Exported hours workbook ({rows} entries · {weeks} weeks · {months} months)","exports.dailyDone":"Exported {count} clock entries","exports.summaryHeading":"Work summary ({start} — {end})","exports.summaryProjectDays":"Project records on **{days}** days (**{count}** entries)","exports.summaryActualDays":"Actual work on **{days}** days","exports.summaryRecords":"**{count}** work records","exports.summaryPeriodHours":"Total hours in period: **{hours}** h","exports.summaryTotalHours":"Total hours: **{hours}** h","exports.summaryOvertime":" (overtime: **{hours}** h)","exports.summaryProjects":"**{count}** projects","exports.otherWork":"Other work","exports.summaryEntryDate":"{date} ({weekday})","exports.cancel":"Cancel","exports.export":"Export","exports.close":"Close","exports.to":"to","exports.allRecords":"All records","exports.customRange":"Custom date range","exports.customDates":"Custom dates","exports.currentMonth":"Current month · {month}","exports.currentYear":"Current year · {year}","exports.currentWeek":"Current week · {start} — {end}","exports.filtered":"Current search / project filter ({count} records)","exports.workTitle":"Export work records to Excel","exports.workSubtitle":"Choose an export scope","exports.workPreview":"Export {rows} rows across {days} days, from {first} to {last}.","exports.workEmpty":"No work records or clock data in this range. Choose another range.","exports.hoursTitle":"Export hours to Excel","exports.hoursSubtitle":"Choose a report type and date range","exports.reportType":"Report type","exports.dateRange":"Date range","exports.dailyTitle":"Daily clock entries","exports.dailyDescription":"Clock-in/out times, hours, overtime and types","exports.weeklyTitle":"Weekly summary","exports.weeklyDescription":"Weekly attendance, total hours, daily average and overtime","exports.monthlyTitle":"Monthly summary","exports.monthlyDescription":"Monthly attendance, total hours, daily average and overtime","exports.workbookTitle":"Complete three-sheet workbook","exports.workbookDescription":"Clock entries, weekly summaries and monthly summaries","exports.hoursEmpty":"No clock entries in this range. Choose another date range.","exports.dailyPreview":"Export {rows} entries, from {first} to {last}.","exports.weeklyPreview":"Export {weeks} weekly summaries from {rows} clock entries, from {first} to {last}.","exports.monthlyPreview":"Export {months} monthly summaries from {rows} clock entries, from {first} to {last}.","exports.workbookPreview":"Export a three-sheet workbook ({rows} entries · {weeks} weekly summaries · {months} monthly summaries), from {first} to {last}.","exports.nothingToCopy":"There is no content to copy","exports.copyFailed":"Copy did not complete. Select the text and press Ctrl+C","exports.thisWeek":"This week","exports.lastWeek":"Last week","exports.biweek":"Two weeks","exports.thisMonth":"This month","exports.presetMonth":"Month {month}","exports.summaryTitle":"Period work summary","exports.summarySubtitle":"Weekly report · Biweekly meeting · Monthly review","exports.quickPeriods":"Quick date ranges","exports.quickRange":"Quick range","exports.groupBy":"Group by","exports.byProject":"Project","exports.byDate":"Date timeline","exports.filterProject":"Filter by project","exports.allProjects":"All projects","exports.includeHours":"Include hours and days","exports.markdownAria":"Preview and edit the Markdown summary","exports.summaryNote":"Non-work markers such as rest days and leave are excluded. Bold headings, lists, task boxes and links are preserved. Edit the text above before copying.","exports.downloadMd":"Download .md","exports.copyPlain":"Copy plain text","exports.copyMarkdown":"Copy Markdown","exports.noSummary":"No summary content to export in this range","exports.markdownDone":"Downloaded the Markdown summary","exports.plainCopied":"Copied the plain-text summary","exports.markdownCopied":"Copied the Markdown summary","exports.statDays":"Actual work: {count} days","exports.statRecords":"Valid records: {count}","exports.statHours":"Total hours: {hours} h","exports.statOvertime":"Overtime: {hours} h","exports.statProjects":"Projects: {count}","exports.summaryEmpty":"No valid work records from {start} to {end} (rest and leave markers are excluded)","exports.summaryPlaceholder":"No work content in this range. Try Two weeks or This month.","exports.empty":""}});
 WorklogI18n.register({"zh-CN":{"hours.invalidFile":"工时文件结构或版本无效","hours.invalidStandard":"标准工时设置无效","hours.invalidTimeSetting":"工时时间设置无效：{value}","hours.invalidAuto":"自动打卡设置无效","hours.lunchOrder":"午休结束必须晚于开始","hours.invalidAutoRange":"自动上班时间范围无效","hours.invalidRecord":"打卡记录格式无效：{value}","hours.invalidEndDate":"下班日期无效：{value}","hours.invalidTime":"打卡时间无效（单次班次不能超过 24 小时）：{value}","hours.invalidRule":"历史工时规则无效：{value}","hours.editTimeTip":"修改打卡时间","hours.clockIn":"上班打卡","hours.clockOut":"下班打卡","hours.clockedInTip":"今天已上班打卡，时间可在日期下修改","hours.clockInTip":"记录今天的上班时间","hours.clockedOutTip":"再次点击会把下班时间更新为现在","hours.clockOutTip":"记录今天的下班时间","hours.alreadyIn":"今天已经上班打卡","hours.needClockIn":"请先上班打卡","hours.deleteTitle":"删除打卡记录","hours.deleted":"已删除打卡记录，可撤销","hours.delete":"删除记录","hours.loadingSave":"正在读取所选日期记录，请稍候再保存。","hours.invalidDate":"请选择有效的打卡日期","hours.changedDuringLoad":"日期或时间已变化，请核对后重新保存","hours.invalidStart":"上班时间请写成 09:30 或 09:30:00","hours.invalidEnd":"下班时间请写成 18:30 或 18:30:00","hours.needTime":"请至少填写一个打卡时间；删除已有记录请使用“删除记录”","hours.invalidNextDay":"次日下班需要有效的下班时间和日期","hours.endBeforeStart":"下班早于上班，请勾选“次日下班”","hours.shiftTooLong":"单次班次不能超过 24 小时","hours.needEarlierConsent":"该日期早于记录起始日，请勾选“同意提前记录起始日”后保存","hours.addTitle":"新增打卡 / 补卡","hours.editTitle":"编辑打卡记录","hours.chooseDateHelp":"选择日期，填写上下班时间","hours.clockDate":"打卡日期","hours.clockTimes":"打卡时间","hours.timeFormat":"时间填写格式","hours.timeFormatHelp":"支持 09:30 或 09:30:00；留空表示该次打卡尚未补齐。","hours.startTime":"上班时间","hours.endTime":"下班时间","hours.to":"至","hours.nextDay":"次日下班","hours.nextDayHelp":"跨午夜班次，最长 24 小时；归属上班日期。","hours.partialHelp":"可先补其中一个时间，保存后可撤销。","hours.frozenHelp":"已有记录保留原午休和标准工时规则。","hours.calculationRules":"工时计算规则","hours.calculationHelp":"工时 = 下班 − 上班 − 与午休重叠的时间。新记录使用当前设置；修改已有记录仍沿用原规则。跨日班次全部归属上班日期。","hours.earlierConsent":"同意提前记录起始日","hours.cancel":"取消","hours.save":"保存","hours.loadingDate":"正在读取该日期记录…","hours.chooseValidDate":"请选择有效日期。","hours.loadedKeepInput":"该日期记录已读取；已保留你刚输入的时间，请核对后保存。","hours.loadedExisting":"这一天已有打卡，已载入原时间；保存将更新该记录。","hours.loadedNew":"这一天尚无打卡，保存后将新增记录。","hours.loadFailed":"读取未完成，请核对错误后重试。","hours.standardRange":"标准工时应在 0 到 24 小时之间","hours.needLunch":"请填写午休的开始和结束时间","hours.lunchEndAfter":"午休结束要晚于开始","hours.needAutoRange":"请填写自动上班的时间范围","hours.autoEndAfter":"自动上班的结束不能早于开始","hours.settingsSaved":"已保存工时设置，可撤销","hours.settings":"工时设置","hours.settingsSubtitle":"计算规则与自动打卡","hours.rules":"工时规则","hours.standardDaily":"每天标准工时","hours.hours":"小时","hours.lunch":"午休时间","hours.lunchStart":"午休开始","hours.lunchEnd":"午休结束","hours.lunchHelp":"仅扣除与打卡时段重叠的午休。","hours.automatic":"自动打卡","hours.autoIn":"自动上班打卡","hours.autoInHelp":"工作日在指定时段打开页面时记录。","hours.autoFrom":"自动上班开始","hours.autoTo":"自动上班结束","hours.autoOut":"自动更新下班时间","hours.autoOutHelp":"离开页面时更新，保留手动打卡和补卡时间。","hours.newRulesHelp":"修改后的计算规则仅用于之后新增的记录，包括补录的新记录。","hours.statisticsRules":"统计口径与历史规则","hours.historyRulesHelp":"旧版记录首次读取时按文件中原设置固定规则。工作日只将超过标准工时的部分计为加班；休息日、节假日和标了加班的日子，全部工时计为加班；请假、休假不计加班。自动打卡开关控制后续触发行为，不追溯修改已保存的历史打卡。","hours.live":"进行中","hours.missing":"待补卡","hours.ended":"已结束","hours.ascending":"从早到晚","hours.descending":"从晚到早","hours.overview":"周／月概览","hours.thisWeek":"本周","hours.thisMonth":"本月","hours.notConnected":"尚未连接记录目录","hours.connectHelp":"连接工作记录目录后查看打卡与工时。","hours.connect":"连接目录","hours.permissionTitle":"需要重新授权目录","hours.permissionHelp":"已有记录和草稿仍保留，请先恢复访问权限。","hours.authorize":"重新授权","hours.unavailable":"工时数据暂不可用","hours.storageIssue":"处理读取／保存问题","hours.noMissing":"没有待补卡记录","hours.noMissingHelp":"当前筛选范围内没有待补齐的打卡。","hours.showAll":"显示全部记录","hours.emptyWeek":"这一周还没有打卡","hours.emptyMonth":"这个月还没有打卡","hours.emptySummary":"还没有可汇总的打卡记录","hours.readOnlyHelp":"当前窗口只读，可切换周期查看已有记录。","hours.emptyHelp":"可以补录打卡，或返回本月查看。","hours.add":"新增／补卡","hours.backMonth":"回到本月","hours.notClocked":"未打卡","hours.start":"上班","hours.end":"下班","hours.editTime":"修改时间","hours.updateOut":"更新下班时间","hours.totalHours":"总工时","hours.overtimeHours":"加班","hours.history":"历史","hours.viewDetails":"明细","hours.validEntries":"有效打卡","hours.dailyAverage":"日均","hours.cumulativeTotal":"累计总工时","hours.cumulativeOvertime":"累计加班","hours.overallAverage":"总日均","hours.drillHint":"点击任意一行可查看对应每日明细","hours.overtime":"加班","hours.filteredStatsHelp":"统计含该周期全部记录；当前仅显示待补卡明细","hours.help":"工时说明","hours.helpSubtitle":"查看、计算与历史规则","hours.viewAndEdit":"查看与编辑","hours.viewRangeHeading":"查看范围：","hours.viewRangeHelp":"明细可按月或周查看，汇总可按周或月浏览。周概览、月概览与明细独立浏览；点击“明细”或汇总行才切换明细范围。","hours.editHeading":"修改与补卡：","hours.editHelp":"鼠标停留在行上可查看提示；双击整行或聚焦后按 Enter 修改。通过“新增／补卡”选择日期，也可以先补一个打卡时间。","hours.calculation":"工时计算","hours.formula":"工时 = 下班时间 − 上班时间 − 重叠午休","hours.statisticsHeading":"统计范围：","hours.statisticsHelp":"今天进行中的工时实时计入；待补卡不计入工时、日均和有效天数。","hours.overtimeHeading":"加班规则：","hours.overtimeHelp":"工作日只计算超过标准工时的部分。休息日、节假日和加班日的工时全部计为加班；请假、休假不计加班。","hours.historyAndData":"历史与数据","hours.historyHeading":"历史规则：","hours.historyHelp":"已有记录保留原午休和标准工时规则，补录的新记录采用当前规则。","hours.midnightHeading":"跨午夜：","hours.midnightHelp":"勾选“次日下班”，最长 24 小时，全部归属上班日期。","hours.deleteHeading":"删除与撤销：","hours.deleteHelp":"在编辑窗口点击“删除记录”，再次确认后才删除；保存和删除均可撤销。","hours.exportHeading":"导出报表：","hours.exportHelp":"“导出 Excel”支持明细、周汇总、月汇总或完整三表工作簿；范围可选全部记录、当前查看月份、当前查看周或自定义日期。","hours.close":"关闭","hours.viewRange":"查看范围","hours.detailDimension":"明细筛选维度","hours.month":"月份","hours.week":"周次","hours.hoursWeek":"工时周次","hours.previousWeek":"查看上一周明细","hours.nextWeek":"查看下一周明细","hours.backWeek":"回到本周","hours.backWeekTip":"将下方明细返回本周","hours.backMonthTip":"将下方明细返回本月","hours.hoursYear":"工时年份","hours.hoursMonth":"工时月份","hours.previousMonth":"查看上一个有记录月份的明细","hours.nextMonth":"查看下一个有记录月份的明细","hours.summaryRange":"汇总范围","hours.summaryYear":"汇总年份筛选","hours.allYears":"全部年份","hours.includesLive":"含今日实时","hours.weekPeriod":"周周期","hours.totalUnit":"总工时 / h","hours.averageUnit":"日均工时 / h","hours.overtimeUnit":"加班时长 / h","hours.date":"日期","hours.missingStart":"缺上班","hours.missingEnd":"缺下班","hours.hoursUnit":"工时 / h","hours.type":"类型","hours.viewSwitch":"工时视图切换","hours.daily":"每日明细","hours.weekly":"按周汇总","hours.monthly":"按月汇总","hours.readOnly":"当前只读，无法修改","hours.editRowTip":"可以双击修改","hours.viewDailyTip":"点击查看每日明细","hours.readOnlyHint":"当前窗口只读，无法修改打卡。","hours.editHint":"双击记录可修改，也可通过新增／补卡选择日期。","hours.exportTip":"选择明细或周／月汇总后导出工时 Excel","hours.exportExcel":"导出 Excel","hours.nextDayTime":"次日 {time}","hours.startOnly":"{time} 起","hours.clockedIn":"上班 {time}","hours.sidebarWeek":"本周","hours.sidebarMonth":"本月","hours.sidebarWeekOT":"本周加班","hours.sidebarMonthOT":"本月加班","hours.sidebarClockedOut":"下班 {time}","hours.sidebarNextDay":"次日","hours.sidebarClockedOutTip":"下班时间：{date} {time}；再次点击更新为当前时间","hours.inSaved":"已上班打卡 {time}，可撤销","hours.outSaved":"已下班打卡 {time}，可撤销","hours.outHoursSaved":"已下班打卡 {time} · {hours} 小时，可撤销","hours.autoInSaved":"已自动上班打卡 {time}","hours.deleteConfirm":"确定删除 {date} 的上下班打卡记录？删除后可撤销。","hours.entrySaved":"已保存 {date} 的打卡记录，可撤销","hours.earlierHelp":"所选日期早于固定记录起始日 {date}；仅在明确同意后才随保存提前起始日。","hours.todayClock":"今日 · {date}","hours.liveHours":"小时 · 实时","hours.missingDays":"{count} 天待补卡","hours.days":"{count} 天","hours.weekCount":"{count} 周","hours.monthCount":"{count} 个月","hours.countPrefix":"共","hours.rangeLabel":"明细范围：","hours.thisWeekTotal":"本周总工时","hours.selectedWeekTotal":"所选周总工时","hours.thisMonthTotal":"本月总工时","hours.selectedMonthTotal":"所选月份总工时","hours.weekOverview":"周概览","hours.monthOverview":"月概览","hours.thisWeekOverview":"本周","hours.selectedWeekOverview":"所选周","hours.thisMonthOverview":"本月","hours.selectedMonthOverview":"所选月","hours.cardBackWeekTip":"仅将周概览返回本周","hours.cardBackMonthTip":"仅将月概览返回本月","hours.cardDetailsWeekTip":"在下方查看该周的每日打卡明细","hours.cardDetailsMonthTip":"在下方查看该月的每日打卡明细","hours.cardPreviousWeek":"查看上一个有记录周的概览","hours.cardNextWeek":"查看下一个有记录周的概览","hours.cardPreviousMonth":"查看上一个有记录月的概览","hours.cardNextMonth":"查看下一个有记录月的概览","hours.currentWeekSuffix":" · 本周","hours.emptySuffix":"（暂无打卡）","hours.yearOption":"{year} 年","hours.monthOption":"{month} 月","hours.todaySuffix":" · 今天","hours.missingSuffix":" · 待补卡","hours.missingFilter":"待补卡 · {count}","hours.missingOnlyFilter":"仅看待补卡 · {count}","hours.rowEditLabel":"{date}，双击或按 Enter 修改打卡记录","hours.rowReadOnlyLabel":"{date}，当前只读，无法修改","hours.summaryRowLabel":"{period}，总工时 {hours} 小时，点击明细"},"en":{"hours.invalidFile":"Invalid hours file structure or version","hours.invalidStandard":"Invalid standard hours setting","hours.invalidTimeSetting":"Invalid hours time setting: {value}","hours.invalidAuto":"Invalid automatic clock setting","hours.lunchOrder":"Lunch must end after it starts","hours.invalidAutoRange":"Invalid automatic clock-in time range","hours.invalidRecord":"Invalid clock entry: {value}","hours.invalidEndDate":"Invalid clock-out date: {value}","hours.invalidTime":"Invalid clock time (a shift cannot exceed 24 hours): {value}","hours.invalidRule":"Invalid historical hours rule: {value}","hours.editTimeTip":"Edit clock times","hours.clockIn":"Clock in","hours.clockOut":"Clock out","hours.clockedInTip":"Already clocked in today; edit the time below the date","hours.clockInTip":"Record today's clock-in time","hours.clockedOutTip":"Click again to update the clock-out time to now","hours.clockOutTip":"Record today's clock-out time","hours.alreadyIn":"Already clocked in today","hours.needClockIn":"Please clock in first","hours.deleteTitle":"Delete clock entry","hours.deleted":"Clock entry deleted. You can undo this.","hours.delete":"Delete entry","hours.loadingSave":"Loading entries for the selected date. Please wait before saving.","hours.invalidDate":"Choose a valid clock date","hours.changedDuringLoad":"The date or time changed. Check the values and save again.","hours.invalidStart":"Enter the clock-in time as 09:30 or 09:30:00","hours.invalidEnd":"Enter the clock-out time as 18:30 or 18:30:00","hours.needTime":"Enter at least one clock time. Use “Delete entry” to remove an existing entry.","hours.invalidNextDay":"Next-day clock-out requires a valid clock-out time and date","hours.endBeforeStart":"Clock-out is before clock-in. Select “Clock out next day”.","hours.shiftTooLong":"A shift cannot exceed 24 hours","hours.needEarlierConsent":"This date precedes the record start date. Select “Allow an earlier record start date” before saving.","hours.addTitle":"Add / complete clock entry","hours.editTitle":"Edit clock entry","hours.chooseDateHelp":"Choose a date and enter clock-in and clock-out times","hours.clockDate":"Clock date","hours.clockTimes":"Clock times","hours.timeFormat":"Time format","hours.timeFormatHelp":"Use 09:30 or 09:30:00. Leave blank if that clock time is still missing.","hours.startTime":"Clock-in time","hours.endTime":"Clock-out time","hours.to":"to","hours.nextDay":"Clock out next day","hours.nextDayHelp":"Overnight shifts may last up to 24 hours and belong to the clock-in date.","hours.partialHelp":"You may fill in just one time first. Saving can be undone.","hours.frozenHelp":"Existing entries retain their original lunch and standard-hours rules.","hours.calculationRules":"Hours calculation rules","hours.calculationHelp":"Hours = clock-out − clock-in − overlapping lunch time. New entries use current settings; edits retain the original rules. Overnight shifts belong entirely to the clock-in date.","hours.earlierConsent":"Allow an earlier record start date","hours.cancel":"Cancel","hours.save":"Save","hours.loadingDate":"Loading entries for this date…","hours.chooseValidDate":"Choose a valid date.","hours.loadedKeepInput":"Entries loaded. Your newly entered times have been preserved; check them before saving.","hours.loadedExisting":"An entry exists for this date. Original times loaded; saving will update it.","hours.loadedNew":"No entry exists for this date. Saving will create one.","hours.loadFailed":"Loading did not finish. Check the error and retry.","hours.standardRange":"Standard hours must be between 0 and 24","hours.needLunch":"Enter the lunch start and end times","hours.lunchEndAfter":"Lunch must end after it starts","hours.needAutoRange":"Enter the automatic clock-in time range","hours.autoEndAfter":"The automatic clock-in window cannot end before it starts","hours.settingsSaved":"Hours settings saved. You can undo this.","hours.settings":"Hours settings","hours.settingsSubtitle":"Calculation rules and automatic clocking","hours.rules":"Hours rules","hours.standardDaily":"Standard daily hours","hours.hours":"hours","hours.lunch":"Lunch break","hours.lunchStart":"Lunch start","hours.lunchEnd":"Lunch end","hours.lunchHelp":"Only lunch time overlapping the clocked period is deducted.","hours.automatic":"Automatic clocking","hours.autoIn":"Automatic clock-in","hours.autoInHelp":"Clock in when the page opens during the specified window on a workday.","hours.autoFrom":"Automatic clock-in window start","hours.autoTo":"Automatic clock-in window end","hours.autoOut":"Automatically update clock-out","hours.autoOutHelp":"Update when leaving the page, preserving manual and completed clock times.","hours.newRulesHelp":"Changed rules apply only to entries created afterwards, including newly added past entries.","hours.statisticsRules":"Statistics and historical rules","hours.historyRulesHelp":"Legacy entries freeze the file's original settings when first read. On workdays, only hours above the standard count as overtime. All hours on rest days, holidays and overtime days count as overtime; leave and vacation do not. Automatic clocking switches affect future triggers, not saved historical entries.","hours.live":"In progress","hours.missing":"Incomplete","hours.ended":"Ended","hours.ascending":"Oldest first","hours.descending":"Newest first","hours.overview":"Weekly / monthly overview","hours.thisWeek":"This week","hours.thisMonth":"This month","hours.notConnected":"No records folder connected","hours.connectHelp":"Connect your records folder to view clock entries and hours.","hours.connect":"Connect folder","hours.permissionTitle":"Folder permission required","hours.permissionHelp":"Existing records and drafts are preserved. Restore access permission first.","hours.authorize":"Reauthorize","hours.unavailable":"Hours data temporarily unavailable","hours.storageIssue":"Resolve read / save issues","hours.noMissing":"No incomplete entries","hours.noMissingHelp":"No incomplete clock entries in the current range.","hours.showAll":"Show all entries","hours.emptyWeek":"No clock entries this week","hours.emptyMonth":"No clock entries this month","hours.emptySummary":"No clock entries to summarize","hours.readOnlyHelp":"This window is read-only. Switch periods to view existing entries.","hours.emptyHelp":"Add a clock entry or return to this month.","hours.add":"Add / complete entry","hours.backMonth":"Back to this month","hours.notClocked":"Not clocked in","hours.start":"Clock in","hours.end":"Clock out","hours.editTime":"Edit times","hours.updateOut":"Update clock-out","hours.totalHours":"Total hours","hours.overtimeHours":"Overtime","hours.history":"History","hours.viewDetails":"Details","hours.validEntries":"Valid entries","hours.dailyAverage":"Daily average","hours.cumulativeTotal":"Total hours","hours.cumulativeOvertime":"Total overtime","hours.overallAverage":"Overall daily average","hours.drillHint":"Click a row to view its daily entries","hours.overtime":"Overtime","hours.filteredStatsHelp":"Statistics include all entries in this period; only incomplete entries are shown","hours.help":"Hours guide","hours.helpSubtitle":"Viewing, calculations and historical rules","hours.viewAndEdit":"Viewing and editing","hours.viewRangeHeading":"Viewing range:","hours.viewRangeHelp":"View daily entries by month or week, and summaries by week or month. Weekly and monthly overviews are independent of the details; only “Details” or a summary row changes the detail range.","hours.editHeading":"Editing and completing entries:","hours.editHelp":"Hover over a row for a hint. Double-click a row or focus it and press Enter to edit. Use “Add / complete entry” to choose a date; you may fill in just one clock time first.","hours.calculation":"Hours calculation","hours.formula":"Hours = clock-out time − clock-in time − overlapping lunch","hours.statisticsHeading":"Statistics scope:","hours.statisticsHelp":"Today's ongoing hours are included live. Incomplete entries are excluded from hours, daily averages and valid days.","hours.overtimeHeading":"Overtime rules:","hours.overtimeHelp":"On workdays, only hours above the standard count as overtime. All hours on rest days, holidays and overtime days count as overtime; leave and vacation do not.","hours.historyAndData":"History and data","hours.historyHeading":"Historical rules:","hours.historyHelp":"Existing entries retain their original lunch and standard-hours rules; newly added past entries use current rules.","hours.midnightHeading":"Overnight shifts:","hours.midnightHelp":"Select “Clock out next day”. Shifts may last up to 24 hours and belong entirely to the clock-in date.","hours.deleteHeading":"Deleting and undoing:","hours.deleteHelp":"Click “Delete entry” in the editor, then confirm to delete. Saving and deleting can both be undone.","hours.exportHeading":"Exporting reports:","hours.exportHelp":"“Export Excel” supports daily entries, weekly summaries, monthly summaries or a complete three-sheet workbook. Choose all entries, the viewed month, the viewed week or a custom date range.","hours.close":"Close","hours.viewRange":"View range","hours.detailDimension":"Detail range type","hours.month":"Month","hours.week":"Week","hours.hoursWeek":"Hours week","hours.previousWeek":"View previous week's details","hours.nextWeek":"View next week's details","hours.backWeek":"Back to this week","hours.backWeekTip":"Show this week's details below","hours.backMonthTip":"Show this month's details below","hours.hoursYear":"Hours year","hours.hoursMonth":"Hours month","hours.previousMonth":"Details for the previous recorded month","hours.nextMonth":"Details for the next recorded month","hours.summaryRange":"Summary range","hours.summaryYear":"Filter summary by year","hours.allYears":"All years","hours.includesLive":"Includes today's live hours","hours.weekPeriod":"Week period","hours.totalUnit":"Total hours / h","hours.averageUnit":"Daily average / h","hours.overtimeUnit":"Overtime / h","hours.date":"Date","hours.missingStart":"Missing clock-in","hours.missingEnd":"Missing clock-out","hours.hoursUnit":"Hours / h","hours.type":"Type","hours.viewSwitch":"Switch hours view","hours.daily":"Daily entries","hours.weekly":"Weekly summary","hours.monthly":"Monthly summary","hours.readOnly":"Read-only; editing unavailable","hours.editRowTip":"Double-click to edit","hours.viewDailyTip":"Click to view daily entries","hours.readOnlyHint":"This window is read-only; clock entries cannot be edited.","hours.editHint":"Double-click an entry to edit, or choose a date with Add / complete entry.","hours.exportTip":"Choose daily entries or weekly / monthly summaries to export hours to Excel","hours.exportExcel":"Export Excel","hours.nextDayTime":"Next day {time}","hours.startOnly":"From {time}","hours.clockedIn":"In {time}","hours.sidebarWeek":"Week","hours.sidebarMonth":"Month","hours.sidebarWeekOT":"Week OT","hours.sidebarMonthOT":"Month OT","hours.sidebarClockedOut":"Out {time}","hours.sidebarNextDay":"+1d","hours.sidebarClockedOutTip":"Clocked out on {date} at {time}. Click again to update to the current time.","hours.inSaved":"Clocked in at {time}. You can undo this.","hours.outSaved":"Clocked out at {time}. You can undo this.","hours.outHoursSaved":"Clocked out at {time} · {hours} hours. You can undo this.","hours.autoInSaved":"Automatically clocked in at {time}","hours.deleteConfirm":"Delete the clock-in and clock-out entry for {date}? You can undo this.","hours.entrySaved":"Clock entry for {date} saved. You can undo this.","hours.earlierHelp":"The selected date precedes the fixed record start date {date}. Saving moves the start date earlier only with your explicit consent.","hours.todayClock":"Today · {date}","hours.liveHours":"hours · live","hours.missingDays":"{count} {count|day|days} incomplete","hours.days":"{count} {count|day|days}","hours.weekCount":"{count} {count|week|weeks}","hours.monthCount":"{count} {count|month|months}","hours.countPrefix":"Total","hours.rangeLabel":"Detail range:","hours.thisWeekTotal":"This week's total hours","hours.selectedWeekTotal":"Selected week's total hours","hours.thisMonthTotal":"This month's total hours","hours.selectedMonthTotal":"Selected month's total hours","hours.weekOverview":"Weekly overview","hours.monthOverview":"Monthly overview","hours.thisWeekOverview":"This week","hours.selectedWeekOverview":"Selected week","hours.thisMonthOverview":"This month","hours.selectedMonthOverview":"Selected month","hours.cardBackWeekTip":"Return only the weekly overview to this week","hours.cardBackMonthTip":"Return only the monthly overview to this month","hours.cardDetailsWeekTip":"View this week's daily clock entries below","hours.cardDetailsMonthTip":"View this month's daily clock entries below","hours.cardPreviousWeek":"View the previous recorded week's overview","hours.cardNextWeek":"View the next recorded week's overview","hours.cardPreviousMonth":"View the previous recorded month's overview","hours.cardNextMonth":"View the next recorded month's overview","hours.currentWeekSuffix":" · This week","hours.emptySuffix":" (no clock entries)","hours.yearOption":"{year}","hours.monthOption":"Month {month}","hours.todaySuffix":" · Today","hours.missingSuffix":" · Incomplete","hours.missingFilter":"Incomplete · {count}","hours.missingOnlyFilter":"Incomplete only · {count}","hours.rowEditLabel":"{date}: Double-click or press Enter to edit the clock entry","hours.rowReadOnlyLabel":"{date}: Read-only; editing unavailable","hours.summaryRowLabel":"{period}, total {hours} hours. Click to view details"}});
 WorklogI18n.register({"zh-CN":{"manual.contents":"目录","manual.query":"搜索使用说明","manual.prev":"上一处","manual.next":"下一处","manual.tip":"提示","manual.warning":"注意","manual.none":"无匹配内容","manual.read":"查看","manual.clear":"清空搜索","manual.start":"快速入门","manual.setup":"第一次打开 DayMark","manual.setup1.1":"在电脑上新建一个专用文件夹，将 DayMark.html 放进去。","manual.setup1.2":"用桌面版 Chrome 或 Edge 打开这个文件，点击「选择文件夹」。","manual.setup1.3":"选择放置 DayMark.html 的文件夹，允许读写。程序会自动创建 daymark-data 数据目录。","manual.setup1.4":"确认记录起始日。打开「工时设置」，按自己的作息调整打卡和午休规则。","manual.try":"体验示例工作区","manual.try1":"这里的项目、工时和记录都是虚构示例。可以试写、搜索和切换页面，无需连接电脑上的文件夹。","manual.try2":"刷新或重置演示会清除试用期间的修改。请勿在这里录入真实工作资料。","manual.first":"写下第一条记录","manual.first1.1":"点击「工作」回到今天，双击「工作内容」，写下完成的事项和结果。","manual.first1.2":"双击同一行的「项目」，选择或填写项目名称。","manual.first1.3":"点击单元格外部完成编辑。","manual.first2":"关闭页面前，确认右上角显示「已保存」。只看到草稿提示时，请等待文件保存完成。","manual.first3":"切换语言时，演示项目和记录会一起切换。下载本地版后，语言按钮只改变界面。","manual.layout":"找到常用入口","manual.layout1.1.1":"想做什么","manual.layout1.1.2":"从哪里进入","manual.layout1.2.1":"回到今天","manual.layout1.2.2":"点击侧栏「工作」，或在未编辑时按 T。","manual.layout1.3.1":"查找某一天","manual.layout1.3.2":"点击「定位日期」，或从「日期归档」选择年月。","manual.layout1.4.1":"调整侧栏","manual.layout1.4.2":"拖动右边缘调整宽度。双击分隔线或聚焦后按 Home 恢复默认宽度。","manual.layout1.5.1":"切换外观或语言","manual.layout1.5.2":"侧栏底部可切换主题。先关闭弹窗，再用 EN 或 中 切换语言。","manual.layout1.6.1":"窄屏操作","manual.layout1.6.2":"用顶部导航切换页面，「更多工具」里有使用说明、历史版本和外观设置。","manual.work":"工作记录","manual.dates":"日期与多项目记录","manual.dates1.1":"「新增日期」可添加一天或一段日期，每次最多 62 天。在已有内容的日期上添加会新增记录。","manual.dates1.2":"同一天有多个项目时，右键点击工作内容或项目，选择「同日新增记录」，分别填写各行。","manual.dates1.3":"右键菜单可沿用上一条项目。只填项目名不会计入实际工作天数。","manual.dates2":"「删除日期」会移除当天所有记录和日期标记，保留打卡。只想改一格时，请双击该格编辑。","manual.compose":"编辑与排版","manual.compose1":"长记录可以展开编辑。行首输入下表中的字符，再按空格转换格式。","manual.compose2.1.1":"行首输入","manual.compose2.1.2":"按空格后的效果","manual.compose2.2.1":"1.","manual.compose2.2.2":"编号列表，适合逐项记录成果。","manual.compose2.3.1":"-","manual.compose2.3.2":"圆点列表，适合并列事项。","manual.compose2.4.1":"[ ]","manual.compose2.4.2":"可勾选的任务。","manual.compose2.5.1":"###","manual.compose2.5.2":"小标题。","manual.compose3":"选中文字可加粗、高亮、添加链接、删除线或行内代码。用「插入」添加表格，在最后一格按 Tab 可新增一行。","manual.template":"保存和使用模板","manual.template1.1":"在工作内容编辑器中选择「插入」→「常用模板」。","manual.template1.2":"选用现成模板，或创建自己的模板。[[date]] 和 [[project]] 会取当前记录的日期和项目。","manual.template1.3":"用 [[成果]] 这样的占位符添加自定义字段。填写后插入，未填写的字段留空。","manual.template2":"模板插入在当前段落之后，插入后可以撤销。","manual.merge":"选择、复制和合并","manual.merge1.1":"拖动或按住 Shift 点击可连选。切换月份后也可以继续选择。","manual.merge1.2":"复制多行两列时，从「工作内容」列开始粘贴。正文编辑中粘贴可保留支持的文字格式。","manual.merge1.3":"选中同列连续单元格后右键合并。工作内容和项目可以分别合并。","manual.merge1.4":"拆分时勾选要独立的行，其他连续部分保持合并。手动拆分的项目不会自动合并回去。","manual.projects":"项目管理","manual.create":"创建和维护项目","manual.create1.1":"进入「项目」，点击「新建项目」，填写名称。","manual.create1.2":"填写项目介绍，选择项目状态。通过「项目设置」调整分组和颜色。","manual.create1.3":"在工作记录中选择这个项目，再回到项目详情查看关联记录。","manual.manage":"管理项目列表","manual.manage1.1.1":"操作","manual.manage1.1.2":"使用方法","manual.manage1.2.1":"分组","manual.manage1.2.2":"打开「管理项目分组」新建或重命名分组。在项目设置中调整归属。","manual.manage1.3.1":"筛选状态","manual.manage1.3.2":"按进行中、已完成或暂停筛选。找不到项目时，先清除筛选。","manual.manage1.4.1":"调整列表宽度","manual.manage1.4.2":"拖动列表右边缘，双击分隔线恢复默认宽度。","manual.manage1.5.1":"重命名或合并","manual.manage1.5.2":"双击项目标题编辑名称。合并前核对目标项目和关联记录。","manual.manage1.6.1":"删除项目","manual.manage1.6.2":"只有未关联工作记录的项目，才可以从详情底部删除。","manual.versions":"记录版本进展","manual.versions1":"在「版本记录」中点击「添加版本」，填写版本号或标题，在说明中记录交付内容与结果。项目版本用于记录进展，恢复误改的数据请使用「历史版本」。","manual.hours":"工时与打卡","manual.clock":"打卡和补卡","manual.clock1.1.1":"操作","manual.clock1.1.2":"使用方法","manual.clock1.2.1":"上班","manual.clock1.2.2":"从侧栏工时概览下方或「工时」页面打卡。上班时间每天只记一次。","manual.clock1.3.1":"下班","manual.clock1.3.2":"下班时点击一次，再次点击可将下班时间更新为当前时间。","manual.clock1.4.1":"修改打卡","manual.clock1.4.2":"点击工作页日期下的时间，或双击工时明细行。","manual.clock1.5.1":"补卡","manual.clock1.5.2":"选择「新增／补卡」，核对日期、上下班时间后保存。","manual.rules":"默认规则与计算示例","manual.rules1":"打开「工时设置」可修改下列规则。","manual.rules2.1.1":"设置","manual.rules2.1.2":"默认值","manual.rules2.2.1":"自动上班","manual.rules2.2.2":"工作日 09:00–10:15 打开页面时记录。","manual.rules2.3.1":"自动下班","manual.rules2.3.2":"离开页面时可更新下班时间，手动填写或补卡的时间会保留。","manual.rules2.4.1":"午休","manual.rules2.4.2":"12:00–14:00，只扣除与打卡时段重叠的时间。","manual.rules2.5.1":"标准工时","manual.rules2.5.2":"每天 8 小时。","manual.rules3":"实际工时 = 上下班间隔 − 重叠的午休时间","manual.rules4.1.1":"打卡时段","manual.rules4.1.2":"扣除午休","manual.rules4.1.3":"实际工时","manual.rules4.2.1":"09:00–19:00","manual.rules4.2.2":"2 小时","manual.rules4.2.3":"8 小时","manual.rules4.3.1":"10:00–20:30","manual.rules4.3.2":"2 小时","manual.rules4.3.3":"8.5 小时","manual.rules4.4.1":"14:00–18:00","manual.rules4.4.2":"0 小时","manual.rules4.4.3":"4 小时","manual.days":"休息日、节假日与加班","manual.days1.1":"周末和节假日使用浅色背景，调休上班日标为「补班」。缺少当年节假日配置时会尝试联网获取，失败时按周末规则处理。","manual.days1.2":"右键「标记为」可指定工作日、休息日、节假日、请假、休假或加班。更改标记前，留意是否会覆盖已有内容。","manual.days1.3":"未手动标记时，周末或节假日有当天独立工作内容会标为加班。跨工作日合并的文字不触发此标记。","manual.drill":"查看历史工时","manual.drill1":"用周、月概览的箭头翻看其他周期。点「按周汇总」或「按月汇总」中的一行，可查看该周期的每日明细。","manual.stats":"年度统计","manual.year":"查看一年的工作","manual.year1.1":"打开「统计」，选择年份，查看工作热力图和每月工时、加班趋势。","manual.year1.2":"点击热力图中的日期或月度柱形图，回到相应记录。","manual.year1.3":"需要整理全年成果时，点击「生成年度总结」，核对内容后再导出。","manual.counts":"这些数字怎么算","manual.counts1.1.1":"指标","manual.counts1.1.2":"统计口径","manual.counts1.2.1":"实际工作天数","manual.counts1.2.2":"有工作内容或有效工时的日期，每天只计一次。单独的项目名、空白日期、未来计划和明确标记的休息、请假、休假不计。","manual.counts1.3.1":"项目参与天数","manual.counts1.3.2":"同一项目一天多条只计一天。同一天可以计入不同项目。","manual.counts1.4.1":"总工时","manual.counts1.4.2":"按天汇总，不分摊到各个项目。","manual.counts1.5.1":"同比变化","manual.counts1.5.2":"本年度截至今天，与去年同期比较。记录起始日未覆盖上年年初时不显示差值。","manual.counts2":"同一天参与两个项目、工作 8 小时，两个项目各计 1 天，实际工作天数为 1 天，总工时仍为 8 小时。","manual.search":"搜索与任务","manual.filter":"查找工作记录","manual.filter1.1":"在工作页搜索框中输入关键词，用空格分隔多个词。搜索覆盖全部记录，结果按月份分组，可同时筛选项目。","manual.filter1.2":"点击搜索框右侧的筛选图标打开「高级搜索」，组合日期范围、项目、日期类型和缺失字段等条件。","manual.filter1.3":"包含词须全部匹配，命中任意排除词就会隐藏。保存筛选时会保留填写的日期范围。","manual.tasks":"处理跨日任务","manual.tasks1.1":"在工作内容中插入任务勾选框，写下待办事项。","manual.tasks1.2":"在「高级搜索」的筛选条件中选择「未完成任务」或「已完成」。","manual.tasks1.3":"选择要处理的任务，按下表操作。","manual.tasks2.1.1":"操作","manual.tasks2.1.2":"对原记录的影响","manual.tasks2.2.1":"完成或重新打开","manual.tasks2.2.2":"更新原任务的勾选状态。跨日合并的任务只显示一次，状态同步到合并范围。","manual.tasks2.3.1":"带到今天","manual.tasks2.3.2":"复制一条任务到今天，保留原任务。","manual.gaps":"查漏补缺","manual.gaps1":"点击工作页的待补全提示，或从「高级搜索」打开「查漏补缺」。选择一条缺项可定位原记录，缺少打卡时点击「补卡」。误忽略的提示可在「已忽略」中恢复。","manual.export":"汇总与导出","manual.summary":"生成阶段汇总","manual.summary1.1":"在「工作」中点击「阶段汇总」，选择本周、上周、近两周、本月或自定义日期。","manual.summary1.2":"按项目或日期整理内容，按需附带任务清单。休息和请假标记会自动过滤。","manual.summary1.3":"编辑预览后，复制纯文本、复制 Markdown 或下载 .md 文件。","manual.summary2":"重新生成后可在当前窗口恢复上次编辑。关闭窗口前，请复制或下载需要保留的预览。","manual.excel":"选择 Excel 导出范围","manual.excel1.1.1":"入口","manual.excel1.1.2":"导出内容","manual.excel1.2.1":"工作","manual.excel1.2.2":"可选择当前年月、全部记录、筛选结果或自定义日期。当天仍在打卡时，按导出时刻计算工时。","manual.excel1.3.1":"项目","manual.excel1.3.2":"项目介绍、状态、日期、版本和关联工作记录。","manual.excel1.4.1":"工时","manual.excel1.4.2":"打卡明细、周汇总、月汇总，或包含三张表的工作簿。","manual.excel2.1":"使用筛选后默认导出筛选结果。请等待搜索完成，结果为空时改选其他范围。","manual.excel2.2":"表头和文件名使用发起导出时的语言。正文中的链接附带地址，内嵌表格转为行列文字，局部底色仅在网页和打印时保留。","manual.data":"数据与备份","manual.data1":"在线演示仅使用临时示例数据。以下保存和恢复操作适用于下载到电脑的本地版。","manual.save":"判断是否保存成功","manual.save1.1.1":"右上角状态","manual.save1.1.2":"接下来怎么做","manual.save1.2.1":"已保存","manual.save1.2.2":"已写入连接的数据文件夹，可以关闭页面。","manual.save1.3.1":"保存中","manual.save1.3.2":"等待写入完成，不要移动文件夹。","manual.save1.4.1":"草稿已保存 · 文件待保存","manual.save1.4.2":"浏览器保留了草稿，文件还未写入。等到显示「已保存」再关闭。","manual.save1.5.1":"保存失败或冲突","manual.save1.5.2":"先保留或导出草稿，再查看错误并处理权限或冲突。","manual.save1.6.1":"只读","manual.save1.6.2":"检查是否有其他窗口正在编辑，以及文件夹是否允许写入。","manual.backup":"选择合适的备份","manual.backup1.1.1":"需要解决的问题","manual.backup1.1.2":"使用哪种方式","manual.backup1.2.1":"找回误改的记录","manual.backup1.2.2":"「历史版本」保留同一数据目录中的历史记录，适合比较和恢复。","manual.backup1.3.1":"防止磁盘损坏或丢失","manual.backup1.3.2":"单独备份整个数据目录到其他磁盘，另存 DayMark.html。","manual.backup1.4.1":"新程序无法启动","manual.backup1.4.2":"在线更新前保留的上一版 HTML 只用于恢复程序。","manual.independent":"创建独立备份","manual.independent1.1":"确认页面显示「已保存」，点击右上角保存状态，选择「创建备份」。","manual.independent1.2":"在其他磁盘选择目标父文件夹。保持页面打开，等待自动创建子目录并逐文件核验。","manual.independent1.3":"需要复查时，展开「更多设置与维护」，选择「验证副本」，再选择备份中的数据目录。","manual.recover":"恢复误改的内容","manual.recover1.1":"打开「历史版本」，选择时间并点击「比较差异」。每天首次保存前，程序会保留一份历史版本。","manual.recover1.2":"核对日期、项目和正文。可恢复单条记录的内容与项目，或恢复当天全部记录和打卡。","manual.recover1.3":"涉及合并单元格时，部分选项可能不可用。恢复前程序会另存当前版本，完成后请核对内容和保存状态。","manual.connect":"连接已有数据","manual.connect1":"选择原有的完整工作文件夹。旧格式数据转换前会先备份并校验，原文件保留。旧版历史保留最近 3 个编辑日及本月之前最近一份。","manual.move":"换电脑或移动目录","manual.move1.1":"等待「已保存」，关闭旧页面。将 DayMark.html 和完整的 daymark-data 文件夹一起复制到新位置。已有数据目录以连接信息为准。","manual.move1.2":"在新位置打开程序，重新授权已有的完整文件夹，核对记录、项目和工时后再继续。","manual.move2":"目录副本不含浏览器中尚未写入文件的草稿。请勿只复制单个月份、修改内部文件名或手动编辑 JSON。","manual.updates":"版本更新","manual.updates1":"在线演示跟随网站更新。以下步骤适用于下载到电脑的正式版。","manual.updates2":"当前是开发副本。为避免覆盖源码，请下载正式版使用在线更新。","manual.updateCheck":"检查新版本","manual.updateCheck1":"在本地正式版点击左上角 DayMark →「版本更新」。可手动检查，也可开启每日检查。默认关闭自动检查，忽略某一版本后仍可手动查看。","manual.install":"在线更新","manual.install1.1":"确认「已保存」，关闭其他编辑窗口。查看更新说明，点击「立即更新」。","manual.install1.2":"如浏览器询问，选择包含 DayMark.html 的文件夹并允许写入。","manual.install1.3":"等待程序自动下载、校验、备份旧程序并替换文件。完成后点击「重新加载」，核对记录。","manual.install2":"自动备份只保留上一版程序，工作数据留在原目录。需要备份工作数据时，请单独创建备份。","manual.manual":"手动更新","manual.manual1":"旧版首次升级、浏览器无法写入或更新需要迁移数据时，请先阅读发布说明。","manual.manual2.1":"保存并关闭页面，备份整个工作文件夹。","manual.manual2.2":"从 GitHub 正式发布页下载 DayMark.html，只替换原程序，保留完整数据目录。","manual.manual2.3":"重新打开并授权，检查已有记录。避免新旧版本同时编辑。","manual.manual3":"打开 GitHub 发布页 ↗","manual.rollback":"新版无法启动","manual.rollback1":"关闭页面。确认旧程序兼容当前数据后，将程序目录中的 .daymark-updates/previous.html 复制回原位置，命名为 DayMark.html。","manual.keys":"快捷键","manual.grid":"未进入编辑时","manual.grid1.1.1":"快捷键","manual.grid1.1.2":"操作","manual.grid1.2.1":"/","manual.grid1.2.2":"聚焦搜索框。","manual.grid1.3.1":"T","manual.grid1.3.2":"回到今天。","manual.grid1.4.1":"Enter","manual.grid1.4.2":"编辑选中的单元格。","manual.grid1.5.1":"Delete","manual.grid1.5.2":"清空选中内容。","manual.grid1.6.1":"Esc","manual.grid1.6.2":"取消选择，或关闭当前弹窗。","manual.grid1.7.1":"Ctrl+Z","manual.grid1.7.2":"撤销。","manual.grid1.8.1":"Ctrl+Y","manual.grid1.8.2":"重做。","manual.grid1.9.1":"Ctrl+C","manual.grid1.9.2":"复制选中的内容。","manual.grid1.10.1":"Ctrl+V","manual.grid1.10.2":"从选中位置粘贴。","manual.editing":"编辑工作内容时","manual.editing1.1.1":"快捷键","manual.editing1.1.2":"操作","manual.editing1.2.1":"Ctrl+B","manual.editing1.2.2":"加粗选中文字。","manual.editing1.3.1":"Enter","manual.editing1.3.2":"继续列表。空白列表项再次回车可退出列表。","manual.editing1.4.1":"Shift+Enter","manual.editing1.4.2":"在当前列表项内换行。","manual.editing1.5.1":"Ctrl+Enter","manual.editing1.5.2":"完成编辑并保留修改。","manual.editing1.6.1":"Esc","manual.editing1.6.2":"放弃本次修改，恢复编辑前的内容。","manual.editing1.7.1":"Tab","manual.editing1.7.2":"在内嵌表格中移至下一格，末格新增一行。","manual.heat":"年度热力图获得焦点时","manual.heat1":"按 ↑ 或 ↓ 切换日期，← 或 → 切换周。按 Enter 打开对应记录。","manual.faq":"常见问题","manual.q1":"重新打开后找不到记录怎么办？","manual.a1":"点击保存状态，检查是否连接了原来的数据目录。移动程序后可能需要重新选择原工作文件夹，请勿另建空目录。","manual.q2":"为什么需要重新授权？","manual.a2":"浏览器可能没有保留目录权限。请在原浏览器中重新选择原文件夹，并允许读写。","manual.q3":"为什么草稿已保存，文件还没保存？","manual.a3":"草稿只保存在浏览器内。先等待写入，长时间未完成时点击状态查看权限、冲突或保存错误。","manual.q4":"为什么只能查看？","manual.a4":"检查其他窗口是否正在编辑同一目录。先保存并关闭其他编辑窗口，再按提示重新连接。","manual.q5":"为什么没有自动上班打卡？","manual.a5":"核对当天是否为工作日、是否启用自动上班，以及打开页面的时间是否在设置范围内。遗漏时可补卡。","manual.q6":"为什么工时比上下班间隔短？","manual.a6":"系统会扣除与午休重叠的时间。在工时设置里核对午休起止时间。","manual.q7":"为什么实际工作天数与打卡天数不同？","manual.a7":"有工作内容但没有有效打卡的日期也可能计入实际工作天数。","manual.q8":"为什么不能从参与天数算出项目工时？","manual.a8":"打卡按整天记录，同一天可能参与多个项目。项目天数没有记录各项目的时间分配。","manual.q9":"误删后如何恢复？","manual.a9":"刚刚误操作可先撤销。否则打开历史版本，比较差异后选择恢复范围。","manual.q10":"换电脑需要复制什么？","manual.a10":"保存并关闭后，复制 DayMark.html 和整个数据目录。只复制程序不会带走工作记录。","manual.q11":"更新会覆盖工作记录吗？","manual.a11":"在线更新只替换程序文件。遇到需要迁移数据的版本时，请先独立备份，再按发布说明操作。","manual.q12":"没有网络可以使用吗？","manual.a12":"本地版可离线记录。获取缺少的节假日安排、检查或下载新版需要联网。","manual.q13":"工作记录会上传到服务器吗？","manual.a13":"本地版将正式数据保存在选定文件夹。检查更新和获取节假日不会发送工作记录，网络服务仍会收到 IP 等常规请求信息。","manual.q14":"可以用 AI 整理日报吗？","manual.a14":"可以。先指定日期、项目和允许读取的材料，核对拟稿后再粘贴或确认提交。外部 AI 可能把资料发送到云端。提交请求后，仍需在页面核对内容和保存状态。","manual.workflow":"查看 AI 日报流程 ↗","manual.locations":"工作文件夹里有什么","manual.folder":"工作文件夹","manual.program":"程序文件","manual.store":"工作记录、项目、工时与历史版本","manual.previous":"首次在线更新后保留的上一版程序","manual.replace":"直接打字会替换选中的内容。要在原文上修改，请先双击或按 Enter。","manual.saveRisk":"有未保存的内容时，请勿强制刷新或清理浏览器数据，以免丢失草稿。"},"en":{"manual.contents":"Contents","manual.query":"Search help","manual.prev":"Previous result","manual.next":"Next result","manual.tip":"Tip","manual.warning":"Important","manual.none":"No matches","manual.read":"See","manual.clear":"Clear search","manual.start":"Getting started","manual.setup":"Set up your working folder","manual.setup1.1":"Create a dedicated folder on your computer and put DayMark.html inside.","manual.setup1.2":"Open the file in desktop Chrome or Edge and click Select folder.","manual.setup1.3":"Choose the folder containing DayMark.html and allow read and write access. DayMark creates the daymark-data folder.","manual.setup1.4":"Confirm the start date. In Hours settings, adjust clock times and lunch to your schedule.","manual.try":"Explore the demo","manual.try1":"These projects, hours and entries are fictional. Try editing, searching and switching views without connecting a folder.","manual.try2":"Reloading or resetting the demo clears your changes. Keep real work out of the demo.","manual.first":"Write your first entry","manual.first1.1":"Select Work to return to today. Double-click the work description and write what you did and the result.","manual.first1.2":"Double-click Project in the same row and choose or enter a project name.","manual.first1.3":"Click outside the cell to finish editing.","manual.first2":"Before closing, check for Saved in the upper right. If you see a draft message, wait for the file to finish saving.","manual.first3":"Switching languages also switches the sample projects and entries. In the local app it changes only the interface.","manual.layout":"Find your way around","manual.layout1.1.1":"Task","manual.layout1.1.2":"Where to go","manual.layout1.2.1":"Return to today","manual.layout1.2.2":"Select Work or press T outside the editor.","manual.layout1.3.1":"Find a date","manual.layout1.3.2":"Use Go to date or choose a year and month in the archive.","manual.layout1.4.1":"Resize the sidebar","manual.layout1.4.2":"Drag its right edge. Double-click the divider or focus it and press Home to reset.","manual.layout1.5.1":"Theme or language","manual.layout1.5.2":"Close the dialog, then use the theme or language button at the bottom of the sidebar.","manual.layout1.6.1":"Small screens","manual.layout1.6.2":"Use the top navigation. More tools contains help, history and theme controls.","manual.work":"Work entries","manual.dates":"Dates and multiple projects","manual.dates1.1":"Add date accepts a day or up to 62 days at once. A date with existing content gets another entry.","manual.dates1.2":"Right-click a work or project cell and choose Add record on same day. Use a separate row for each project.","manual.dates1.3":"Reuse the previous project from the context menu. A project name alone does not count as a day worked.","manual.dates2":"Deleting a date removes all entries and the date label for that day. Clock entries remain. To change one cell, double-click it.","manual.compose":"Editing and formatting","manual.compose1":"Expand the editor for long entries. Type the characters below at the start of a line, then press Space.","manual.compose2.1.1":"Type at line start","manual.compose2.1.2":"Then press Space","manual.compose2.2.1":"1.","manual.compose2.2.2":"Numbered list for individual results.","manual.compose2.3.1":"-","manual.compose2.3.2":"Bullet list for related items.","manual.compose2.4.1":"[ ]","manual.compose2.4.2":"A task you can check off.","manual.compose2.5.1":"###","manual.compose2.5.2":"A subheading.","manual.compose3":"Select text to bold, highlight, link, strike through or format as code. Use Insert for a table. Tab in the last cell adds a row.","manual.template":"Create and reuse a template","manual.template1.1":"In a work entry, choose Insert and open the templates menu.","manual.template1.2":"Choose a preset or create a template. [[date]] and [[project]] use the current entry’s date and project.","manual.template1.3":"Add fields such as [[Result]]. Fill them in and insert the template. Unfilled fields stay blank.","manual.template2":"Templates appear after the current paragraph. You can undo the insertion.","manual.merge":"Select, copy and merge","manual.merge1.1":"Drag or Shift-click to extend a selection. You can continue across months.","manual.merge1.2":"Paste two-column selections starting in Work description. Pasting inside the editor preserves supported formatting.","manual.merge1.3":"Select consecutive cells in one column and right-click to merge. Work and project cells merge independently.","manual.merge1.4":"To split a group, select the rows to separate. Other adjacent rows stay merged. Manual project splits are preserved.","manual.projects":"Projects","manual.create":"Set up a project","manual.create1.1":"Open Projects, choose New project and enter a name.","manual.create1.2":"Add a description and choose a status. Use Project settings to adjust the group and color.","manual.create1.3":"Assign the project to a work entry. Return to its details to see the linked work.","manual.manage":"Manage the project list","manual.manage1.1.1":"Action","manual.manage1.1.2":"How to do it","manual.manage1.2.1":"Group projects","manual.manage1.2.2":"Use Manage project groups to create or rename a group. Assign it in Project settings.","manual.manage1.3.1":"Filter by status","manual.manage1.3.2":"Filter by active, completed or paused projects. Clear filters if a project is missing.","manual.manage1.4.1":"Resize the list","manual.manage1.4.2":"Drag its right edge. Double-click the divider to reset.","manual.manage1.5.1":"Rename or merge","manual.manage1.5.2":"Double-click the title to rename. Check the destination and linked entries before merging.","manual.manage1.6.1":"Delete a project","manual.manage1.6.2":"Only projects without linked entries can be deleted from the bottom of the details view.","manual.versions":"Record milestones","manual.versions1":"In Versions, choose Add version, enter a version number or title and describe the results. Use History to recover edits to your data.","manual.hours":"Time tracking","manual.clock":"Clock in and correct entries","manual.clock1.1.1":"Action","manual.clock1.1.2":"How to do it","manual.clock1.2.1":"Clock in","manual.clock1.2.2":"Use the sidebar or Hours. Clock-in is recorded once per day.","manual.clock1.3.1":"Clock out","manual.clock1.3.2":"Click at the end of the day. Click again to update the time to now.","manual.clock1.4.1":"Edit an entry","manual.clock1.4.2":"Click the time below a work date or double-click a daily row in Hours.","manual.clock1.5.1":"Add a missed entry","manual.clock1.5.2":"Select Add / complete entry, review the date and times, then save.","manual.rules":"Defaults and examples","manual.rules1":"Change these defaults in Hours settings.","manual.rules2.1.1":"Setting","manual.rules2.1.2":"Default","manual.rules2.2.1":"Auto clock-in","manual.rules2.2.2":"Open the app on a workday between 09:00 and 10:15.","manual.rules2.3.1":"Auto clock-out","manual.rules2.3.2":"Leaving the page can update clock-out. Manual corrections are kept.","manual.rules2.4.1":"Lunch","manual.rules2.4.2":"12:00–14:00. Only time overlapping the working period is deducted.","manual.rules2.5.1":"Standard day","manual.rules2.5.2":"8 hours.","manual.rules3":"Hours worked = time between punches − overlapping lunch time","manual.rules4.1.1":"Time span","manual.rules4.1.2":"Lunch","manual.rules4.1.3":"Hours worked","manual.rules4.2.1":"09:00–19:00","manual.rules4.2.2":"2 h","manual.rules4.2.3":"8 h","manual.rules4.3.1":"10:00–20:30","manual.rules4.3.2":"2 h","manual.rules4.3.3":"8.5 h","manual.rules4.4.1":"14:00–18:00","manual.rules4.4.2":"0 h","manual.rules4.4.3":"4 h","manual.days":"Days off, holidays and overtime","manual.days1.1":"Weekends and holidays are shaded. Make-up days count as workdays. A missing holiday schedule is fetched online, falling back to weekends if unavailable.","manual.days1.2":"Right-click to mark a workday, rest day, holiday, leave, vacation or overtime. Check for existing text before replacing it.","manual.days1.3":"Without a manual label, separate work on a weekend or holiday marks it as overtime. Text merged across workdays does not.","manual.drill":"Review past hours","manual.drill1":"Use the arrows in the week and month panels to browse other periods. Select a weekly or monthly summary row to see its daily entries.","manual.stats":"Annual statistics","manual.year":"Review a year","manual.year1.1":"Open Stats and choose a year to view the activity calendar, monthly hours and overtime trends.","manual.year1.2":"Select a date in the calendar or a monthly bar to return to the corresponding entries.","manual.year1.3":"Choose Annual summary to prepare a review. Check the text before exporting.","manual.counts":"How totals are calculated","manual.counts1.1.1":"Metric","manual.counts1.1.2":"What counts","manual.counts1.2.1":"Days worked","manual.counts1.2.2":"Each date with work or valid hours counts once. Project names alone, blank dates, future plans and explicit rest, leave or vacation days are excluded.","manual.counts1.3.1":"Days per project","manual.counts1.3.2":"One day per project and date, even with multiple entries. Different projects can count the same date.","manual.counts1.4.1":"Total hours","manual.counts1.4.2":"Added once per date, without allocation to projects.","manual.counts1.5.1":"Year over year","manual.counts1.5.2":"This year through today is compared with the same period last year. The difference requires coverage from the start of last year.","manual.counts2":"Eight hours on two projects in one day gives each project one day. Overall totals remain one day and eight hours.","manual.search":"Search and tasks","manual.filter":"Find entries","manual.filter1.1":"Enter space-separated words in Work. Results cover all records, grouped by month. You can also filter by project.","manual.filter1.2":"Use the filter icon beside the search field for Advanced search. Combine dates, projects, day types and missing fields.","manual.filter1.3":"All included terms must match. Any excluded term hides an entry. Saved filters keep the dates you entered.","manual.tasks":"Manage tasks across days","manual.tasks1.1":"Insert a checkbox in a work entry and describe the task.","manual.tasks1.2":"In Advanced search, filter for open or completed tasks.","manual.tasks1.3":"Choose a task and decide what to do with it.","manual.tasks2.1.1":"Action","manual.tasks2.1.2":"Effect on the original","manual.tasks2.2.1":"Complete or reopen","manual.tasks2.2.2":"Changes the original checkbox. A merged task appears once and updates across the merged dates.","manual.tasks2.3.1":"Bring to today","manual.tasks2.3.2":"Copies the task to today and keeps the original.","manual.gaps":"Review missing information","manual.gaps1":"Click the missing-entry reminder in Work or open Review in Advanced search. Select an item to locate it or complete a missing clock entry. Restore dismissed reminders from the ignored list.","manual.export":"Reports and export","manual.summary":"Create a work summary","manual.summary1.1":"In Work, open Work summary. Choose this week, last week, the last two weeks, this month or a custom range.","manual.summary1.2":"Group by project or date and optionally include a task list. Rest and leave labels are filtered out.","manual.summary1.3":"Edit the preview, then copy plain text, copy Markdown or download an .md file.","manual.summary2":"After regenerating you can restore the last edit in this dialog. Copy or download the preview before closing it.","manual.excel":"Choose what to export to Excel","manual.excel1.1.1":"View","manual.excel1.1.2":"Contents","manual.excel1.2.1":"Work","manual.excel1.2.2":"Current month or year, all entries, filtered results or a custom range. An active shift uses the export time.","manual.excel1.3.1":"Projects","manual.excel1.3.2":"Description, status, dates, versions and linked entries.","manual.excel1.4.1":"Hours","manual.excel1.4.2":"Daily entries, weekly or monthly summaries, or all three sheets in one workbook.","manual.excel2.1":"Filters set the default export scope. Wait for the search to finish. If it has no matches, choose another range.","manual.excel2.2":"Headers and filenames use the language active when export starts. Links include addresses and embedded tables become text. Inline highlighting stays on screen and in print.","manual.data":"Data and backups","manual.data1":"The online demo uses temporary sample data. The following instructions apply to the local app.","manual.save":"Check save status","manual.save1.1.1":"Status","manual.save1.1.2":"What to do","manual.save1.2.1":"Saved","manual.save1.2.2":"Changes are in the connected folder. You can close the page.","manual.save1.3.1":"Saving","manual.save1.3.2":"Wait for the write to finish before moving files.","manual.save1.4.1":"Draft saved, file pending","manual.save1.4.2":"The browser has a draft. Wait for Saved before closing.","manual.save1.5.1":"Save error or conflict","manual.save1.5.2":"Keep or export the draft, then check the error and resolve access or conflicts.","manual.save1.6.1":"Read only","manual.save1.6.2":"Check for another editing window and confirm folder permissions.","manual.backup":"Choose a backup","manual.backup1.1.1":"Goal","manual.backup1.1.2":"What to use","manual.backup1.2.1":"Undo an unwanted change","manual.backup1.2.2":"History lets you compare and restore earlier entries in the same data folder.","manual.backup1.3.1":"Protect against drive loss","manual.backup1.3.2":"Keep an independent backup of the entire data folder on another drive. Save DayMark.html separately.","manual.backup1.4.1":"App fails after updating","manual.backup1.4.2":"The previous HTML saved during installation restores only the program.","manual.independent":"Independent backup","manual.independent1.1":"Wait for Saved. Open the save status and choose Create backup.","manual.independent1.2":"Choose a parent folder on another drive. Keep the app open while it creates a subfolder and verifies the files.","manual.independent1.3":"To check again, expand maintenance options, choose Verify copy and select the data folder inside the backup.","manual.recover":"Recover an earlier entry","manual.recover1.1":"Open History, choose a snapshot and compare changes. DayMark takes a snapshot before the first save of each day.","manual.recover1.2":"Check the date, project and text. Restore one entry and its project, or all entries and clock times for the day.","manual.recover1.3":"Merged cells may restrict partial restores. DayMark saves a snapshot before restoring. Check the results and save status afterward.","manual.connect":"Connect existing data","manual.connect1":"Choose your original complete working folder. Older data is backed up and checked before conversion. Original files remain. Legacy history keeps the last three editing days and the latest snapshot before this month.","manual.move":"Move to another computer","manual.move1.1":"Wait for Saved and close the old page. Copy DayMark.html and the entire daymark-data folder together. Check connection details for the actual folder name.","manual.move1.2":"Open the app in the new location. Reconnect the existing complete data folder and check entries, projects and hours.","manual.move2":"Folder copies do not include browser input that has yet to reach disk. Keep all months together and leave internal filenames and JSON files unchanged.","manual.updates":"App updates","manual.updates1":"The online demo updates with the website. These steps apply to the downloaded release.","manual.updates2":"This development copy uses manual downloads to protect the source. Get an official release to install updates in the app.","manual.updateCheck":"Check for updates","manual.updateCheck1":"In an official release, click DayMark → Updates. Check now or enable daily checks. Automatic checks are off by default. You can still check manually after skipping a version.","manual.install":"Install an update","manual.install1.1":"Wait for Saved, close other editing windows, review the release notes and choose Update now.","manual.install1.2":"If prompted, choose the folder containing DayMark.html and allow write access.","manual.install1.3":"Wait while DayMark downloads and checks the file, backs up the app and replaces it. Click Reload and check your entries.","manual.install2":"The automatic backup keeps just the previous program. Your records stay where they are. Create a separate backup for your data.","manual.manual":"Update manually","manual.manual1":"For older versions, blocked writes or releases requiring data migration, read the release notes first.","manual.manual2.1":"Save, close the page and back up the entire working folder.","manual.manual2.2":"Download DayMark.html from GitHub Releases and replace only the app. Keep the entire data folder.","manual.manual2.3":"Reopen the app, grant access and check your entries. Avoid editing with both versions at once.","manual.manual3":"Open GitHub Releases ↗","manual.rollback":"If the new app will not start","manual.rollback1":"Close the page. Check that the old app supports your data. Copy .daymark-updates/previous.html into the app folder as DayMark.html.","manual.keys":"Shortcuts","manual.grid":"Outside the editor","manual.grid1.1.1":"Shortcut","manual.grid1.1.2":"Action","manual.grid1.2.1":"/","manual.grid1.2.2":"Focus search.","manual.grid1.3.1":"T","manual.grid1.3.2":"Go to today.","manual.grid1.4.1":"Enter","manual.grid1.4.2":"Edit the selected cell.","manual.grid1.5.1":"Delete","manual.grid1.5.2":"Clear selected contents.","manual.grid1.6.1":"Esc","manual.grid1.6.2":"Clear the selection or close the dialog.","manual.grid1.7.1":"Ctrl+Z","manual.grid1.7.2":"Undo.","manual.grid1.8.1":"Ctrl+Y","manual.grid1.8.2":"Redo.","manual.grid1.9.1":"Ctrl+C","manual.grid1.9.2":"Copy the selection.","manual.grid1.10.1":"Ctrl+V","manual.grid1.10.2":"Paste from the selected cell.","manual.editing":"While editing an entry","manual.editing1.1.1":"Shortcut","manual.editing1.1.2":"Action","manual.editing1.2.1":"Ctrl+B","manual.editing1.2.2":"Bold selected text.","manual.editing1.3.1":"Enter","manual.editing1.3.2":"Continue a list. Press Enter on an empty item to leave it.","manual.editing1.4.1":"Shift+Enter","manual.editing1.4.2":"Insert a line break in a list item.","manual.editing1.5.1":"Ctrl+Enter","manual.editing1.5.2":"Finish editing and keep changes.","manual.editing1.6.1":"Esc","manual.editing1.6.2":"Discard changes to the current edit.","manual.editing1.7.1":"Tab","manual.editing1.7.2":"Move to the next table cell or add a row in the last cell.","manual.heat":"With focus on the activity calendar","manual.heat1":"Use ↑ or ↓ to change days and ← or → to change weeks. Press Enter to open the selected day.","manual.faq":"FAQ","manual.q1":"Where are my entries after reopening?","manual.a1":"Open save status and check the connected folder. If you moved the app, reconnect the original working folder instead of creating an empty one.","manual.q2":"Why do I need to grant access again?","manual.a2":"The browser may not retain folder permission. Use the original browser, select the same folder and allow read and write access.","manual.q3":"Why is my draft saved but my file pending?","manual.a3":"A draft lives in the browser. Wait for the file write. If it stalls, check the save status for access issues, conflicts or errors.","manual.q4":"Why is this window read only?","manual.a4":"Check for another window editing the same folder. Save and close that window, then follow the reconnection prompt.","manual.q5":"Why was clock-in skipped?","manual.a5":"Check the day type, automatic clock-in setting and opening time. Add a missed entry if needed.","manual.q6":"Why are my hours shorter than my shift?","manual.a6":"Time overlapping lunch is deducted. Check the lunch interval in Hours settings.","manual.q7":"Why do workdays and clocked days differ?","manual.a7":"A date with work content can count even without valid punches.","manual.q8":"Why can’t I calculate project hours from days?","manual.a8":"Hours are recorded by day. Several projects can share one date without tracking how the time was divided.","manual.q9":"How do I restore a deleted entry?","manual.a9":"Try Undo first. Otherwise compare changes in History and choose what to restore.","manual.q10":"What do I copy to another computer?","manual.a10":"Save and close, then copy DayMark.html and the entire data folder. The app file alone contains no work entries.","manual.q11":"Will an update overwrite my records?","manual.a11":"Online updates replace the program file only. Back up data separately before following any migration instructions.","manual.q12":"Can I work offline?","manual.a12":"Local recording works offline. Fetching missing holidays and checking or downloading updates require a connection.","manual.q13":"Are my entries uploaded?","manual.a13":"The local app stores records in your folder. Update and holiday requests omit work entries. Network services still receive standard request information such as your IP address.","manual.q14":"Can AI help write a daily report?","manual.a14":"Yes. Specify the dates, projects and allowed sources. Review the draft before pasting or approving it. External AI tools may send material to the cloud. After submission, verify the text and save status.","manual.workflow":"Read the AI workflow ↗","manual.locations":"Inside your working folder","manual.folder":"Working folder","manual.program":"The app","manual.store":"Entries, projects, hours and history","manual.previous":"Previous app after an in-app update","manual.replace":"Typing replaces the selected contents. To edit existing text, double-click or press Enter first.","manual.saveRisk":"Avoid reloading or clearing browser data while changes are pending. You could lose the draft."}});
@@ -3578,8 +3589,27 @@ class Store{
  }
  months(){return Object.keys(this.index.months).sort();}
  closure(months){const set=new Set(months);let again=true;while(again){again=false;for(const g of this.index.cross)if(g.months.some(m=>set.has(m)))for(const m of g.months)if(!set.has(m)){set.add(m);again=true;}}return [...set].sort();}
- async month(month){if(!C.validMonth(month))throw fail(storageText('storage.invalidMonth',"月份无效"));const ref=this.index.months[month]?.file;if(!ref)return {version:FORMAT,datasetId:this.manifest.datasetId,month,records:[],merges:[],hours:{}};const key=ref.path;if(this.cache.has(key)){const x=this.cache.get(key);this.cache.delete(key);this.cache.set(key,x);return copy(x);}const x=await get(this.dir,ref);this.reads++;if(x.version!==FORMAT||x.datasetId!==this.manifest.datasetId||x.month!==month||!Array.isArray(x.records)||x.records.some(r=>!r.date.startsWith(month+'-')))throw fail(storageText('storage.monthFileIdentityOrDateDiffers',"月文件身份或日期不一致：")+month);C.validate({...this.manifest.metadata,records:x.records,merges:x.merges});this.hooks.parseHours(json({version:1,settings:this.config.settings,records:x.hours}));this.cache.set(key,x);while(this.cache.size>3)this.cache.delete(this.cache.keys().next().value);return copy(x);}
- async load(months,{signal,progress}={}){const needed=this.closure(months),parts=[];for(let i=0;i<needed.length;i++){if(signal?.aborted)throw new DOMException(storageText('storage.cancelled',"已取消"),'AbortError');parts.push(await this.month(needed[i]));progress?.(i+1,needed.length);}
+ async month(month,{cache=true}={}){
+  if(!C.validMonth(month))throw fail(storageText('storage.invalidMonth',"月份无效"));
+  const ref=this.index.months[month]?.file;
+  if(!ref)return {version:FORMAT,datasetId:this.manifest.datasetId,month,records:[],merges:[],hours:{}};
+  const key=ref.path;
+  if(this.cache.has(key)){const x=this.cache.get(key);this.cache.delete(key);this.cache.set(key,x);return copy(x);}
+  const x=await get(this.dir,ref);this.reads++;
+  if(x.version!==FORMAT||x.datasetId!==this.manifest.datasetId||x.month!==month||!Array.isArray(x.records)||x.records.some(r=>!r.date.startsWith(month+'-')))throw fail(storageText('storage.monthFileIdentityOrDateDiffers',"月文件身份或日期不一致：")+month);
+  C.validate({...this.manifest.metadata,records:x.records,merges:x.merges});
+  this.hooks.parseHours(json({version:1,settings:this.config.settings,records:x.hours}));
+  // Streaming readers own fresh bodies outright. Do not retain a second copy in the LRU.
+  if(!cache)return x;
+  this.cache.set(key,x);while(this.cache.size>3)this.cache.delete(this.cache.keys().next().value);
+  return copy(x);
+ }
+ async load(months,{signal,progress,cache=true}={}){
+  const needed=this.closure(months),parts=[];
+  for(let i=0;i<needed.length;i++){
+   if(signal?.aborted)throw new DOMException(storageText('storage.cancelled',"已取消"),'AbortError');
+   parts.push(await this.month(needed[i],{cache}));progress?.(i+1,needed.length);
+  }
   const set=new Set(needed),data={...copy(this.manifest.metadata),records:parts.flatMap(p=>p.records),merges:[...parts.flatMap(p=>p.merges),...this.index.cross.filter(g=>g.months.every(m=>set.has(m))).map(({months,...g})=>g)]};
   const hours=this.hooks.parseHours(json({version:1,settings:this.config.settings,records:Object.assign({},...parts.map(p=>p.hours))}));return {data:C.validate(data),hours,calendar:copy(this.config.calendar),catalog:copy(this.config.catalog),loaded:needed};
  }
@@ -3666,16 +3696,24 @@ class Store{
   if(json(directories.sort())!==json(latestDirectories.sort())||json(latest.sort((a,b)=>a.path.localeCompare(b.path)))!==json(files.map(({path,sha256})=>({path,sha256})).sort((a,b)=>a.path.localeCompare(b.path))))throw fail(storageText('storage.inventoryChanged',"迁移清单在读取期间发生变化"),'CONFLICT');
   return {version:1,datasetId:this.manifest.datasetId,revision:this.manifest.revision,sourceLayout:this.layout.id,targetLayout:destination.id,headSha256:await digest(this.text),directories:directories.map(path=>({path,targetPath:mapPath(path+'/').slice(0,-1)})),files:files.map(file=>({...file,targetPath:mapPath(file.path)})),canCommit:false,blockers:['PAGE_WRITE_AUTHORITY','OLD_TAB_AND_EXTERNAL_WRITER_FENCE','ATOMIC_ROOT_BINDING_CUTOVER','REHASH_INDEX_AND_HISTORY_REFERENCES']};
  }
- async readSnapshot(version,{current=false}={}){
+ async openSnapshot(version,{current=false}={}){
+  const head=this.text;
   await this.assertHead();
-  const v=current?{manifest:this.manifest}:(await this.history()).find(s=>s.name===version.name);
+  const v=current?{manifest:copy(this.manifest)}:(await this.history()).find(s=>s.name===version.name);
   if(!v||json(v.manifest)!==json(version.manifest))throw fail(storageText('storage.invalidSnapshot',"历史快照无效"));
   const s=validateRoot(v.manifest);
   const index=validateIndex(await get(this.dir,s.index),s.datasetId),config=await get(this.dir,s.config);
   this.hooks.validateConfig(config);
   if(!s.months||Object.keys(s.months).length!==Object.keys(index.months).length||Object.entries(index.months).some(([m,item])=>json(s.months[m])!==json(item.file)))throw fail(storageText('storage.monthInventoryDiffers',"清单月份目录不一致"));
-  const reader=new Store(this.dir,s,index,config,json(s),this.hooks,this.layout);
-  const result=await reader.load(reader.months());await this.assertHead();return result;
+  // A malformed digest must never qualify two unread months as identical.
+  for(const ref of Object.values(s.months))if(typeof ref.sha256!=='string'||!/^[a-f0-9]{64}$/.test(ref.sha256))throw fail(storageText('storage.invalidVersionReference',"版本引用无效"));
+  // Pin the active head even when reading a historical manifest.
+  const reader=new SnapshotReader(this.dir,s,index,config,head,this.hooks,this.layout);
+  await reader.assertHead();return reader;
+ }
+ async readSnapshot(version,options){
+  const reader=await this.openSnapshot(version,options);
+  const result=await reader.load(reader.months());await reader.assertHead();return result;
  }
  async restore(version){validateRoot(version.manifest);if(version.manifest.datasetId!==this.manifest.datasetId)throw fail(storageText('storage.theHistoricalVersionBelongsToAnotherDataset',"历史版本属于另一份数据"));const candidate=version.manifest,index=validateIndex(await get(this.dir,candidate.index),candidate.datasetId),config=await get(this.dir,candidate.config);this.hooks.validateConfig(config);const check=new Store(this.dir,candidate,index,config,json(candidate),this.hooks,this.layout);for(const m of check.months())await check.load([m]);const next={...candidate,revision:this.manifest.revision+1,updatedAt:new Date().toISOString()};next.metadata={...next.metadata,revision:next.revision,commitId:C.uid(),updatedAt:next.updatedAt};const ledger=mergeUpdateLedgers([this.manifest,candidate,...(await this.history()).map(v=>v.manifest)]);if(Object.keys(ledger).length)next.metadata.externalUpdates=ledger;const text=json(next);await writeAtomic(await fileAt(this.dir,this.layout.manifest),text,this.text,async()=>{await this.assertHead();await this.snapshot('restore');await this.assertHead();});this.manifest=next;this.index=index;this.config=config;this.text=text;this.cache.clear();}
  static async migrate(dir,bundle,hooks,{progress,beforeCommit,layout:layoutId='legacy'}={}){
@@ -3691,6 +3729,12 @@ class Store{
   // Original legacy files remain untouched. Only this final pointer activates v2.
   const text=json(manifest);await candidate.snapshot('migration');if(beforeCommit)await beforeCommit();if(await Store.exists(dir))throw fail(storageText('storage.headAppeared',"迁移期间出现另一份系统清单"),'CONFLICT');await writeAtomic(await fileAt(dir,layout.manifest,true),text,'',async()=>{const detected=await detectLayout(dir);if(detected?.id!==layout.id)throw fail(storageText('storage.layoutChanged',"存储布局发生变化"),'CONFLICT');for(const ref of [manifest.config,manifest.index,...Object.values(manifest.months)])await get(dir,ref);if(beforeCommit)await beforeCommit();if((await detectLayout(dir))?.id!==layout.id||await readText(dir,layout.manifest)!=='')throw fail(storageText('storage.layoutChanged','存储布局发生变化'),'CONFLICT');});candidate.text=text;return candidate;
  }
+}
+class SnapshotReader extends Store{
+ async save(){throw new TypeError('Read-only snapshot');}
+ async snapshot(){throw new TypeError('Read-only snapshot');}
+ async restore(){throw new TypeError('Read-only snapshot');}
+ async collectGarbage(){throw new TypeError('Read-only snapshot');}
 }
 const api={Store,FORMAT,CALC,SYSTEM,LAYOUTS,detectLayout,resolveRoot,t:storageText,h:storageHTML,digest,readText,json};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.WorklogMonthly=api;
@@ -3963,26 +4007,40 @@ function guard(){
  if(readProblem()){showStorageIssues();return false;}
  return true;
 }
-// Undo steps hold the records and the manual 节假日/补班日 marks, so every kind of "标记" can be undone.
-function undoEntry(){return {...(monthly?{loaded:[...monthlyLoaded]}:{}),data:C.clone(data),marks:JSON.stringify(calendar.marks),calendar:JSON.stringify(calendar),hours:JSON.stringify(hours),catalog:JSON.stringify(catalog)};}
-function pushUndo(){undoStack.push(undoEntry());if(undoStack.length>40)undoStack.shift();if(monthly)monthlyUndoBudget();redoStack=[];}
+let undoSequence=0;
+function undoEntry(bundle,sequence=++undoSequence){
+ const state=bundle||{data,hours,calendar,catalog,loaded:monthly?monthlyLoaded:null};
+ const raw=JSON.stringify(state.data),entry={data:bundle?state.data:JSON.parse(raw),calendar:JSON.stringify(state.calendar),hours:JSON.stringify(state.hours),catalog:JSON.stringify(state.catalog)};
+ if(state.loaded)entry.loaded=[...state.loaded];
+ // Estimate UTF-16 storage once, using the same serialization as the rollback copy.
+ entry._bytes=2*(raw.length+entry.calendar.length+entry.hours.length+entry.catalog.length+(entry.loaded?.length||0)*10);
+ entry._sequence=sequence;
+ return entry;
+}
+function pushUndo(entry=undoEntry()){
+ redoStack=[];undoStack.push(entry);
+ if(undoStack.length>40)undoStack.shift();
+ if(monthly)monthlyUndoBudget();
+}
 function changed({critical=false,render=true}={}){changeNumber++;dirty=true;autoEndOnlyDirty=false;clearTimeout(autoEndTimer);autoEndTimer=null;cache();scheduleSave();if(render)renderAll();}
 function mutate(fn,{undo=true,render=true,allowEarlierStart=false,autoGroup=true}={}){
  if(!guard())return false;
- const prev=C.clone(data),prevMarks=JSON.stringify(calendar.marks),prevHours=JSON.stringify(hours),prevCatalog=JSON.stringify(catalog),previousUndo=[...undoStack],previousRedo=[...redoStack];
+ const before=undoEntry(),prev=before.data,previousUndo=[...undoStack],previousRedo=redoStack;
  try{
-  if(undo)pushUndo();freezeHourRules();const previousHourRecords=C.clone(hours.records);fn();if(data.startDate<prev.startDate&&!allowEarlierStart)throw Error(L.t('shell.earlierStart'));freezeHourRules(previousHourRecords);
+  freezeHourRules();fn();if(data.startDate<prev.startDate&&!allowEarlierStart)throw Error(L.t('shell.earlierStart'));freezeHourRules(before.hours);
   {const was=new Map(prev.records.map(r=>[r.id,r.project])),seeds=data.records.filter(r=>r.project.trim()&&was.get(r.id)!==r.project).map(r=>r.id);if(autoGroup&&seeds.length)autoMergeProjects(seeds);}
   for(const r of data.records)if(r.workRich&&R&&!R.valid(r.workRich,r.work))delete r.workRich;
   C.validate(data);
-  const marksChanged=JSON.stringify(calendar.marks)!==prevMarks,hoursChanged=JSON.stringify(hours)!==prevHours,catalogChanged=JSON.stringify(catalog)!==prevCatalog;
-  if(marksChanged)saveCalendar();
+  const calendarChanged=JSON.stringify(calendar)!==before.calendar,hoursChanged=JSON.stringify(hours)!==before.hours,catalogChanged=JSON.stringify(catalog)!==before.catalog;
+  const dataChanged=C.content(data)!==C.content(prev);
+  if(undo&&(dataChanged||calendarChanged||hoursChanged||catalogChanged))pushUndo(before);
+  if(calendarChanged)saveCalendar();
   if(hoursChanged)saveHours();
   if(catalogChanged)saveProjects();
-  if(C.content(data)!==C.content(prev))changed({render});
-  else{if(!marksChanged&&!hoursChanged&&!catalogChanged){undoStack=previousUndo;redoStack=previousRedo;}if(render)renderAll();else updateStatus();}
+  if(dataChanged)changed({render});
+  else if(render)renderAll();else updateStatus();
   return true;
- }catch(e){data=prev;calendar.marks=JSON.parse(prevMarks);hours=JSON.parse(prevHours);catalog=JSON.parse(prevCatalog);undoStack=previousUndo;redoStack=previousRedo;notify(e.message);return false;}
+ }catch(e){data=prev;calendar=JSON.parse(before.calendar);rebuildHolidays();hours=JSON.parse(before.hours);catalog=JSON.parse(before.catalog);undoStack=previousUndo;redoStack=previousRedo;notify(e.message);return false;}
 }
 function scheduleSave(){clearTimeout(saveTimer);if(dir&&!storageError()&&!readOnly&&!needsPermission&&!storageLoading)saveTimer=setTimeout(flush,850);}
 // Write-ahead bundle: a durable plan precedes business writes. Incomplete plans
@@ -4584,7 +4642,14 @@ function fmtH(n){return (Math.round(Number(n)*10)/10).toFixed(1);}
 function addH(a,b){return (Math.round(Number(a)*3600)+Math.round(Number(b)*3600))/3600;}
 function hourRule(settings=hours.settings){return {standardHours:Number(settings.standardHours),lunchStart:settings.lunchStart,lunchEnd:settings.lunchEnd};}
 function recordRule(date){return hours.records[date]?.rule||hourRule();}
-function freezeHourRules(previous={}){for(const [date,rec] of Object.entries(hours.records))if(!rec.rule)rec.rule=C.clone(previous[date]?.rule||hourRule());}
+function freezeHourRules(snapshot){
+ let previous;
+ for(const [date,rec] of Object.entries(hours.records))if(!rec.rule){
+  if(snapshot)previous??=JSON.parse(snapshot);
+  const old=previous?.records[date];
+  rec.rule=old?(old.rule||hourRule(previous.settings)):hourRule();
+ }
+}
 function endDayOffset(date,rec){return rec?.endDate&&rec.endDate!==date?1:0;}
 function hourEndLabel(date,rec){return rec?.end?(endDayOffset(date,rec)?'次日 ':'')+timeShort(rec.end):'';}
 function clockSecs(value){const t=padTime(value);if(!t)return null;const [h,m,s]=t.split(':').map(Number);return h*3600+m*60+s;}
@@ -5223,10 +5288,12 @@ function showProjectGroups(){
  host.addEventListener('compositionend',e=>{if(e.target.id==='projectGroupName'&&projectGroupEdit){projectGroupEdit.composing=false;if(document.activeElement!==e.target)queueProjectGroupBlur(projectGroupEdit);}});
  host.addEventListener('focusout',e=>{if(e.target.id==='projectGroupName'&&projectGroupEdit?.type==='edit')queueProjectGroupBlur(projectGroupEdit);});
 }
-function showProjects(){
- if(deferMonthlyNavigation(showProjects))return;
+function showProjects({project}={}){
+ if(deferMonthlyNavigation(()=>showProjects({project})))return;
  projectRelatedExpanded=false;projectRelatedLimit=20;projectVersionsExpanded=true;
- if(!guard())return;viewMode='projects';const names=allProjects();
+ if(!guard())return;
+ if(project){selectedProject=project;projectStatusFilter='';}
+ viewMode='projects';const names=allProjects();
  if(!names.includes(selectedProject))selectedProject=projectList()[0]?.name||names[0]||'';
  $('search').value='';clearSelection();renderAll();
 }
@@ -5333,8 +5400,9 @@ $('recordsView').addEventListener('click',e=>{
  const style=getComputedStyle(cell);cell.getAnimations().forEach(a=>a.cancel());
  cell.animate([{backgroundColor:style.getPropertyValue('--today-tag').trim()},{backgroundColor:style.getPropertyValue('--today-bg').trim()}],{duration:650,easing:'ease-out'});
 });
-// One transient tooltip for project tools, outside the scrolling rail. No business state.
+// One transient tooltip for project tools, hours, calendar and stats.
 const projectToolTip=document.createElement('div');projectToolTip.id='projectToolTip';projectToolTip.className='project-tool-tip';projectToolTip.setAttribute('role','tooltip');projectToolTip.hidden=true;document.body.append(projectToolTip);
+const toolTipSelector='[data-project-tip],.stats-page [data-stats-tip]';
 const hoursTipSelector='tr[data-hour-date],tr[data-summary-week],tr[data-summary-month]';
 let projectToolTipTarget=null,projectToolTipTimer=null,projectToolTipHideTimer=null,projectToolTipKeyboard=false,projectToolTipScrollFrame=null,hoursTipPoint=null,hoursTipFrame=null;
 let hoursIdleTimer=null,hoursIdleOwner=null,hoursIdlePoint=null,hoursIdleDismissed=false;
@@ -5357,39 +5425,70 @@ function positionHoursRowTip(){
  projectToolTip.dataset.side=side;projectToolTip.dataset.align=align;projectToolTip.dataset.follow=hoursTipPoint?'pointer':'keyboard';
  projectToolTip.style.left=Math.max(margin,Math.min(left,vw-tip.width-margin))+'px';projectToolTip.style.top=Math.max(margin,Math.min(top,vh-tip.height-margin))+'px';
 }
+function releaseToolTipTarget(){
+ if(!projectToolTipTarget)return;
+ const ids=(projectToolTipTarget.getAttribute('aria-describedby')||'').split(/\s+/).filter(id=>id&&id!==projectToolTip.id);
+ if(ids.length)projectToolTipTarget.setAttribute('aria-describedby',ids.join(' '));else projectToolTipTarget.removeAttribute('aria-describedby');
+ projectToolTipTarget=null;
+}
 function hideProjectToolTip({keepRow=false}={}){
  if(projectToolTipScrollFrame!==null)cancelAnimationFrame(projectToolTipScrollFrame);projectToolTipScrollFrame=null;
  clearTimeout(hoursIdleTimer);hoursIdleTimer=null;if(!keepRow)clearHoursIdle();
  clearTimeout(projectToolTipTimer);clearTimeout(projectToolTipHideTimer);projectToolTipTimer=null;projectToolTipHideTimer=null;
- if(projectToolTipTarget){const ids=(projectToolTipTarget.getAttribute('aria-describedby')||'').split(/\s+/).filter(id=>id&&id!==projectToolTip.id);if(ids.length)projectToolTipTarget.setAttribute('aria-describedby',ids.join(' '));else projectToolTipTarget.removeAttribute('aria-describedby');}
- projectToolTipTarget=null;projectToolTipKeyboard=false;projectToolTip.hidden=true;hoursTipPoint=null;if(hoursTipFrame!==null)cancelAnimationFrame(hoursTipFrame);hoursTipFrame=null;
- projectToolTip.classList.remove('hours-row-tip','hours-form-tip','reading-tip','calendar-tip');projectToolTip.style.removeProperty('--tip-arrow');delete projectToolTip.dataset.side;delete projectToolTip.dataset.align;delete projectToolTip.dataset.follow;
+ releaseToolTipTarget();projectToolTipKeyboard=false;projectToolTip.hidden=true;hoursTipPoint=null;if(hoursTipFrame!==null)cancelAnimationFrame(hoursTipFrame);hoursTipFrame=null;
+ projectToolTip.classList.remove('hours-row-tip','hours-form-tip','reading-tip','calendar-tip','stats-tip');projectToolTip.style.removeProperty('--tip-arrow');delete projectToolTip.dataset.side;delete projectToolTip.dataset.align;delete projectToolTip.dataset.follow;
 }
 function scheduleProjectToolTip(target,keyboard=false,point=null,delay=null){
  if(!target?.isConnected||(!keyboard&&hoursIdleOwner===target&&hoursIdleDismissed))return;
- if(!keyboard&&((projectToolTipKeyboard&&projectToolTipTarget?.contains(document.activeElement))||(monthTipKeyboard&&monthTipTarget?.closest('.month-link')===document.activeElement)))return;
- clearTimeout(projectToolTipHideTimer);if(projectToolTipTarget===target&&(projectToolTipTimer||!projectToolTip.hidden)){if(keyboard){projectToolTipKeyboard=true;if(target.matches(hoursTipSelector)){clearHoursIdle();hoursTipPoint=null;if(!projectToolTip.hidden)positionHoursRowTip();}}return;}
- hideProjectToolTip({keepRow:!keyboard&&hoursIdleOwner===target});hideProjectNameTip();hideMonthCountTip();projectToolTipTarget=target;projectToolTipKeyboard=keyboard;hoursTipPoint=!keyboard&&target.matches(hoursTipSelector)?point:null;
+ const stats=target.hasAttribute('data-stats-tip'),scan=stats&&!projectToolTip.hidden&&projectToolTip.classList.contains('stats-tip');
+ if(!keyboard&&!scan&&((projectToolTipKeyboard&&projectToolTipTarget?.contains(document.activeElement))||(monthTipKeyboard&&monthTipTarget?.closest('.month-link')===document.activeElement)))return;
+ clearTimeout(projectToolTipHideTimer);
+ if(projectToolTipTarget===target&&(!projectToolTip.hidden||(projectToolTipTimer&&!(stats&&keyboard)))){
+  if(keyboard){projectToolTipKeyboard=true;if(target.matches(hoursTipSelector)){clearHoursIdle();hoursTipPoint=null;if(!projectToolTip.hidden)positionHoursRowTip();}}
+  return;
+ }
+ // Keep the visible bubble in place while crossing a grid gap or changing cells.
+ if(scan)releaseToolTipTarget();
+ else{hideProjectToolTip({keepRow:!keyboard&&hoursIdleOwner===target});hideProjectNameTip();hideMonthCountTip();}
+ projectToolTipTarget=target;projectToolTipKeyboard=keyboard;hoursTipPoint=!keyboard&&target.matches(hoursTipSelector)?point:null;
  if(hoursTipPoint){hoursIdleOwner=target;hoursIdlePoint=point;hoursIdleDismissed=false;}
- projectToolTipTimer=setTimeout(()=>{
+ const show=()=>{
   projectToolTipTimer=null;
   if(!target.isConnected||!target.getClientRects().length||target.disabled){hideProjectToolTip();return;}
-  (target.closest('dialog[open]')||document.body).append(projectToolTip);
+  if(!scan)(target.closest('dialog[open]')||document.body).append(projectToolTip);
   projectToolTip.classList.toggle('hours-row-tip',target.matches(hoursTipSelector));projectToolTip.classList.toggle('hours-form-tip',!!target.closest('dialog.hours-dialog'));
-  projectToolTip.classList.toggle('reading-tip',!target.matches(hoursTipSelector)&&!!target.closest('.hours-page,.hours-head-tools,#hoursPanel,.mini-day'));projectToolTip.classList.toggle('calendar-tip',target.matches('.mini-day'));
-  projectToolTip.style.setProperty('--tip-viewport',tipViewportWidth()+'px');projectToolTip.textContent=target.dataset.projectTip;projectToolTip.style.left='8px';projectToolTip.style.top='8px';projectToolTip.hidden=false;
+  projectToolTip.classList.toggle('stats-tip',stats);
+  projectToolTip.classList.toggle('reading-tip',stats||(!target.matches(hoursTipSelector)&&!!target.closest('.hours-page,.hours-head-tools,#hoursPanel,.mini-day')));projectToolTip.classList.toggle('calendar-tip',target.matches('.mini-day'));
+  projectToolTip.style.setProperty('--tip-viewport',tipViewportWidth()+'px');
+  if(stats)projectToolTip.innerHTML=statsTipHTML(target);
+  else projectToolTip.textContent=target.dataset.projectTip;
+  if(!scan){projectToolTip.style.left='8px';projectToolTip.style.top='8px';projectToolTip.hidden=false;}
   const ids=new Set((target.getAttribute('aria-describedby')||'').split(/\s+/).filter(Boolean));ids.add(projectToolTip.id);target.setAttribute('aria-describedby',[...ids].join(' '));
   if(target.matches(hoursTipSelector)){positionHoursRowTip();if(!keyboard&&hoursTipPoint)armHoursIdle();return;}
   const box=target.getBoundingClientRect(),tip=projectToolTip.getBoundingClientRect(),vw=tipViewportWidth(),vh=document.documentElement.clientHeight;
   const left=Math.max(8,Math.min(box.left+(box.width-tip.width)/2,vw-tip.width-8));
-  const below=box.bottom+8,top=below+tip.height<=vh-8?below:box.top-tip.height-8;
-  if(projectToolTip.matches('.hours-form-tip,.reading-tip')){projectToolTip.dataset.side=top===below?'below':'above';projectToolTip.style.setProperty('--tip-arrow',Math.max(8,Math.min(box.left+box.width/2-left-4,tip.width-16))+'px');}
+  const gap=stats?14:8;
+  const above=box.top-tip.height-gap,below=box.bottom+gap;
+  const top=stats?(above>=8?above:below):(below+tip.height<=vh-8?below:above);
+  if(projectToolTip.matches('.hours-form-tip,.reading-tip')){
+   projectToolTip.dataset.side=top===below?'below':'above';
+   const offset=stats?4.5:4; // Stats arrow center includes the bubble's 1px border.
+   projectToolTip.style.setProperty('--tip-arrow',Math.max(8,Math.min(box.left+box.width/2-left-offset,tip.width-16))+'px');
+  }
   projectToolTip.style.left=left+'px';projectToolTip.style.top=Math.max(8,Math.min(top,vh-tip.height-8))+'px';
- },delay??(keyboard?(target.closest('dialog')?200:150):350));
+ };
+ if(scan||(stats&&keyboard))show();
+ else projectToolTipTimer=setTimeout(show,delay??(stats?90:keyboard?(target.closest('dialog')?200:150):350));
 }
 L.subscribe(()=>hideProjectToolTip());
 function delayHideProjectToolTip(){if(projectToolTipKeyboard&&projectToolTipTarget?.contains(document.activeElement))return;if(projectToolTip.hidden){hideProjectToolTip();return;}clearTimeout(projectToolTipHideTimer);projectToolTipHideTimer=setTimeout(hideProjectToolTip,120);}
-document.addEventListener('pointerover',e=>{if(e.pointerType==='touch')return;const target=e.target.closest('[data-project-tip]');if(target&&!target.contains(e.relatedTarget)&&!(e.buttons&&target.matches(hoursTipSelector)))scheduleProjectToolTip(target,false,{x:e.clientX,y:e.clientY});});
+document.addEventListener('pointerover',e=>{
+ if(e.pointerType==='touch')return;
+ // Grid gaps keep the previous tip, but untracked dates end the scan immediately.
+ if(projectToolTipTarget?.hasAttribute('data-stats-tip')&&e.target.closest('.stats-page button:disabled')){hideProjectToolTip();return;}
+ const target=e.target.closest(toolTipSelector);
+ if(target&&!target.contains(e.relatedTarget)&&!(e.buttons&&target.matches(hoursTipSelector)))scheduleProjectToolTip(target,false,{x:e.clientX,y:e.clientY});
+});
 document.addEventListener('pointermove',e=>{
  if(e.pointerType==='touch'||!hoursIdleOwner)return;
  const owner=hoursIdleOwner;if(!owner.isConnected||e.buttons){hideProjectToolTip();return;}if(e.target.closest(hoursTipSelector)!==owner||hoursIdleDismissed)return;
@@ -5398,15 +5497,26 @@ document.addEventListener('pointermove',e=>{
  if(projectToolTipTarget===owner){hoursTipPoint=point;if(!projectToolTip.hidden){if(hoursTipFrame===null)hoursTipFrame=requestAnimationFrame(positionHoursRowTip);if(moved)armHoursIdle();}}
  else if(moved){hoursIdlePoint=point;scheduleProjectToolTip(owner,false,point,200);}
 });
-document.addEventListener('pointerout',e=>{const target=e.target.closest('[data-project-tip]');if(target&&!target.contains(e.relatedTarget))delayHideProjectToolTip();});
-document.addEventListener('focusin',e=>{const target=e.target.closest('[data-project-tip]');if(target&&projectFilterKeyboardFocus)scheduleProjectToolTip(target,true);});
-document.addEventListener('focusout',e=>{if(e.target.closest('[data-project-tip]'))hideProjectToolTip();});
+document.addEventListener('pointerout',e=>{
+ if(e.pointerType==='touch')return;
+ // Once visible, the whole grid (including its gaps) is one hover area.
+ const chart=projectToolTip.classList.contains('stats-tip')&&projectToolTipTarget?.parentElement;
+ const target=chart&&chart.contains(e.target)?chart:e.target.closest(toolTipSelector);
+ if(target&&!target.contains(e.relatedTarget))delayHideProjectToolTip();
+});
+document.addEventListener('focusin',e=>{
+ const target=e.target.closest(toolTipSelector);
+ if(target&&(projectFilterKeyboardFocus||(target.hasAttribute('data-stats-tip')&&!e.sourceCapabilities)))scheduleProjectToolTip(target,true);
+});
+document.addEventListener('focusout',e=>{if(e.target.closest(toolTipSelector))hideProjectToolTip();});
 projectToolTip.addEventListener('pointerenter',()=>clearTimeout(projectToolTipHideTimer));projectToolTip.addEventListener('pointerleave',delayHideProjectToolTip);
 document.addEventListener('pointerdown',hideProjectToolTip,true);document.addEventListener('click',hideProjectToolTip,true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){const keepRow=!!hoursIdleOwner;if(keepRow)hoursIdleDismissed=true;hideProjectToolTip({keepRow});}else if(e.target.id==='projectListStatus'||e.target.closest?.('[data-project-tip]')&&['Enter',' '].includes(e.key))hideProjectToolTip();},true);
 document.addEventListener('scroll',e=>{
  if(projectToolTipScrollFrame!==null)return;
- const target=projectToolTipTarget;if(projectToolTipKeyboard&&target?.contains(document.activeElement)){
+ const target=projectToolTipTarget;
+ if(target?.hasAttribute('data-stats-tip')){hideProjectToolTip();return;}
+ if(projectToolTipKeyboard&&target?.contains(document.activeElement)){
   if(e.target!==document&&!e.target.contains?.(target))return;
   hideProjectToolTip();projectToolTipScrollFrame=requestAnimationFrame(()=>{projectToolTipScrollFrame=null;if(target.contains(document.activeElement)&&projectFilterKeyboardFocus&&tipAnchorVisible(target))scheduleProjectToolTip(target,true);});
  }else hideProjectToolTip();
@@ -5804,7 +5914,7 @@ function filteredRows(){
   return terms.every(t=>hay.includes(t));
  }).sort((a,b)=>C.compare(b,a));
 }
-function renderView(){renderRecords();updateViewbar();}
+function renderView(){if(viewMode!=='stats'||!dir)disposeStats();renderRecords();updateViewbar();}
 function updateViewbar(){updateReviewHint();const tip=!!dir&&!isFiltering()&&!tipDismissed&&viewMode==='month';$('usageTip').hidden=!tip;$('viewbar').hidden=!tip&&!$('viewDescription').textContent;}
 function renderRecords(){
  if(projectRichEditor){projectRichEditor.flush();projectRichEditor.destroy();projectRichEditor=null;}
@@ -6542,7 +6652,26 @@ function pasteText(text){
  try{preview=C.clone(data);targets=G.paste(preview,sel,text,richRows);}catch(e){notify(e.message);return;}
  reviewChanges(preview,targets,{title:L.message('records.confirmPaste'),button:L.message('records.confirmPaste'),verb:'Paste'},()=>{let ids;if(mutate(()=>{ids=G.paste(data,sel,text,richRows);})){selection={col:sel.col,ids,anchor:ids[0]};renderAll();notify(L.message('records.pasted'));}});
 }
-function undoRedo(redo=false){if(monthly){const entry=(redo?redoStack:undoStack).at(-1);if(entry?.loaded&&JSON.stringify([...monthlyLoaded].sort())!==JSON.stringify([...entry.loaded].sort())){void monthlyTask(()=>monthlySwitch(entry.loaded),()=>undoRedo(redo));return;}}if(!guard())return;const source=redo?redoStack:undoStack,target=redo?undoStack:redoStack;if(!source.length)return;target.push(undoEntry());const prev=source.pop(),next=prev.data;next.revision=data.revision;next.commitId=data.commitId;next.updatedAt=data.updatedAt;const dataChanged=C.content(next)!==C.content(data);data=next;if(prev.calendar!=null&&prev.calendar!==JSON.stringify(calendar)){calendar=JSON.parse(prev.calendar);rebuildHolidays();saveCalendar();}else if(prev.calendar==null&&prev.marks!=null&&prev.marks!==JSON.stringify(calendar.marks)){calendar.marks=JSON.parse(prev.marks);saveCalendar();}if(prev.hours!=null&&prev.hours!==JSON.stringify(hours)){hours=JSON.parse(prev.hours);saveHours();}if(prev.catalog!=null&&prev.catalog!==JSON.stringify(catalog)){catalog=JSON.parse(prev.catalog);saveProjects();}clearSelection();if(dataChanged)changed();else renderAll();notify(L.message(redo?'records.redone':'records.undone'));}
+function undoRedo(redo=false){
+ const source=redo?redoStack:undoStack,target=redo?undoStack:redoStack,entry=source.at(-1);
+ if(monthly&&entry?.loaded&&JSON.stringify([...monthlyLoaded].sort())!==JSON.stringify([...entry.loaded].sort())){
+  void monthlyTask(()=>monthlySwitch(entry.loaded),()=>undoRedo(redo));return;
+ }
+ if(!guard()||!entry)return;
+ target.push(undoEntry());source.pop();
+ const large=monthly&&monthlyUndoBudget(),next=entry.data;
+ next.revision=data.revision;next.commitId=data.commitId;next.updatedAt=data.updatedAt;
+ const dataChanged=C.content(next)!==C.content(data);data=next;
+ if(entry.calendar!=null&&entry.calendar!==JSON.stringify(calendar)){
+  calendar=JSON.parse(entry.calendar);rebuildHolidays();saveCalendar();
+ }else if(entry.calendar==null&&entry.marks!=null&&entry.marks!==JSON.stringify(calendar.marks)){
+  calendar.marks=JSON.parse(entry.marks);saveCalendar();
+ }
+ if(entry.hours!=null&&entry.hours!==JSON.stringify(hours)){hours=JSON.parse(entry.hours);saveHours();}
+ if(entry.catalog!=null&&entry.catalog!==JSON.stringify(catalog)){catalog=JSON.parse(entry.catalog);saveProjects();}
+ clearSelection();if(dataChanged)changed();else renderAll();
+ if(!large)notify(L.message(redo?'records.redone':'records.undone'));
+}
 let projectContextTarget=null;
 function hideContext({restoreFocus=false}={}){
  const target=projectContextTarget;projectContextTarget=null;const menu=$('contextMenu');menu.hidden=true;menu.classList.remove('project-context-menu');menu.onclick=null;
@@ -6693,6 +6822,10 @@ const MONTHLY_UNDO_BUDGET=32*1024*1024;
 // remain live references; structural mutators already replace arrays or change length.
 const originalRowsBetween=C.rowsBetween,originalGetRow=C.getRow,originalGroup=C.group;
 let rowIndexSource=null,rowIndexLength=-1,rowByDate=new Map(),rowById=new Map(),mergeSource=null,mergeLength=-1,mergeById=new Map();
+function releaseReportIndexes(d){
+ if(!d||rowIndexSource===d.records){rowIndexSource=null;rowByDate.clear();rowById.clear();}
+ if(!d||mergeSource===d.merges){mergeSource=null;mergeById.clear();}
+}
 function ensureRowIndex(d){if(rowIndexSource!==d.records||rowIndexLength!==d.records.length){rowIndexSource=d.records;rowIndexLength=d.records.length;rowByDate=new Map();rowById=new Map();for(const r of d.records){rowById.set(r.id,r);if(!rowByDate.has(r.date))rowByDate.set(r.date,[]);rowByDate.get(r.date).push(r);}}}
 C.rowsBetween=(d,start,end)=>{if(!C.validDate(start)||!C.validDate(end)||start>end)return [];ensureRowIndex(d);const out=[];for(let date=start;date<=end;date=C.addDays(date,1)){const rs=[...(rowByDate.get(date)||[])];if(!rs.some(r=>r.order===0))rs.push(C.dayRow(date));out.push(...rs.sort(C.compare));if(date==='9999-12-31')break;}return out;};
 C.getRow=(d,id)=>{ensureRowIndex(d);return rowById.get(id)||(id?.startsWith('d:')&&C.validDate(id.slice(2))?C.dayRow(id.slice(2)):null);};
@@ -6703,7 +6836,11 @@ function monthlyHooks(){return {parseHours,validateConfig(c){parseHours(JSON.str
  const saved={data,hours,calendar,catalog,now,holidayDays,monthlyDeriving};try{monthlyDeriving=true;data=bundle.data;hours=bundle.hours;calendar=bundle.calendar;catalog=bundle.catalog;now='9999-99-99';rebuildHolidays();const entries=Object.keys(hours.records).filter(d=>d.startsWith(month+'-')).map(d=>{const e=baseHourEntry(d);return {...e,live:false,workedSeconds:e.worked==null?null:Math.round(e.worked*3600),overtimeSeconds:Math.round(e.ot*3600)};});const actual=baseActualStats(month),stats=baseMonthStats(month);return {calcVersion:M.CALC,entries,actualDates:actual.dates,calendarFacts:yearCalendarFacts(month),days:stats.days,projects:stats.projects,records:data.records.filter(r=>r.date.startsWith(month+'-')&&(r.work.trim()||r.project.trim())).length,overtimeDays:baseOvertimeDays(month)};}finally{({data,hours,calendar,catalog,now,holidayDays,monthlyDeriving}=saved);}
  }};}
 function monthlyBundle(){return {data:C.clone(data),hours:C.clone(hours),calendar:C.clone(calendar),catalog:C.clone(catalog),loaded:[...monthlyLoaded]};}
-function monthlyAdopt(bundle,base=bundle){monthlyBaseBundle=base?C.clone(base):null;data=bundle.data;hours=bundle.hours;calendar=bundle.calendar;catalog=bundle.catalog;monthlyLoaded=new Set(bundle.loaded);rebuildHolidays();monthlyEpoch++;baseToken=String(data.revision);lastSavedAt=monthly.manifest.updatedAt;}
+function monthlyAdopt(bundle,base=bundle){
+ releaseReportIndexes();
+ monthlyBaseBundle=base?C.clone(base):null;data=bundle.data;hours=bundle.hours;calendar=bundle.calendar;catalog=bundle.catalog;
+ monthlyLoaded=new Set(bundle.loaded);rebuildHolidays();monthlyEpoch++;baseToken=String(data.revision);lastSavedAt=monthly.manifest.updatedAt;
+}
 function monthlyMonths(){return [...new Set([...monthly.months(),...(data.archiveMonths||[]),...monthlyLoaded])].sort();}
 function monthlySelectionScope(visible){const selected=[...new Set(selection.ids.map(id=>C.getRow(data,id)?.date?.slice(0,7)).filter(Boolean))],set=new Set([...visible,...selected]);if(selected.length){const anchor=selected.sort()[0],a=+anchor.slice(0,4)*12+(+anchor.slice(5)-1);for(const month of visible){const b=+month.slice(0,4)*12+(+month.slice(5)-1);for(let n=Math.min(a,b);n<=Math.max(a,b);n++)set.add(String(Math.floor(n/12)).padStart(4,'0')+'-'+C.pad(n%12+1));}}return [...set];}
 function monthlyScopeForView(){if(viewMode==='month')return monthlySelectionScope([viewMonth]);if(viewMode==='year')return monthlySelectionScope([]);if(viewMode==='projects')return monthlyProjectMonths(selectedProject);return [now.slice(0,7)];}
@@ -6749,7 +6886,7 @@ function monthlyHold(){
  return ()=>{
   if(!held)return;
   held=false;
-  if(--monthlyHolds===0){monthlyBusy=false;monthlyUnlock();}
+  if(--monthlyHolds===0){monthlyBusy=false;monthlyUnlock();if(monthlyTrimPending)monthlyScheduleTrim();}
  };
 }
 function deferMonthlyNavigation(go){
@@ -6763,9 +6900,15 @@ function deferMonthlyNavigation(go){
 }
 function monthlyProgress(done,total){storageLabel($('saveText'),'storage.loadingDoneTotalMonths',"正在读取 {done}/{total} 个月…",{done,total});}
 async function monthlyBeforeSwitch({nested=false}={}){if(inlineEdit)stopEdit({render:false});projectRichEditor?.flush();await waitSaving();if(anyDirty())await (nested?flushMonthly():flush());if(anyDirty()||storageError())throw Error(storageT('storage.resolveTheUnfinishedSaveFirstYourCurrentDraft',"请先处理未完成的保存；不会丢弃当前草稿。"));await monthlyPersistDraft();}
-async function monthlySwitch(request,{all=false,preserveSelection=false}={}){
+async function monthlySwitch(request,{all=false,preserveSelection=false,trim=false}={}){
  const savedSelection=preserveSelection?C.clone(selection):null,release=monthlyHold();
- try{await monthlyBeforeSwitch({nested:true});if(readOnly)monthly=await M.Store.open(folder,monthlyHooks());const wanted=[...new Set([...request,now.slice(0,7)])],bundle=await monthly.load(wanted,{progress:monthlyProgress});monthlyAdopt(bundle);monthlyReadError='';selection=savedSelection||{col:null,ids:[],anchor:null};monthlySearch=null;monthlyEpoch++;}finally{release();}
+ try{
+  await monthlyBeforeSwitch({nested:true});
+  const source=monthly,reader=readOnly?await M.Store.open(folder,monthlyHooks()):source;
+  const wanted=[...new Set([...request,now.slice(0,7)])],bundle=await reader.load(wanted,{progress:monthlyProgress});
+  if(trim&&(source!==monthly||!monthlyCanTrim())){monthlyTrimPending=true;return;}
+  monthly=reader;monthlyAdopt(bundle);monthlyReadError='';selection=savedSelection||{col:null,ids:[],anchor:null};monthlySearch=null;monthlyEpoch++;
+ }finally{release();}
 }
 async function monthlyTask(task,after=()=>renderAll()){
  if(monthlyBusy){notify(storageMessage('storage.loadingOrSavingPleaseWait',"正在读取或保存，请稍候"));return;}
@@ -6881,7 +7024,24 @@ allProjects=()=>monthly&&!monthlyDeriving?[...new Set([...baseAllProjects(),...O
 projectFacts=name=>{if(!monthly||monthlyDeriving)return baseProjectFacts(name);const live=baseProjectFacts(name),dates=new Set(live.dates);for(const [m,v]of Object.entries(monthly.index.months))if(!monthlyLoaded.has(m))for(const date of Object.hasOwn(v.projects,name)?v.projects[name]:[])dates.add(date);const sorted=[...dates].sort();return {...live,dates:sorted,count:sorted.length,first:sorted[0]||'',last:sorted.at(-1)||''};};
 const originalMonths=months;months=year=>monthly&&!monthlyDeriving?[...new Set([...originalMonths(year),...monthly.months().filter(m=>m.startsWith(year+'-'))])].sort():originalMonths(year);
 const originalArchiveYears=C.archiveYears;C.archiveYears=(d,today)=>{const years=originalArchiveYears(d,today);return monthly&&!monthlyDeriving&&d===data?[...new Set([...years,...monthly.months().map(m=>m.slice(0,4))])].sort().reverse():years;};
-function monthlyUndoBudget(){let bytes=0;for(let i=undoStack.length-1;i>=0;i--){bytes+=JSON.stringify(undoStack[i]).length*2;if(bytes>MONTHLY_UNDO_BUDGET){if(i===undoStack.length-1){undoStack.splice(0,i);notify(storageMessage('storage.thisOperationIsLargeOnlyTheLatestUndo',"本次操作较大，仅保留最近一步撤销"));}else undoStack.splice(0,i+1);break;}}}
+function monthlyUndoBudget(){
+ let bytes=0;
+ for(const stack of [undoStack,redoStack])for(const entry of stack){
+  entry._bytes??=JSON.stringify(entry).length*2; // Older in-memory steps only.
+  bytes+=entry._bytes;
+ }
+ // Each stack grows at its newest end. Never remove a step from the middle.
+ while(bytes>MONTHLY_UNDO_BUDGET&&undoStack.length+redoStack.length>1){
+  const undoAge=undoStack[0]?undoStack[0]._sequence||0:Infinity;
+  const redoAge=redoStack[0]?redoStack[0]._sequence||0:Infinity;
+  const oldest=undoAge<=redoAge?undoStack:redoStack;
+  bytes-=oldest.shift()._bytes;
+ }
+ if(bytes>MONTHLY_UNDO_BUDGET&&undoStack.length){
+  notify(storageMessage('storage.thisOperationIsLargeOnlyTheLatestUndo',"本次操作较大，仅保留最近一步撤销"));
+  return true;
+ }
+}
 async function monthlySearchStart(){
  const query=$('search').value,project=$('projectFilter').value,key=JSON.stringify([query,project,monthlyEpoch,changeNumber]);if(monthlySearch?.key===key)return;
  monthlySearchAbort?.abort();const controller=new AbortController();monthlySearchAbort=controller;const state={key,rows:[],done:false,error:'',progress:0,total:monthly.months().length};monthlySearch=state;
@@ -6904,22 +7064,45 @@ renderRecords=()=>{
   originalRenderRecords();const s=monthlySearch;if(s){if(s.error)storageLabel($('viewDescription'),'storage.searchFailedDetail','搜索未完成：{detail}',{detail:s.error});else if(s.done)storageLabel($('viewDescription'),'storage.allMonthsSearchedFoundCountRecords','已搜索全部月份，找到 {count} 条',{count:s.rows.length});else storageLabel($('viewDescription'),'storage.searchingDoneTotalMonthsFoundCountRecordsSwitch','搜索中 {done}/{total} 个月，已找到 {count} 条（切换视图可取消）',{done:s.progress,total:s.total,count:s.rows.length});}return;
  }
  if(monthlySearch){monthlySearchAbort?.abort();monthlySearch=null;}
+ if(monthlyTrimPending)monthlyScheduleTrim();
  const scope=monthlyScopeForView();if(monthlyNeed(scope,()=>renderAll())){$('recordsView').innerHTML=`<div class="empty">${storageH('storage.loadingMonthsOnDemandPleaseWait',"正在按需读取月份，请稍候…")}</div>`;return;}
  originalRenderRecords();
 };
 const originalRenderMonth=renderMonth;renderMonth=m=>monthly&&!monthlyLoaded.has(m)?`<div class="empty">${storageH('storage.thisMonthIsNotLoadedYetExpandIt',"该月尚未加载，展开后按需读取。")}</div>`:originalRenderMonth(m);
 // Operations whose synchronous implementation requires complete records explicitly
-// load their scope first. Returning to a period evicts this temporary materialization.
+// load their scope first. Release temporary months after the operation settles.
 // Freeze only the downloaded artifact's explicit locale argument. Deferred dialogs,
 // notifications and rename/remove UI must continue using the user's current language.
-function wrapAll(name,fn){return function(...args){if((name==='exportAll'||name==='projectsExport')&&args[0]==null)args[0]=globalThis.WorklogLocale?.getLanguage();const invoke=()=>fn(...args);if(monthly&&monthlyNeedAll(invoke))return;return invoke();};}
+function wrapAll(name,fn){
+ return function(...args){
+  if((name==='exportAll'||name==='projectsExport')&&args[0]==null)args[0]=globalThis.WorklogLocale?.getLanguage();
+  if(!monthly)return fn(...args);
+  const invoke=()=>{try{return fn(...args);}finally{monthlyScheduleTrim();}};
+  if(!monthlyNeedAll(invoke))return invoke();
+ };
+}
 exportAllWorkExcel=wrapAll('exportAll',exportAllWorkExcel);exportProjects=wrapAll('projectsExport',exportProjects);renameProject=wrapAll('rename',renameProject);removeProject=wrapAll('removeProject',removeProject);
-const originalPasteText=pasteText;pasteText=text=>{if(monthly&&!monthly.months().every(m=>monthlyLoaded.has(m))){const saved=C.clone(selection);monthlyNeedAll(()=>{selection=saved;originalPasteText(text);});return;}return originalPasteText(text);};
+const originalPasteText=pasteText;
+const pasteAll=wrapAll('paste',(text,saved)=>{selection=saved;return originalPasteText(text);});
+pasteText=text=>monthly?pasteAll(text,C.clone(selection)):originalPasteText(text);
 const originalRenderAll=renderAll;renderAll=()=>{originalRenderAll();if(monthly&&viewMode==='year'&&!isFiltering()){const items=months(viewYear).map(m=>monthlyLoaded.has(m)?{records:C.useful(data).filter(r=>r.date.startsWith(m)).length}:monthly.index.months[m]?.stats||{records:0});const count=items.reduce((n,s)=>n+s.records,0);storageLabel($('headingSub'),'storage.countRecords12MonthsClickADateTo',"{count} 条记录 · 12 个月份 · 点击日期定位记录",{count});}};
 
 $('search').addEventListener('keydown',e=>{if(e.key==='Escape'&&monthlySearchAbort){monthlySearchAbort.abort();$('search').value='';monthlySearch=null;renderAll();}});
-let monthlyTrimTimer=null;
-function monthlyScheduleTrim(){clearTimeout(monthlyTrimTimer);monthlyTrimTimer=setTimeout(()=>{if(!monthly||monthlyBusy||monthlyReadError||$('dialog').open||inlineEdit||isFiltering())return;const scope=monthly.closure([...monthlyScopeForView(),now.slice(0,7)]);if([...monthlyLoaded].some(m=>!scope.includes(m)))void monthlyTask(()=>monthlySwitch(scope,{preserveSelection:true}));},0);}
+let monthlyTrimTimer=null,monthlyTrimPending=false;
+function monthlyCanTrim(){
+ return monthly&&!monthlyReadError&&!storageLoading&&!storageError()&&!saving&&!anyDirty()&&!$('dialog').open&&!inlineEdit&&!projectRichEditor&&!isFiltering();
+}
+function monthlyScheduleTrim(){
+ clearTimeout(monthlyTrimTimer);
+ monthlyTrimTimer=setTimeout(()=>{
+  // Retry on the last hold release (including autosave), dialog close or next render.
+  monthlyTrimPending=!!monthly;
+  if(monthlyBusy||!monthlyCanTrim())return;
+  monthlyTrimPending=false;
+  const scope=monthly.closure([...monthlyScopeForView(),now.slice(0,7)]);
+  if([...monthlyLoaded].some(m=>!scope.includes(m)))void monthlyTask(()=>monthlySwitch(scope,{preserveSelection:true,trim:true}),()=>{if(monthlyCanTrim())renderAll();});
+ },0);
+}
 const originalCloseDialog=closeDialog;closeDialog=()=>{originalCloseDialog();monthlyScheduleTrim();};
 
 /* Same lexical scope as the main controller. External writers only publish requests. */
@@ -6941,10 +7124,12 @@ function monthlyRebaseUndo(base,remote){
  let removed=0;const rebase=stack=>stack.flatMap(e=>{
   if(!WS.equal([...(e.loaded||[])].sort(),[...base.loaded].sort())){removed++;return [];}
   try{const local={data:e.data,hours:JSON.parse(e.hours),calendar:JSON.parse(e.calendar),catalog:JSON.parse(e.catalog),loaded:e.loaded},r=WS.merge(base,local,remote);
-   if(r.conflicts.length){removed++;return [];}if(remote.data.externalUpdates)r.bundle.data.externalUpdates=C.clone(remote.data.externalUpdates);else delete r.bundle.data.externalUpdates;monthlyValidateBundle(r.bundle);return [{...e,data:r.bundle.data,hours:JSON.stringify(r.bundle.hours),calendar:JSON.stringify(r.bundle.calendar),marks:JSON.stringify(r.bundle.calendar.marks),catalog:JSON.stringify(r.bundle.catalog),loaded:r.bundle.loaded}];
+   if(r.conflicts.length){removed++;return [];}if(remote.data.externalUpdates)r.bundle.data.externalUpdates=C.clone(remote.data.externalUpdates);else delete r.bundle.data.externalUpdates;monthlyValidateBundle(r.bundle);
+   return [undoEntry(r.bundle,e._sequence)];
   }catch{removed++;return [];}
  });undoStack=rebase(undoStack);redoStack=rebase(redoStack);
  if(removed)notify(storageMessage('storage.externalChangesWereSyncedOverlappingOrOutOf',"已同步外部修改；重叠或跨范围的旧撤销步骤已失效，其他撤销保留。"));
+ monthlyUndoBudget();
 }
 async function monthlyRestoreDraft(draft,disk){
  const b=draft.bundle;monthlyValidateBundle(b);
@@ -7066,16 +7251,16 @@ function withReportBundle(bundle,fn){
  try{
   monthlyDeriving=true;({data,hours,calendar,catalog}=bundle);rebuildHolidays();
   return fn();
- }finally{({data,hours,calendar,catalog,holidayDays,monthlyDeriving}=saved);}
+ }finally{releaseReportIndexes(bundle.data);({data,hours,calendar,catalog,holidayDays,monthlyDeriving}=saved);}
 }
-function reportReader(anchor){
+function reportReader(anchor,load=(source,months,options)=>source.load(months,options)){
  let request=0,controller;
  return (first,last,ready,failed,progress)=>{
   controller?.abort();
   const id=++request,source=monthly,serial=dialogGeneration;
   if(!source){try{ready(null);}catch(e){failed(e);}return;}
   const controllerForRequest=controller=new AbortController();
-  const signal=controller.signal,active=()=>id===request&&anchor.isConnected&&(anchor.id==='statsContent'||serial===dialogGeneration);
+  const signal=controller.signal,active=()=>!signal.aborted&&id===request&&anchor.isConnected&&(anchor.id==='statsContent'||serial===dialogGeneration);
   const run=async()=>{
    await monthlyBeforeSwitch();
    if(!active())return;
@@ -7084,14 +7269,17 @@ function reportReader(anchor){
    if(!C.validDate(first)||!C.validDate(last)||first>last)throw Error(L.t('exports.invalidDates'));
    const wanted=source.months().filter(m=>m>=first.slice(0,7)&&m<=last.slice(0,7));
    await source.assertHead();
-   const bundle=await source.load(wanted,{signal,progress:(n,total)=>{if(active())progress(n,total);else controllerForRequest.abort();}});
+   if(!active())return;
+   const result=await load(source,wanted,{signal,progress:(n,total)=>{if(active())progress(n,total);else controllerForRequest.abort();}},changed);
+   if(!active())return;
    await source.assertHead();
    if(!active())return;
    if(changed())throw Error(L.t('assist.changed'));
-   ready(bundle,changed);
+   ready(result,changed);
   };
 
   run().catch(e=>{if(active())failed(e);});
+  return controllerForRequest;
  };
 }
 function filterSnapshot(){
@@ -7286,12 +7474,15 @@ function templatePanel(context){
   render();
  };
 }
-function collectAssistantRows(tab,f){
- const list=[],seen=new Set(),terms=searchTerms(f.term),excluded=searchTerms(f.exclude);
+function collectAssistantRows(tab,f,scan){
+ const {list,seen}=scan||{list:[],seen:new Set()},terms=searchTerms(f.term),excluded=searchTerms(f.exclude);
  for(const date of calendarDates(f.start,f.end)){
   const rows=C.rowsBetween(data,date,date),type=dayType(date,rows),clock=hours.records[date]||{};
   const work=rows.filter(r=>r.work.trim()&&!isMarker(r.work,date));
-  const add=(kind,row,task=null)=>list.push({kind,date,row,task,key:JSON.stringify([kind,date,row?.id,task?.index])});
+  const add=(kind,row,task=null)=>{
+   const {id,project,work}=row;
+   list.push({kind,date,row:task?row:{id,project,work},task,key:JSON.stringify([kind,date,id,task?.index])});
+  };
   if(tab==='review'){
    if(date>now||calendar.marks[date]?.type==='rest'||rows.some(r=>isRestWord(r.work)))continue;
    if(type==='工作日'||type.startsWith('加班')||hasClock(date)){
@@ -7311,13 +7502,36 @@ function collectAssistantRows(tab,f){
    const hay=(row.work+'\n'+row.project).toLocaleLowerCase();
    if(!terms.every(t=>hay.includes(t))||excluded.some(t=>hay.includes(t)))continue;
    if(['open','done'].includes(f.status)){
-    const id=C.group(data,row.id,'work')?.rowIds[0]||row.id;
-    if(seen.has(id))continue;seen.add(id);
+    const id=C.group(data,row.id,'work')?.rowIds[0];
+    if(id){if(seen.has(id))continue;seen.add(id);}
     for(const task of taskBlocks(row))if(task.done===(f.status==='done'))add(f.status,row,task);
    }else if(f.status==='noText'||row.work.trim()||row.project.trim()||hasClock(date))add('result',row);
   }
  }
- return list.reverse();
+ if(!scan)return list.reverse();
+}
+async function streamAssistantRows(tab,f,source,wanted,{signal,progress},changed){
+ const scan={list:[],seen:new Set()},available=new Set(wanted);
+ // Only "no text" can match calendar placeholders in months without a file.
+ const months=f.status==='noText'?[]:wanted;
+ if(f.status==='noText'){
+  for(let m=f.start.slice(0,7);;m=C.addDays(C.monthEnd(m),1).slice(0,7)){
+   months.push(m);if(m===f.end.slice(0,7))break;
+  }
+ }
+ let done=0,empty;
+ for(const month of months){
+  if(signal.aborted)return;
+  const present=available.has(month);
+  const bundle=present?await source.load([month],{signal,cache:false}):(empty??=await source.load([],{signal}));
+  if(signal.aborted)return;
+  if(changed())throw Error(at('changed'));
+  const first=month+'-01',last=C.monthEnd(month);
+  // Scan forward so the first matching member owns a merged task, then reverse once.
+  withReportBundle(bundle,()=>collectAssistantRows(tab,{...f,start:f.start>first?f.start:first,end:f.end<last?f.end:last},scan));
+  if(present)progress(++done,available.size);
+ }
+ return scan.list.reverse();
 }
 function assistantRecords(tab,fromNotice=false){
  const review=tab==='review',search=tab==='search',saved=prefs().filters;
@@ -7329,7 +7543,7 @@ function assistantRecords(tab,fromNotice=false){
  const extra=search?assistInput('term','term',$('search').value)+assistInput('exclude','exclude')+assistSelect('type','type',assistOptions(['any','weekday','overtime','leave','vacation','rest','holiday']),'any'):'';
  const favorites=search?`<div class="assist-line">${assistSelect('saved','saved',[['',at('choose')],...saved.map((s,i)=>[String(i),s.name])],'')}${assistButton('save','saveFilter')}${assistButton('remove','remove')}</div>`:'';
  const actions=review?assistButton('ignored','ignored'):assistButton('review','review');
- let list=[],visible=[],limit=60,ignored=false,category='',read,stale=()=>false;
+ let list=[],visible=[],limit=60,ignored=false,category='',controller,stale=()=>false;
  const draw=()=>{
   const items=list.filter(item=>!review||prefs().ignored.includes(item.key)===ignored);
   const cats=[...new Set(items.map(item=>item.kind))];
@@ -7346,11 +7560,13 @@ function assistantRecords(tab,fromNotice=false){
  };
  const criteria=()=>Object.fromEntries(filterFields.map(k=>[k,$('as-'+k)?.value??(k==='status'?'open':'')]));
  const run=()=>{
-  const f=criteria();limit=60;category='';
+  controller?.abort();
+  const f=criteria(),read=reportReader($('assistResults'),streamAssistantRows.bind(null,tab,f));
+  limit=60;category='';list=[];visible=[];
   $('assistResults').replaceChildren();$('assistStatus').textContent=at('loading');
-  read(f.start,f.end,(bundle,changed)=>{
+  controller=read(f.start,f.end,(items,changed)=>{
    if(!C.validDate(f.start)||!C.validDate(f.end)||f.start>f.end)throw Error(L.t('exports.invalidDates'));
-   list=withReportBundle(bundle,()=>collectAssistantRows(tab,f));stale=changed||(()=>false);draw();
+   list=items??collectAssistantRows(tab,f);stale=changed||(()=>false);draw();
   },err=>$('assistStatus').textContent=err.message,(done,total)=>$('assistStatus').textContent=L.t('storage.loadingDoneTotalMonths',{done,total}));
  };
  filterDialog(tab,`<div class="assist-controls">${dates}${controls}${extra}${assistButton('run','run','',true)}</div>${favorites}<div class="assist-line">${actions}</div>`,async(action,i,b)=>{
@@ -7393,7 +7609,6 @@ function assistantRecords(tab,fromNotice=false){
   };
   if(guard()&&(!monthly||!monthlyNeed([date.slice(0,7)],execute)))execute();
  });
- read=reportReader($('assistResults'));
  if(search)$('as-saved').onchange=()=>{
   const n=assistValue('saved');if(n==='')return;
   const item=saved[Number(n)];
@@ -7405,7 +7620,13 @@ function assistantRecords(tab,fromNotice=false){
  if(search)$('as-status').onchange=run;
  if(review||$('as-term')?.value||$('as-project')?.value)run();
 }
-let statsYear='',statsDataset='',statsModel=null;
+let statsYear='',statsDataset='',statsModel=null,statsController=null,statsResize=null;
+function disposeStats(){
+ statsController?.abort();statsController=null;
+ statsResize?.disconnect();statsResize=null;
+ statsModel=null;
+ if(projectToolTipTarget?.hasAttribute('data-stats-tip'))hideProjectToolTip();
+}
 function showStats(){
  if(!dir){showFileSetup();return;}
  if(deferMonthlyNavigation(showStats))return;
@@ -7416,35 +7637,59 @@ function showStats(){
 }
 $('sideStats').onclick=showStats;
 function statsPeriod(year,end){
- const start=year+'-01-01',days=new Set(),projects=new Map(),values=[],cells=[];
- for(let i=1;i<=12;i++){
-  const month=year+'-'+C.pad(i),actual=actualWorkStats(month);
-  actual.dates.filter(d=>d<=end).forEach(d=>days.add(d));
-  const last=C.monthEnd(month);
-  const sum=month+'-01'>end?{total:0,ot:0}:sumRange(month+'-01',last>end?end:last,{live:true});
-  values.push({...sum,month});
- }
+ const values=Array.from({length:12},(_,i)=>({month:year+'-'+C.pad(i+1),total:0,ot:0}));
+ return {year,start:year+'-01-01',end,active:0,restDays:0,hours:0,extra:0,projects:new Map(),values,cells:[]};
+}
+// Keep only the reason while this month's rows are available. Localize it at draw time.
+function statsDayReason(date,rows){
+ const type=dayType(date,rows);
+ if(type==='休假')return rows.find(r=>['年假','调休'].includes(r.work.trim()))?.work.trim()||type;
+ if(type==='工作日'||type.startsWith('加班'))return calendarDay(date).type==='makeup'?'补班':'';
+ if(type==='休息日'&&calendarDay(date).type==='holiday'&&!rows.some(r=>r.work.trim()==='休息日'))return '节假日';
+ return type;
+}
+function addStatsMonth(period,value){
+ const {end,projects,cells}=period,{month}=value,last=C.monthEnd(month);
+ // Other months in the merge closure supply context only.
+ const days=new Set(actualWorkStats(month).dates.filter(d=>d<=end));
+ period.active+=days.size;
  for(const row of data.records)if(days.has(row.date)&&row.work.trim()&&!isMarker(row.work,row.date)&&row.project.trim()){
   const key=row.project.trim();if(!projects.has(key))projects.set(key,new Set());projects.get(key).add(row.date);
  }
- let rest=0;
- for(let date=start;date<=year+'-12-31';date=C.addDays(date,1)){
-  const actual=days.has(date),worked=workedHours(date,{live:true})||0;
+ for(let date=month+'-01';date<=last;date=C.addDays(date,1)){
+  const actual=days.has(date),worked=workedHours(date,{live:true})||0,ot=worked?overtimeHours(date,worked):0;
   const included=date<=end&&(date>=data.startDate||actual);
-  const off=included&&!actual&&/^(休息日|节假日|请假|休假)/.test(dayType(date,C.rowsBetween(data,date,date)));
-  if(off)rest++;
+  const reason=included&&!actual?statsDayReason(date,C.rowsBetween(data,date,date)):'';
+  const off=isRestWord(reason)||reason.startsWith('节假日');
+  if(off)period.restDays++;
+  // As in sumRange, punches count once per date, independently of activity and project rows.
+  if(date<=end){value.total=addH(value.total,worked);value.ot=addH(value.ot,ot);}
   const kind=!included?(date>end?'futureDay':'beforeStart'):actual?'active':off?'restDays':'noActivity';
-  cells.push({date,worked,actual,included,kind});
-  if(date===year+'-12-31')break;
+  cells.push({date,worked,ot,reason,included,kind});
+  if(date===last)break;
  }
- const sum=sumRange(start,end,{live:true});
- return {year,start,end,active:days.size,restDays:rest,hours:sum.total,extra:sum.ot,projects,values,cells};
+ period.hours=addH(period.hours,value.total);period.extra=addH(period.extra,value.ot);
+}
+async function streamStats(periods,source,wanted,{signal,progress},changed){
+ const available=new Set(wanted);
+ let done=0,empty;
+ for(const period of periods)for(const value of period.values){
+  if(signal.aborted)return;
+  const present=available.has(value.month);
+  // Store.load expands [month] to its cross-month closure. Gaps need only the calendar.
+  const bundle=present?await source.load([value.month],{signal}):(empty??=await source.load([],{signal}));
+  if(signal.aborted)return;
+  if(changed())throw Error(at('changed'));
+  withReportBundle(bundle,()=>addStatsMonth(period,value));
+  if(present)progress(++done,available.size);
+ }
 }
 function renderStats(){
- const periods=monthly?monthly.months():[...data.records.map(r=>r.date),...Object.keys(hours.records)];
- const years=[...new Set([now,data.startDate,...periods].map(m=>m.slice(0,4)))].filter(y=>y<=now.slice(0,4)).sort().reverse();
+ disposeStats();
+ const dates=monthly?monthly.months():[...data.records.map(r=>r.date),...Object.keys(hours.records)];
+ const years=[...new Set([now,data.startDate,...dates].map(m=>m.slice(0,4)))].filter(y=>y<=now.slice(0,4)).sort().reverse();
  if(statsDataset!==data.datasetId||!years.includes(statsYear))statsYear=years[0];
- statsDataset=data.datasetId;statsModel=null;
+ statsDataset=data.datasetId;
  $('recordsView').innerHTML=`<div class="stats-page">
  <div class="stats-actions"><select id="statsYear" aria-label="${esc(at('year'))}" data-i18n-label="assist.year">${years.map(y=>`<option value="${y}" ${y===statsYear?'selected':''}>${y}</option>`).join('')}</select><span id="statsPeriod"></span>
  <button type="button" id="statsSummary" class="button primary">${icon('summary')}${ah('annual')}</button></div>
@@ -7456,19 +7701,56 @@ function renderStats(){
  $('statsYear').onchange=e=>{statsYear=e.target.value;renderStats();};
  $('statsSummary').onclick=()=>{showSummaryDialog();$('summaryStart').value=start;$('summaryEnd').value=end;$('summaryEnd').dispatchEvent(new Event('change'));};
  host.onclick=e=>{
-  const day=e.target.closest('[data-stats-date]'),month=e.target.closest('[data-stats-month]');
+  const day=e.target.closest('[data-stats-date]'),month=e.target.closest('[data-stats-month]'),rank=e.target.closest('[data-stats-project]');
   if(day)navigate(day.dataset.statsDate,undefined,{peek:true});
   if(month)pickPeriod('month',month.dataset.statsMonth);
+  if(rank)showProjects({project:rank.dataset.statsProject});
  };
- reportReader(host)(compare?prior+'-01-01':start,end,bundle=>withReportBundle(bundle,()=>{
-  statsModel={current:statsPeriod(year,end),previous:compare?statsPeriod(prior,previousEnd):null};
+ const current=statsPeriod(year,end),previous=compare?statsPeriod(prior,previousEnd):null;
+ const periods=previous?[previous,current]:[current];
+ const read=reportReader(host,streamStats.bind(null,periods));
+ statsController=read(previous?.start||start,end,()=>{
+  if(!monthly)for(const period of periods)for(const value of period.values)addStatsMonth(period,value);
+  statsModel={current,previous};
   drawStats();host.setAttribute('aria-busy','false');
- }),err=>{host.textContent=err.message;host.setAttribute('aria-busy','false');},(done,total)=>L.bind(host,'storage.loadingDoneTotalMonths',{done,total}));
+ },err=>{L.bindText(host,err.message);host.setAttribute('aria-busy','false');},(done,total)=>L.bind(host,'storage.loadingDoneTotalMonths',{done,total}));
+}
+function statsRestLabel(reason){
+ if(reason==='年假')return L.t('records.annualLeave');
+ if(reason==='调休')return L.t('records.timeOff');
+ if(reason.startsWith('节假日-')){
+  const name=reason.slice('节假日-'.length);
+  if(!name.trim())return at('holiday');
+  if(L.getLanguage()==='zh-CN')return name;
+ }
+ return L.displayDayType(reason);
+}
+// Both the aria-label and the single live bubble use the same escaped text.
+function statsTipMarkup({date,month,kind,reason,worked,total,ot},rich=false){
+ const part=(style,text)=>rich?`<span class="stats-tip-${style}">${esc(text)}</span>`:esc(text);
+ const sep=' '+part('sep','·')+' ';
+ let tip=part('date',month||date+' '+L.weekday(date,{short:true}))+sep;
+ if(month||(kind==='active'&&worked>0)){
+  if(month)tip+=esc(at('tipTotal'))+' ';
+  tip+=part('hours',fmtH(month?total:worked)+' h');
+  const overtime=fmtH(ot);
+  if(Number(overtime)>0)tip+=sep+esc(at('overtime'))+' '+part('ot',overtime+' h');
+ }else{
+  if(reason==='补班')tip+=part('status',L.displayDayType(reason))+sep;
+  tip+=part('status',kind==='restDays'?statsRestLabel(reason):at(kind==='active'?'workLogged':kind));
+ }
+ return tip;
+}
+function statsTipHTML(target){
+ const {cells,values}=statsModel.current;
+ const items=target.hasAttribute('data-stats-date')?cells:values;
+ return statsTipMarkup(items[target.dataset.statsTip],true);
 }
 function drawStats(){
+ statsResize?.disconnect();statsResize=null;
  const host=$('statsContent');if(!host||!statsModel)return;
  const {current:s,previous:p}=statsModel;
- const focus=document.activeElement?.dataset?.statsDate,left=host.querySelector('.stats-scroll')?.scrollLeft;
+ const focus=document.activeElement?.dataset,left=host.querySelector('.stats-scroll')?.scrollLeft;
  host.removeAttribute('data-i18n');host.removeAttribute('data-i18n-params');
  $('statsPeriod').textContent=at('through',{date:s.end})+(p?'':' · '+at('noPrior'));
  const number=(k,v)=>['hours','extra'].includes(k)?fmtH(v):String(v);
@@ -7477,24 +7759,27 @@ function drawStats(){
   const change=p?at('vs',{diff:(delta>0?'+':'')+number(key,delta)}) : '';
   return `<article><span>${ah(key)}</span><strong>${number(key,s[key])}</strong><small>${change?`<span aria-hidden="true">${delta>0?"↑":delta<0?"↓":"="}</span> ${esc(change)}`:""}</small></article>`;
  });
- const offset=(new Date(s.start+'T12:00:00').getDay()+6)%7;
+ const offset=new Date(s.start+'T12:00:00').getDay();
  const cols=Math.ceil((s.cells.length+offset)/7);
  const months=s.cells.map(({date},i)=>date.endsWith('-01')?`<span style="grid-column:${Math.floor((i+offset)/7)+1}/span 3">${ah('monthShort',{n:+date.slice(5,7)})}</span>`:'').join('');
- const weekdays=[1,2,3,4,5,6,0].map(n=>`<span>${L.h('records.weekday'+n)}</span>`).join('');
- const cells=s.cells.map(({date,worked,actual,included,kind})=>{
-  const label=date+' '+L.weekday(date,{short:true})+' · '+at(kind)+(actual?' '+fmtH(worked)+' h':'');
-  return `<button type="button" data-stats-date="${date}" data-kind="${kind}" data-level="${actual?worked>=8?3:worked>0?2:1:0}" aria-label="${esc(label)}" ${included?'':'disabled'}></button>`;
+ const weekdays=[0,1,2,3,4,5,6].map(n=>L.h('records.weekHeader'+n)).join('');
+ const tipAttrs=(item,i,enabled)=>`aria-label="${statsTipMarkup(item)}" ${enabled?`data-stats-tip="${i}"`:'disabled'}`;
+ const cells=s.cells.map((cell,i)=>{
+  const {date,worked,kind,included}=cell;
+  return `<button type="button" data-stats-date="${date}" data-kind="${kind}" data-level="${kind==='active'?worked>=8?3:worked>0?2:1:0}" ${tipAttrs(cell,i,included)}></button>`;
  });
  const max=Math.max(1,...s.values.map(v=>v.total));
- const trend=s.values.map(v=>`<button type="button" class="stats-month" data-stats-month="${v.month}" ${v.month>s.end.slice(0,7)?'disabled':''} title="${v.month} · ${fmtH(v.total)} h / ${fmtH(v.ot)} h"><span>${v.total?fmtH(v.total):''}</span><i style="height:${v.total/max*100}%"><b style="height:${v.total?Math.min(100,v.ot/v.total*100):0}%"></b></i><small>${v.month.slice(5)}</small></button>`).join('');
- const ranks=[...s.projects].sort((a,b)=>b[1].size-a[1].size).map(([name,set])=>`<div class="assist-rank"><span>${esc(name)}</span><strong>${set.size}</strong><div><i style="width:${set.size*100/s.active}%"></i></div></div>`).join('');
+ const trend=s.values.map((v,i)=>{
+  return `<button type="button" class="stats-month" data-stats-month="${v.month}" ${tipAttrs(v,i,v.month<=s.end.slice(0,7))}><span>${v.total?fmtH(v.total):''}</span><i style="height:${v.total/max*100}%"><b style="height:${v.total?Math.min(100,v.ot/v.total*100):0}%"></b></i><small>${v.month.slice(5)}</small></button>`;
+ }).join('');
+ const ranks=[...s.projects].sort((a,b)=>b[1].size-a[1].size).map(([name,set])=>`<button type="button" class="assist-rank" data-stats-project="${esc(name)}"><span>${esc(name)}</span><strong>${set.size}</strong><span class="rank-track"><i style="width:${set.size*100/s.active}%"></i></span></button>`).join('');
  host.innerHTML=`<div class="stats-cards">${cards.join('')}</div>
  <section class="stats-box"><div class="stats-head"><h2>${ah('heat')}</h2><span class="stats-key">${ah('less')} <i></i><i></i><i></i><i></i> ${ah('moreWork')}</span></div>
  <div class="heat-layout"><div class="heat-weekdays" aria-hidden="true">${weekdays}</div><div class="stats-scroll"><div class="stats-grid" style="--weeks:${cols};--offset:${offset+1}"><div class="stats-months">${months}</div><div class="assist-heat">${cells.join('')}</div></div></div></div>
   <div class="heat-caption"><span id="heatReadout">${ah(s.active?'heatHelp':'noStats')}</span><span class="heat-status"><span><i></i>${ah('restDays')}</span><span><i></i>${ah('noActivity')}</span><span><i></i>${ah('untracked')}</span></span></div><small>${ah('legend')}</small></section>
  <div class="stats-split"><section class="stats-box"><div class="stats-head"><h2>${ah('trend')}</h2><span class="stats-key"><i></i>${ah('total')} <i></i>${ah('overtime')}</span></div><div class="stats-chart">${trend}</div></section>
  <section class="stats-box"><h2>${ah('ranking')}</h2><small>${ah('rankHint')}</small><div class="stats-rank">${ranks||ah('emptyRank')}</div></section></div>`;
- const scroll=host.querySelector('.stats-scroll'),hint=$('heatReadout');
+ const scroll=host.querySelector('.stats-scroll');
  const latest=Array.from(scroll.querySelectorAll('[data-kind="active"]')).pop()||scroll.querySelector('[data-stats-date="'+s.end+'"]');
  function centerLatest(){
   if(!latest||scroll.scrollWidth<=scroll.clientWidth)return;
@@ -7503,26 +7788,20 @@ function drawStats(){
  }
  if(left!=null)scroll.scrollLeft=left;else centerLatest();
  let overflow=scroll.scrollWidth>scroll.clientWidth;
- const resize=new ResizeObserver(()=>{
-  if(!scroll.isConnected){resize.disconnect();return;}
+ statsResize=new ResizeObserver(()=>{
   const narrow=scroll.scrollWidth>scroll.clientWidth;
   if(narrow&&!overflow)centerLatest();
   overflow=narrow;
  });
- resize.observe(scroll);
+ statsResize.observe(scroll);
  // Tab enters the year once. Arrow keys move by day or week inside the grid.
  let tabStop=latest;
  for(const day of scroll.querySelectorAll('[data-stats-date]'))day.tabIndex=day===tabStop?0:-1;
- const show=el=>{hint.textContent=el?.dataset?.statsDate?el.getAttribute('aria-label'):at(s.active?'heatHelp':'noStats');};
- scroll.onpointerover=e=>show(e.target.dataset.statsDate?e.target:document.activeElement);
  scroll.addEventListener('focusin',e=>{
   if(!e.target.dataset.statsDate)return;
   if(tabStop)tabStop.tabIndex=-1;
   tabStop=e.target;tabStop.tabIndex=0;
-  show(tabStop);
  });
- scroll.onpointerleave=()=>show(document.activeElement);
- scroll.addEventListener('focusout',()=>show(null));
  scroll.onkeydown=e=>{
   const date=e.target.dataset.statsDate;
   const step={ArrowLeft:-7,ArrowRight:7,ArrowUp:-1,ArrowDown:1}[e.key];
@@ -7530,7 +7809,12 @@ function drawStats(){
   e.preventDefault();
   scroll.querySelector('[data-stats-date="'+C.addDays(date,step)+'"]:enabled')?.focus();
  };
- if(focus)host.querySelector(`[data-stats-date="${focus}"]`)?.focus({preventScroll:true});
+ if(focus?.statsDate||focus?.statsMonth){
+  const selector=focus.statsDate?`[data-stats-date="${focus.statsDate}"]`:`[data-stats-month="${focus.statsMonth}"]`;
+  host.querySelector(selector)?.focus({preventScroll:true});
+  hideProjectToolTip();
+ }
+ if(focus?.statsProject)host.querySelector(`[data-stats-project="${CSS.escape(focus.statsProject)}"]`)?.focus({preventScroll:true});
 }
 L.subscribe(()=>{if(viewMode==='stats')drawStats();});
 async function inspectFolder(store){
@@ -7646,79 +7930,149 @@ function attachBackupActions(){
   finally{activeBackupJobs--;busy=false;b.disabled=false;}
  });
 }
+const sameSnapshotValue=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+function snapshotMonth(bundle,month){
+ const belongs=date=>date.startsWith(month+'-');
+ const rows=new Map(bundle.data.records.filter(r=>belongs(r.date)).map(r=>[r.id,r]));
+ const local=[],merged=new Set(),work=new Set(),locked=new Set();
+ for(const group of bundle.data.merges){
+  if(group.rowIds.every(id=>rows.has(id)))local.push(group);
+  for(const id of group.rowIds)if(rows.has(id)){
+   merged.add(id);locked.add(rows.get(id).date);
+   if(group.col==='work')work.add(id);
+  }
+ }
+ const clocks=Object.fromEntries(Object.entries(bundle.hours.records).filter(([date])=>belongs(date)));
+ const total=withReportBundle(bundle,()=>Object.keys(clocks).reduce((sum,date)=>addH(sum,workedHours(date)||0),0));
+ return {rows,local,merged,work,locked,clocks,total};
+}
+async function snapshotReaders(store,version,check){
+ const past=await store.openSnapshot(version);check();
+ const live=await store.openSnapshot({manifest:store.manifest},{current:true});check();
+ return [past,live];
+}
+async function streamSnapshotDiff(store,version,check){
+ const [past,live]=await snapshotReaders(store,version,check);
+ const equal=sameSnapshotValue,configs=['calendar','catalog'].filter(k=>!equal(past.config[k],live.config[k]));
+ // Compare the normalized settings used by Store.load, including defaults for old files.
+ const settings=s=>s.hooks.parseHours(JSON.stringify({version:1,settings:s.config.settings,records:{}})).settings;
+ if(!equal(settings(past),settings(live)))configs.push('rules');
+ const recalculate=configs.includes('calendar')||!equal(past.config.settings,live.config.settings);
+ const oldProjects=past.config.catalog.projects,projects=live.config.catalog.projects;
+ const counts={a:0,b:0,c:0,d:0,p:0};
+ for(const key of new Set([...Object.keys(oldProjects),...Object.keys(projects)]))if(!equal(oldProjects[key],projects[key]))counts.p++;
+ const sameCross=equal(past.index.cross,live.index.cross),cross=s=>s.index.cross.map(({months,...group})=>group);
+ let merges=!sameCross&&!equal(cross(past),cross(live)),before=0,after=0;
+ const changes=new Map(),days=new Map();
+ const day=date=>{
+  if(!days.has(date))days.set(date,{date,rows:[]});
+  return days.get(date);
+ };
+ const display=r=>[r.project,r.work].filter(Boolean).join('\n')||'—';
+ const clock=c=>c?[c.start,c.endDate,c.end].filter(Boolean).join(' '):'—';
+ const read=async(reader,month)=>{
+  const bundle=await reader.load([month],{cache:false,progress:check});
+  check();return snapshotMonth(bundle,month);
+ };
+ for(const month of [...new Set([...past.months(),...live.months()])].sort()){
+  const a=past.index.months[month]?.file,b=live.index.months[month]?.file;
+  const involved=s=>s.index.cross.filter(g=>g.months.includes(month));
+  if(!recalculate&&a&&b&&a.path===b.path&&a.sha256===b.sha256&&(sameCross||equal(involved(past),involved(live))))continue;
+  const old=await read(past,month),current=await read(live,month);
+  before=addH(before,old.total);after=addH(after,current.total);
+  if(!equal(old.local,current.local))merges=true;
+  const changedDay=date=>{
+   const item=day(date);item.locked=old.locked.has(date)||current.locked.has(date);return item;
+  };
+  for(const id of new Set([...old.rows.keys(),...current.rows.keys()])){
+   const a=old.rows.get(id),b=current.rows.get(id);
+   if(equal(a,b))continue;
+   // An extra row can move across months. Join both sides by ID and count it once.
+   const item=changes.get(id)||{id};
+   if(a){item.oldDate=a.date;item.before=display(a);}
+   if(b){item.newDate=b.date;item.after=display(b);}
+   item.single=a&&b&&a.date===b.date&&a.order===b.order&&
+    ((!old.merged.has(id)&&!current.merged.has(id))||
+     (a.project===b.project&&!old.work.has(id)&&!current.work.has(id)));
+   changes.set(id,item);changedDay((a||b).date);
+  }
+  for(const date of new Set([...Object.keys(old.clocks),...Object.keys(current.clocks)])){
+   const a=old.clocks[date],b=current.clocks[date];
+   if(!equal(a,b)){counts.d++;changedDay(date).clock=[clock(a),clock(b)];}
+  }
+ }
+ await store.assertHead();check();
+ if(merges)configs.push('merges');
+ counts.h=(after-before).toFixed(2);
+ for(const item of changes.values()){
+  if(!item.oldDate)counts.a++;else if(!item.newDate)counts.c++;else counts.b++;
+  const d=day(item.oldDate||item.newDate);
+  if(item.oldDate&&item.newDate&&item.oldDate!==item.newDate)d.moved=true;
+  d.rows.push(item);
+ }
+ const sorted=[...days.values()].filter(d=>d.clock||d.rows.length).sort((a,b)=>b.date.localeCompare(a.date));
+ return {counts,configs,sorted};
+}
 async function showSnapshotDiff(version){
  const store=monthly;
  openDialog(L.message('assist.compare'),fmtStamp(version.createdAt),`<section class="assist"><p id="as-diff" role="status">${ah('loading')}</p><div id="as-days"></div></section>`,[{text:L.message('assist.history'),action:showMonthlyHistory},{text:L.message('shell.close'),action:closeDialog}],'assistant');
- const status=$('as-diff'),host=$('as-days');
+ const status=$('as-diff'),host=$('as-days'),serial=dialogGeneration;
+ const open=()=>serial===dialogGeneration&&host.isConnected&&$('dialog').open;
  try{
   await monthlyBeforeSwitch();
-  const token=store.text;
-  const active=()=>host.isConnected&&$('dialog').open&&monthly===store&&store.text===token&&!anyDirty();
-  const past=await store.readSnapshot(version);
-  const current=await store.readSnapshot({manifest:store.manifest},{current:true});
-  await store.assertHead();
-  if(!active())throw Error(at('changed'));
-  const equal=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
-  const byId=bundle=>new Map(bundle.data.records.map(r=>[r.id,r]));
-  const old=byId(past),live=byId(current),changes=[],dates=new Set();
-  let added=0,removed=0,modified=0;
-  for(const id of new Set([...old.keys(),...live.keys()])){
-   const a=old.get(id),b=live.get(id);
-   if(equal(a,b))continue;
-   if(!a)added++;else if(!b)removed++;else modified++;
-   dates.add((a||b).date);changes.push({a,b});
-  }
-  const clocks=new Set([...Object.keys(past.hours.records),...Object.keys(current.hours.records)].filter(d=>!equal(past.hours.records[d],current.hours.records[d])));
-  for(const d of clocks)dates.add(d);
-  const projectCount=[...new Set([...Object.keys(past.catalog.projects),...Object.keys(current.catalog.projects)])].filter(k=>!equal(past.catalog.projects[k],current.catalog.projects[k])).length;
-  const delta=[current,past].map(bundle=>withReportBundle(bundle,()=>Object.keys(bundle.hours.records).reduce((total,d)=>addH(total,workedHours(d)||0),0)));
-  const configs=['calendar','catalog'].filter(k=>!equal(past[k],current[k]));
-  if(!equal(past.hours.settings,current.hours.settings))configs.push('rules');
-  if(!equal(past.data.merges,current.data.merges))configs.push('merges');
-  status.textContent=at('counts',{a:added,b:modified,c:removed,d:clocks.size,p:projectCount,h:(delta[0]-delta[1]).toFixed(2)})+' '+configs.map(k=>at(k)).join(' · ');
-  const display=row=>row?esc([row.project,row.work].filter(Boolean).join('\n')||'—'):'—';
-  const pair=(a,b)=>`<div class="assist-cols"><section><small>${ah('before')}</small><pre>${a}</pre></section><section><small>${ah('current')}</small><pre>${b}</pre></section></div>`;
-  const clock=c=>c?esc([c.start,c.endDate,c.end].filter(Boolean).join(' ')):'—';
-  const merged=(d,one)=>[past,current].some(({data})=>data.merges.some(g=>g.rowIds.some(id=>one?id===one:C.getRow(data,id)?.date===d)));
-  const sorted=[...dates].sort().reverse();
-  host.innerHTML=`<p class="field-note">${ah('restoreHint')}</p>`+sorted.map((d,n)=>{
-   const items=changes.map(({a,b},i)=>{
-    if((a||b).date!==d)return '';
-    const single=a&&b&&a.date===b.date&&a.order===b.order&&(!merged(d,a.id)||(a.project===b.project&&[past,current].every(s=>!C.group(s.data,a.id,'work'))));
-    return pair(display(a),display(b))+(single?assistButton('row','restoreRow',i):'');
+  const token=store.text,active=()=>open()&&monthly===store&&store.text===token&&!anyDirty();
+  const check=()=>{if(!active())throw Error(at('changed'));};
+  check();
+  const {counts,configs,sorted}=await streamSnapshotDiff(store,version,check);
+  check();
+  status.textContent=at('counts',counts)+' '+configs.map(k=>at(k)).join(' · ');
+  const pair=(a='—',b='—')=>`<div class="assist-cols"><section><small>${ah('before')}</small><pre>${esc(a)}</pre></section><section><small>${ah('current')}</small><pre>${esc(b)}</pre></section></div>`;
+  const singles=[],dates=[];
+  host.innerHTML=`<p class="field-note">${ah('restoreHint')}</p>`+sorted.map(({date,rows,clock,locked,moved},n)=>{
+   dates.push({date,locked,moved});
+   const items=rows.map(r=>{
+    const content=pair(r.before,r.after);
+    if(!r.single)return content;
+    singles.push({date,id:r.id});
+    return content+assistButton('row','restoreRow',singles.length-1);
    }).join('');
-   return `<details><summary>${d}</summary>${items}${clocks.has(d)?pair(clock(past.hours.records[d]),clock(current.hours.records[d])):''}${merged(d)?ah('locked'):assistButton('date','restoreDate',n)}</details>`;
+   return `<details><summary>${date}</summary>${items}${clock?pair(...clock):''}${locked?ah('locked'):assistButton('date','restoreDate',n)}</details>`;
   }).join('');
   host.onclick=async event=>{
    const b=event.target.closest('[data-assist]');if(!b||!guard())return;
-   const i=+b.dataset.index,single=b.dataset.assist==='row',source=single?changes[i].a:null,date=single?source.date:sorted[i];
+   const i=+b.dataset.index,single=b.dataset.assist==='row',item=single?singles[i]:dates[i];
+   if(!item||item.locked)return;
+   const {date,id}=item,month=date.slice(0,7);
    if(!confirm(at(single?'rowConfirm':'dayConfirm',{date})))return;
-   b.disabled=true;
-   try{
-    if(!active()||saving||monthlyBusy)throw Error(at('changed'));
-    await monthlyBeforeSwitch();await store.assertHead();
-    if(!active())throw Error(at('changed'));
-    await store.snapshot('restore');await store.assertHead();
-    if(!active())throw Error(at('changed'));
-    const apply=()=>{
-     if(!active())throw Error(at('changed'));
+   const restore=async()=>{
+    b.disabled=true;
+    try{
+     check();if(saving||monthlyBusy||item.moved)throw Error(at('changed'));
+     await monthlyBeforeSwitch();check();
+     // Reverify the selected month at restore time. The dialog retains only display text and IDs.
+     const [past,live]=await snapshotReaders(store,version,check);
+     const old=await past.load([month],{cache:false,progress:check});check();
+     const current=await live.load([month],{cache:false,progress:check});check();
+     await store.assertHead();check();
+     await store.snapshot('restore');await store.assertHead();check();
      if(mutate(()=>{
       if(single){
-       const row=C.getRow(data,source.id);if(!equal(row,changes[i].b))throw Error(at('changed'));
+       const source=C.getRow(old.data,id),row=C.getRow(data,id);
+       if(!source||!row||!sameSnapshotValue(row,C.getRow(current.data,id)))throw Error(at('changed'));
        row.work=source.work;row.project=source.project;
        if(source.workRich)row.workRich=C.clone(source.workRich);else delete row.workRich;
       }else{
-       const restored=past.data.records.filter(r=>r.date===date);
-       if(restored.some(r=>live.has(r.id)&&live.get(r.id).date!==date))throw Error(at('changed'));
+       const restored=old.data.records.filter(r=>r.date===date);
        data.records=data.records.filter(r=>r.date!==date).concat(C.clone(restored)).sort(C.compare);
-       if(past.hours.records[date])hours.records[date]=C.clone(past.hours.records[date]);else delete hours.records[date];
+       if(old.hours.records[date])hours.records[date]=C.clone(old.hours.records[date]);else delete hours.records[date];
       }
-     },{autoGroup:false})){closeDialog();navigate(date,source?.id||'d:'+date,{peek:true});}
-    };
-    if(!monthlyNeed([date.slice(0,7)],apply))apply();
-   }catch(e){status.textContent=e.message;}finally{b.disabled=false;}
+     },{autoGroup:false})){closeDialog();navigate(date,id||'d:'+date,{peek:true});}
+    }catch(e){if(open())status.textContent=e.message;}finally{b.disabled=false;}
+   };
+   if(!active()||saving||monthlyBusy){status.textContent=at('changed');return;}
+   if(!monthlyNeed([month],restore))await restore();
   };
- }catch(e){status.textContent=e.message;}
+ }catch(e){if(open())status.textContent=e.message;}
 }
 
 /* MONTHLY_CONTROLLER_END */

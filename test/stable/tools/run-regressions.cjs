@@ -13,7 +13,7 @@ const groups = {
   offline: [
     'docs', 'release-integrity', 'test-layout', 'test-source', 'storage-tools', 'storage-audit', 'publish-update',
     'publish-project-groups', 'i18n-core', 'i18n-api', 'i18n-export-content', 'rich-i18n',
-    'brand-assets', 'layout-graph', 'cutover-model', 'cutover-bytes', 'cutover-fence', 'storage-layout-migration'
+    'brand-assets', 'layout-graph', 'cutover-model', 'cutover-bytes', 'cutover-fence', 'storage-layout-migration', 'memory'
   ],
   storage: ['monthly', 'monthly-sync', 'publish-update', 'monthly-conflict-baseline', 'persistence', 'reliability'],
   compat: ['connection', 'english-root', 'file-entry', 'storage-layout-migration', 'storage-tools', 'storage-audit',

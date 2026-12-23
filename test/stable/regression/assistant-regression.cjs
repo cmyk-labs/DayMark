@@ -11,7 +11,18 @@ const extra=String.raw`
  const destination=new MemoryDirectory('synthetic');
  window.showDirectoryPicker=async({mode})=>mode==='readwrite'?destination:[...destination.children.values()][0].getDirectoryHandle(testFolder.name);
  window.assistantTest={
-  async init(){await mt.setup();data.startDate='2025-01-01';await mt.migrate();closeDialog();pickPeriod('month','2026-11');},
+  async init(){
+   await mt.setup();data.startDate='2024-12-30';
+   hours.records['2026-08-03'].end='20:00:00';
+   hours.records['2026-09-03'].end='18:30:00';
+   calendar.years['2026']={days:[{date:'2026-10-01',isOffDay:true,name:'国庆节'}]};
+   Object.assign(calendar.marks,{
+    '2026-08-09':{type:'work'},'2026-08-14':{type:'rest'},
+    '2026-08-17':{type:'off'},'2026-08-18':{type:'off',name:"<i>&\"'"}
+   });
+   ['年假','调休','请假','休假'].forEach((word,i)=>C.setValue(data,'d:2026-08-'+(10+i),'work',word));
+   rebuildHolidays();await mt.migrate();closeDialog();pickPeriod('month','2026-11');
+  },
   find(q){$('search').value=q;renderView();},
   matches:()=>monthlySearch?.done?filteredRows().length:-1,
   prefs:()=>prefs(),
@@ -20,7 +31,7 @@ const extra=String.raw`
   setTask(){mutate(()=>C.setValue(data,'d:'+now,'work','- [ ] Synthetic task'));},
   background:()=>[...monthlyLoaded],
   summaryReady:()=>!$('summaryMarkdown').readOnly,
-  theme:()=>applyTheme('dark',false),
+  theme:(name='dark')=>applyTheme(name,false),
   inventory:async()=>inspectFolder(monthly),
   async snapshot(){await showSnapshotDiff((await monthly.history()).find(v=>v.kind==='migration'));},
   async concurrentBackup(){
@@ -109,21 +120,148 @@ const source=P.readApplication().replace('await bootFiles();',()=>fixture+monthl
  assert.equal((await page.evaluate(()=>mt.all())).data.records.find(r=>r.id==='d:2026-11-13').work,'- [x] Synthetic task');
  console.log('PASS conditional notice, task filters, search, in-editor template and persistence');
  const stats=async selector=>{await click(selector);await page.waitForSelector('.assist-heat');assert.equal(await page.locator('dialog[open]').count(),0);assert.equal(await page.locator('[data-stats-date]').count(),365);};
+ const tip=page.locator('#projectToolTip'),caption=page.locator('#heatReadout'),cell=date=>page.locator('[data-stats-date="'+date+'"]');
+ const checkWeek=async english=>{
+  const labels=page.locator('.heat-weekdays > span');
+  assert.deepEqual(await labels.allTextContents(),english?['Sun','Mon','Tue','Wed','Thu','Fri','Sat']:[...'日一二三四五六']);
+  assert.ok(await labels.evaluateAll(days=>{
+   const center=el=>{const r=el.getBoundingClientRect();return r.top+r.height/2;};
+   const rows=days.map(center);
+   return days.every(el=>getComputedStyle(el).visibility==='visible')&&[...document.querySelectorAll('[data-stats-date]')].every(el=>{
+    const weekday=new Date(el.dataset.statsDate).getUTCDay();
+    return Math.abs(center(el)-rows[weekday])<1;
+   });
+  }),'each date should align with its visible Sunday-first weekday label');
+ };
+ const hoverStats=async target=>{
+  // A cell behind the fixed mobile nav is still in the viewport. Finish scrolling before hover.
+  await target.evaluate(el=>el.scrollIntoView({block:'center',inline:'nearest',behavior:'instant'}));
+  await target.hover();await tip.waitFor({state:'visible'});
+  assert.equal(await tip.innerText(),await target.getAttribute('aria-label'));
+  assert.ok(await target.evaluate(el=>{
+   const bubble=document.getElementById('projectToolTip'),b=bubble.getBoundingClientRect(),r=el.getBoundingClientRect();
+   const style=getComputedStyle(bubble),arrow=getComputedStyle(bubble,'::after'),size=parseFloat(arrow.width);
+   const x=b.left+bubble.clientLeft+parseFloat(arrow.left)+size/2;
+   const gap=r.top-b.bottom,point=b.bottom-bubble.clientTop-parseFloat(arrow.bottom)+size*(Math.SQRT2-1)/2;
+   const label=el.querySelector('span')?.getBoundingClientRect();
+   return bubble.matches('.stats-tip.reading-tip[data-side="above"]')&&style.pointerEvents==='none'
+    &&(!label||label.top-point>=7)
+    &&style.fontVariantNumeric==='tabular-nums'&&style.padding==='5px 10px'&&style.borderRadius==='8px'
+    &&b.left>=7&&b.right<=document.documentElement.clientWidth-7&&b.top>=0&&b.bottom<=innerHeight
+    &&bubble.scrollWidth<=bubble.clientWidth+1&&size===7&&Math.abs(gap-14)<1&&r.top-point>=8&&Math.abs(x-r.left-r.width/2)<1;
+  }),'the arrow should clear the outline and point to the center without viewport overflow');
+ };
+ const checkNumbers=async (total,ot)=>{
+  const parts=await tip.locator('.stats-tip-hours,.stats-tip-ot').evaluateAll(nodes=>nodes.map(el=>{
+   const s=getComputedStyle(el);return [el.className,el.textContent,s.fontWeight,s.color];
+  }));
+  const expected=[['stats-tip-hours',total+' h','600','rgb(29, 91, 214)']];
+  if(ot)expected.push(['stats-tip-ot',ot+' h','600','rgb(179, 66, 43)']);
+  assert.deepEqual(parts,expected);
+ };
+ const checkSilent=async (date,label)=>{
+  const target=cell(date);
+  assert.ok(await target.isDisabled());assert.ok((await target.getAttribute('aria-label')).endsWith(label));
+  assert.equal(await target.getAttribute('data-stats-tip'),null);
+  await target.hover();assert.ok(await tip.isHidden(),'clear the previous bubble even within the same grid');
+  await page.waitForTimeout(150);assert.ok(await tip.isHidden(),'no delayed bubble over a striped cell');
+ };
+ await page.evaluate(()=>{
+  const store=WorklogMonthly.Store.prototype,load=store.load;
+  window.statsLoads=[];
+  store.load=function(months,options){
+   if(document.querySelector('#statsContent[aria-busy="true"]'))statsLoads.push([...months]);
+   return load.call(this,months,options);
+  };
+ });
  await stats('#sideStats');await shot('stats');
+ const batches=await page.evaluate(()=>statsLoads);
+ assert.ok(batches.some(m=>m.includes('2026-01'))&&batches.some(m=>m.includes('2026-08')));
+ assert.ok(batches.every(m=>m.length<=1),'each stats load requests at most one month before merge expansion');
+ assert.equal(await page.locator('[data-stats-project="跨年项目"] strong').innerText(),'1');
  assert.equal(await page.locator('.assist-heat [tabindex="0"]').count(),1);
- const heatDay=page.locator('[data-stats-date="2026-11-13"]');
+ assert.equal(await tip.count(),1);
+ const heatDay=cell('2026-11-13'),overtimeDay=cell('2026-08-03'),nextDay=cell('2026-08-04');
+ const bar=page.locator('.stats-month[data-stats-month="2026-08"]'),regularBar=page.locator('.stats-month[data-stats-month="2026-09"]');
+ const checkStates=async english=>{
+  await checkWeek(english);
+  for(const [date,zh,en] of [
+   ['08-04','无工作记录','No work logged'],['08-08','休息日','Rest day'],['08-09','补班 · 无工作记录','Make-up workday · No work logged'],
+   ['08-10','年假','Annual leave'],['08-11','调休','Time off in lieu'],['08-12','请假','Leave'],['08-13','休假','Vacation'],
+   ['08-14','休息日','Rest day'],['08-17','节假日','Holiday'],['08-18',"<i>&\"'","Holiday-<i>&\"'"],
+   ['10-01','国庆节','Holiday-国庆节'],['11-12','已记录工作','Work logged']
+  ]){
+   await hoverStats(cell('2026-'+date));
+   const label=english?en:zh;
+   assert.equal((await tip.innerText()).split(' · ').slice(1).join(' · '),label);
+   assert.equal((await tip.locator('.stats-tip-status').allTextContents()).join(' · '),label);
+   assert.equal(await tip.locator('i,.stats-tip-hours,.stats-tip-ot').count(),0);
+  }
+  await hoverStats(cell('2026-09-03'));await checkNumbers('7.5');
+  await hoverStats(regularBar);await checkNumbers('7.5');
+  assert.equal(await tip.innerText(),english?'2026-09 · Total 7.5 h':'2026-09 · 总工时 7.5 h');
+  // The fixture ends at 19:02. Two extra minutes round to 0.0 h in both tips.
+  await hoverStats(cell('2026-10-05'));await checkNumbers('8.0');
+  assert.equal(await tip.innerText(),english?'2026-10-05 Mon · 8.0 h':'2026-10-05 周一 · 8.0 h');
+  if(!english)await shot('stats-rounded-zh');
+  await hoverStats(page.locator('[data-stats-month="2026-10"]'));await checkNumbers('8.0');
+  assert.equal(await tip.innerText(),english?'2026-10 · Total 8.0 h':'2026-10 · 总工时 8.0 h');
+  await hoverStats(heatDay);await checkSilent('2026-11-14',english?'Future date':'未来日期');
+  assert.equal(await heatDay.getAttribute('aria-describedby'),null);
+ };
+ const guidance=await caption.innerText();
+ await hoverStats(overtimeDay);assert.equal(await tip.innerText(),'2026-08-03 周一 · 9.0 h · 加班 1.0 h');
+ await checkNumbers('9.0','1.0');await shot('stats-day-zh');
+ assert.equal(await tip.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(248, 249, 251)');
+ assert.equal(await caption.innerText(),guidance);
+ const a=await overtimeDay.boundingBox(),b=await nextDay.boundingBox();
+ await page.mouse.move(a.x+a.width/2,(a.y+a.height+b.y)/2);
+ await page.waitForTimeout(150); // Longer than the shared tooltip's normal leave delay.
+ assert.ok(await tip.isVisible(),'the 3px gap must not hide the bubble');
+ await page.mouse.move(b.x+b.width/2,b.y+b.height/2);
+ assert.ok(await tip.isVisible());assert.equal(await tip.innerText(),await nextDay.getAttribute('aria-label'),'no second dwell');
+ assert.equal(await overtimeDay.getAttribute('aria-describedby'),null);
+ await page.keyboard.press('Escape');assert.ok(await tip.isHidden());
+ await overtimeDay.dispatchEvent('pointerover',{pointerType:'touch'});await page.waitForTimeout(150);
+ assert.ok(await tip.isHidden(),'touch must not open a stats tooltip');
+ assert.equal(await page.locator('.stats-month[title]').count(),0);
+ await hoverStats(bar);assert.match(await tip.innerText(),/2026-08.*总工时 9\.0 h.*加班 1\.0 h/);
+ await checkNumbers('9.0','1.0');await shot('stats-month-zh');await checkStates(false);
+ await page.mouse.move(0,0);await tip.waitFor({state:'hidden'});
+ const checkFocus=async date=>{
+  assert.equal(await page.evaluate(()=>document.activeElement.dataset.statsDate),date);
+  assert.ok(await tip.isVisible());assert.equal(await tip.innerText(),await page.locator(':focus').getAttribute('aria-label'));
+  assert.ok((await tip.innerText()).includes(date));assert.equal(await caption.innerText(),guidance);
+ };
  await heatDay.focus();await heatDay.press('ArrowUp');
- assert.equal(await page.evaluate(()=>document.activeElement.dataset.statsDate),'2026-11-12');
- assert.match(await page.locator('#heatReadout').innerText(),/2026-11-12/);
- await page.keyboard.press('ArrowLeft');
- assert.equal(await page.evaluate(()=>document.activeElement.dataset.statsDate),'2026-11-05');
+ await checkFocus('2026-11-12');
+ assert.equal(await page.locator(':focus').evaluate(el=>getComputedStyle(el).outlineWidth),'2px');
+ await page.keyboard.press('ArrowLeft');await checkFocus('2026-11-05');
  await page.keyboard.press('Tab');
  assert.equal(await page.evaluate(()=>document.activeElement.hasAttribute('data-stats-date')),false);
+ assert.equal(await page.evaluate(()=>document.activeElement.dataset.statsMonth),'2026-01');
+ assert.ok(await tip.isVisible());assert.equal(await tip.innerText(),await page.locator('.stats-month:focus').getAttribute('aria-label'));
  assert.equal(await page.locator('[data-kind="futureDay"]:disabled').count(),48);
+ assert.equal(await page.locator('.assist-heat :disabled[data-stats-tip]').count(),0);
  await click('#languageToggle');assert.match(await page.locator('#statsSummary').innerText(),/Annual summary/);assert.match(await page.locator('.stats-cards small').first().innerText(),/vs. last year/);
+ assert.ok(await tip.isHidden());await hoverStats(bar);assert.match(await tip.innerText(),/2026-08.*Total 9\.0 h.*Overtime 1\.0 h/);
+ assert.match(await overtimeDay.getAttribute('aria-label'),/Overtime 1\.0 h/);
+ await checkNumbers('9.0','1.0');await checkStates(true);
+ await page.selectOption('#statsYear','2024');await hoverStats(cell('2024-12-30'));await checkSilent('2024-12-29','Before tracking began');
+ await checkWeek(true);
+ assert.equal(await page.locator('[data-kind="beforeStart"]:disabled[aria-label]:not([data-stats-tip])').count(),364);
+ await page.selectOption('#statsYear','2026');await page.waitForSelector('[data-stats-date="2026-01-01"]');
+ console.log('PASS localized holiday, leave, make-up, missing and text-only days, escaped names, zero overtime and silent out-of-range cells');
  await click('#languageToggle');assert.equal(await page.locator('.stats-cards small').count(),4);assert.match(await page.locator('.stats-cards small').first().innerText(),/较去年同期/);await page.selectOption('#statsYear','2025');await page.waitForSelector('[data-stats-date="2025-01-01"]');await page.selectOption('#statsYear','2026');await page.waitForSelector('[data-stats-date="2026-01-01"]');assert.ok(await page.locator('.assist-rank i').first().isVisible());
  await click('#statsSummary');await page.waitForFunction(()=>assistantTest.summaryReady());assert.equal(await page.inputValue('#summaryStart'),'2026-01-01');assert.equal(await page.inputValue('#summaryEnd'),'2026-11-13');await close();
+ const rank=page.locator('button.assist-rank[data-stats-project="历史项目"]');
+ assert.equal(await rank.locator('strong').innerText(),'3');
+ await rank.click();await ready();await page.waitForSelector('body.is-projects .project-item.active');
+ assert.equal(await page.locator('.project-item.active').getAttribute('data-name'),'历史项目');
+ assert.equal(await page.inputValue('#projectListStatus'),'');
+ await stats('#sideStats');await ready();
  await click('[data-stats-date="2026-11-13"]');await ready();
+ console.log('PASS streamed stats, shared pointer and keyboard tips, language switch, annual summary and ranked project navigation');
  const maintenance=async()=>{await click('#saveStatus');assert.ok(await page.locator('[data-assist="audit"]').isHidden());await click('.storage-details>summary');};
  await maintenance();await act('audit');await page.waitForSelector('.assist-metrics');await shot('health');assert.doesNotMatch(await page.locator('.assist-metrics').innerText(),/NaN/);
  await act('backup');await page.waitForFunction(()=>document.getElementById('assistStatus').textContent.includes('已创建'));
@@ -162,12 +300,21 @@ const source=P.readApplication().replace('await bootFiles();',()=>fixture+monthl
    return scroller.scrollLeft>0&&last.left>=rect.left&&last.right<=rect.right;
   }),'the latest activity should be visible without scrolling');
   await shot('stats'+width);
+  await checkWeek(true);
+  await hoverStats(heatDay);await shot('stats-tip'+width);await page.keyboard.press('Escape');
+  await hoverStats(overtimeDay);await checkNumbers('9.0','1.0');await shot('stats-day-en'+width);
+  assert.equal(await tip.evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(229, 231, 235)');
+  await hoverStats(bar);await checkNumbers('9.0','1.0');await shot('stats-month-en'+width);await page.keyboard.press('Escape');
+  await click('#languageToggle');await page.evaluate(()=>assistantTest.theme('light'));
+  await hoverStats(cell('2026-08-09'));assert.match(await tip.innerText(),/补班 · 无工作记录$/);await shot('stats-state-zh'+width);
+  await hoverStats(bar);await checkNumbers('9.0','1.0');await shot('stats-month-zh'+width);
+  await click('#languageToggle');await page.evaluate(()=>assistantTest.theme());
   await click('[data-view="work"]');await ready();
   await taskFilter();await page.waitForFunction(()=>document.getElementById('assistStatus').textContent.startsWith('Results'));await shot('tasks'+width);await close();
   await click('#advancedSearch');await shot('search'+width);await act('review');await page.waitForFunction(()=>document.getElementById('assistStatus').textContent.startsWith('Results'));await shot('review'+width);await close();
   await openTemplates();await shot('templates'+width);await close();
   await maintenance();await shot('health'+width);await close();
  }
- assert.deepEqual(errors,[]);console.log('PASS narrow dark English layouts');
+ assert.deepEqual(errors,[]);console.log('PASS narrow bilingual stats tips, light/dark themes and dark English layouts');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

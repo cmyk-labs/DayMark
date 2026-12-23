@@ -8,6 +8,10 @@ const MONTHLY_UNDO_BUDGET=32*1024*1024;
 // remain live references; structural mutators already replace arrays or change length.
 const originalRowsBetween=C.rowsBetween,originalGetRow=C.getRow,originalGroup=C.group;
 let rowIndexSource=null,rowIndexLength=-1,rowByDate=new Map(),rowById=new Map(),mergeSource=null,mergeLength=-1,mergeById=new Map();
+function releaseReportIndexes(d){
+ if(!d||rowIndexSource===d.records){rowIndexSource=null;rowByDate.clear();rowById.clear();}
+ if(!d||mergeSource===d.merges){mergeSource=null;mergeById.clear();}
+}
 function ensureRowIndex(d){if(rowIndexSource!==d.records||rowIndexLength!==d.records.length){rowIndexSource=d.records;rowIndexLength=d.records.length;rowByDate=new Map();rowById=new Map();for(const r of d.records){rowById.set(r.id,r);if(!rowByDate.has(r.date))rowByDate.set(r.date,[]);rowByDate.get(r.date).push(r);}}}
 C.rowsBetween=(d,start,end)=>{if(!C.validDate(start)||!C.validDate(end)||start>end)return [];ensureRowIndex(d);const out=[];for(let date=start;date<=end;date=C.addDays(date,1)){const rs=[...(rowByDate.get(date)||[])];if(!rs.some(r=>r.order===0))rs.push(C.dayRow(date));out.push(...rs.sort(C.compare));if(date==='9999-12-31')break;}return out;};
 C.getRow=(d,id)=>{ensureRowIndex(d);return rowById.get(id)||(id?.startsWith('d:')&&C.validDate(id.slice(2))?C.dayRow(id.slice(2)):null);};
@@ -18,7 +22,11 @@ function monthlyHooks(){return {parseHours,validateConfig(c){parseHours(JSON.str
  const saved={data,hours,calendar,catalog,now,holidayDays,monthlyDeriving};try{monthlyDeriving=true;data=bundle.data;hours=bundle.hours;calendar=bundle.calendar;catalog=bundle.catalog;now='9999-99-99';rebuildHolidays();const entries=Object.keys(hours.records).filter(d=>d.startsWith(month+'-')).map(d=>{const e=baseHourEntry(d);return {...e,live:false,workedSeconds:e.worked==null?null:Math.round(e.worked*3600),overtimeSeconds:Math.round(e.ot*3600)};});const actual=baseActualStats(month),stats=baseMonthStats(month);return {calcVersion:M.CALC,entries,actualDates:actual.dates,calendarFacts:yearCalendarFacts(month),days:stats.days,projects:stats.projects,records:data.records.filter(r=>r.date.startsWith(month+'-')&&(r.work.trim()||r.project.trim())).length,overtimeDays:baseOvertimeDays(month)};}finally{({data,hours,calendar,catalog,now,holidayDays,monthlyDeriving}=saved);}
  }};}
 function monthlyBundle(){return {data:C.clone(data),hours:C.clone(hours),calendar:C.clone(calendar),catalog:C.clone(catalog),loaded:[...monthlyLoaded]};}
-function monthlyAdopt(bundle,base=bundle){monthlyBaseBundle=base?C.clone(base):null;data=bundle.data;hours=bundle.hours;calendar=bundle.calendar;catalog=bundle.catalog;monthlyLoaded=new Set(bundle.loaded);rebuildHolidays();monthlyEpoch++;baseToken=String(data.revision);lastSavedAt=monthly.manifest.updatedAt;}
+function monthlyAdopt(bundle,base=bundle){
+ releaseReportIndexes();
+ monthlyBaseBundle=base?C.clone(base):null;data=bundle.data;hours=bundle.hours;calendar=bundle.calendar;catalog=bundle.catalog;
+ monthlyLoaded=new Set(bundle.loaded);rebuildHolidays();monthlyEpoch++;baseToken=String(data.revision);lastSavedAt=monthly.manifest.updatedAt;
+}
 function monthlyMonths(){return [...new Set([...monthly.months(),...(data.archiveMonths||[]),...monthlyLoaded])].sort();}
 function monthlySelectionScope(visible){const selected=[...new Set(selection.ids.map(id=>C.getRow(data,id)?.date?.slice(0,7)).filter(Boolean))],set=new Set([...visible,...selected]);if(selected.length){const anchor=selected.sort()[0],a=+anchor.slice(0,4)*12+(+anchor.slice(5)-1);for(const month of visible){const b=+month.slice(0,4)*12+(+month.slice(5)-1);for(let n=Math.min(a,b);n<=Math.max(a,b);n++)set.add(String(Math.floor(n/12)).padStart(4,'0')+'-'+C.pad(n%12+1));}}return [...set];}
 function monthlyScopeForView(){if(viewMode==='month')return monthlySelectionScope([viewMonth]);if(viewMode==='year')return monthlySelectionScope([]);if(viewMode==='projects')return monthlyProjectMonths(selectedProject);return [now.slice(0,7)];}
@@ -64,7 +72,7 @@ function monthlyHold(){
  return ()=>{
   if(!held)return;
   held=false;
-  if(--monthlyHolds===0){monthlyBusy=false;monthlyUnlock();}
+  if(--monthlyHolds===0){monthlyBusy=false;monthlyUnlock();if(monthlyTrimPending)monthlyScheduleTrim();}
  };
 }
 function deferMonthlyNavigation(go){
@@ -78,9 +86,15 @@ function deferMonthlyNavigation(go){
 }
 function monthlyProgress(done,total){storageLabel($('saveText'),'storage.loadingDoneTotalMonths',"正在读取 {done}/{total} 个月…",{done,total});}
 async function monthlyBeforeSwitch({nested=false}={}){if(inlineEdit)stopEdit({render:false});projectRichEditor?.flush();await waitSaving();if(anyDirty())await (nested?flushMonthly():flush());if(anyDirty()||storageError())throw Error(storageT('storage.resolveTheUnfinishedSaveFirstYourCurrentDraft',"请先处理未完成的保存；不会丢弃当前草稿。"));await monthlyPersistDraft();}
-async function monthlySwitch(request,{all=false,preserveSelection=false}={}){
+async function monthlySwitch(request,{all=false,preserveSelection=false,trim=false}={}){
  const savedSelection=preserveSelection?C.clone(selection):null,release=monthlyHold();
- try{await monthlyBeforeSwitch({nested:true});if(readOnly)monthly=await M.Store.open(folder,monthlyHooks());const wanted=[...new Set([...request,now.slice(0,7)])],bundle=await monthly.load(wanted,{progress:monthlyProgress});monthlyAdopt(bundle);monthlyReadError='';selection=savedSelection||{col:null,ids:[],anchor:null};monthlySearch=null;monthlyEpoch++;}finally{release();}
+ try{
+  await monthlyBeforeSwitch({nested:true});
+  const source=monthly,reader=readOnly?await M.Store.open(folder,monthlyHooks()):source;
+  const wanted=[...new Set([...request,now.slice(0,7)])],bundle=await reader.load(wanted,{progress:monthlyProgress});
+  if(trim&&(source!==monthly||!monthlyCanTrim())){monthlyTrimPending=true;return;}
+  monthly=reader;monthlyAdopt(bundle);monthlyReadError='';selection=savedSelection||{col:null,ids:[],anchor:null};monthlySearch=null;monthlyEpoch++;
+ }finally{release();}
 }
 async function monthlyTask(task,after=()=>renderAll()){
  if(monthlyBusy){notify(storageMessage('storage.loadingOrSavingPleaseWait',"正在读取或保存，请稍候"));return;}
@@ -196,7 +210,24 @@ allProjects=()=>monthly&&!monthlyDeriving?[...new Set([...baseAllProjects(),...O
 projectFacts=name=>{if(!monthly||monthlyDeriving)return baseProjectFacts(name);const live=baseProjectFacts(name),dates=new Set(live.dates);for(const [m,v]of Object.entries(monthly.index.months))if(!monthlyLoaded.has(m))for(const date of Object.hasOwn(v.projects,name)?v.projects[name]:[])dates.add(date);const sorted=[...dates].sort();return {...live,dates:sorted,count:sorted.length,first:sorted[0]||'',last:sorted.at(-1)||''};};
 const originalMonths=months;months=year=>monthly&&!monthlyDeriving?[...new Set([...originalMonths(year),...monthly.months().filter(m=>m.startsWith(year+'-'))])].sort():originalMonths(year);
 const originalArchiveYears=C.archiveYears;C.archiveYears=(d,today)=>{const years=originalArchiveYears(d,today);return monthly&&!monthlyDeriving&&d===data?[...new Set([...years,...monthly.months().map(m=>m.slice(0,4))])].sort().reverse():years;};
-function monthlyUndoBudget(){let bytes=0;for(let i=undoStack.length-1;i>=0;i--){bytes+=JSON.stringify(undoStack[i]).length*2;if(bytes>MONTHLY_UNDO_BUDGET){if(i===undoStack.length-1){undoStack.splice(0,i);notify(storageMessage('storage.thisOperationIsLargeOnlyTheLatestUndo',"本次操作较大，仅保留最近一步撤销"));}else undoStack.splice(0,i+1);break;}}}
+function monthlyUndoBudget(){
+ let bytes=0;
+ for(const stack of [undoStack,redoStack])for(const entry of stack){
+  entry._bytes??=JSON.stringify(entry).length*2; // Older in-memory steps only.
+  bytes+=entry._bytes;
+ }
+ // Each stack grows at its newest end. Never remove a step from the middle.
+ while(bytes>MONTHLY_UNDO_BUDGET&&undoStack.length+redoStack.length>1){
+  const undoAge=undoStack[0]?undoStack[0]._sequence||0:Infinity;
+  const redoAge=redoStack[0]?redoStack[0]._sequence||0:Infinity;
+  const oldest=undoAge<=redoAge?undoStack:redoStack;
+  bytes-=oldest.shift()._bytes;
+ }
+ if(bytes>MONTHLY_UNDO_BUDGET&&undoStack.length){
+  notify(storageMessage('storage.thisOperationIsLargeOnlyTheLatestUndo',"本次操作较大，仅保留最近一步撤销"));
+  return true;
+ }
+}
 async function monthlySearchStart(){
  const query=$('search').value,project=$('projectFilter').value,key=JSON.stringify([query,project,monthlyEpoch,changeNumber]);if(monthlySearch?.key===key)return;
  monthlySearchAbort?.abort();const controller=new AbortController();monthlySearchAbort=controller;const state={key,rows:[],done:false,error:'',progress:0,total:monthly.months().length};monthlySearch=state;
@@ -219,20 +250,43 @@ renderRecords=()=>{
   originalRenderRecords();const s=monthlySearch;if(s){if(s.error)storageLabel($('viewDescription'),'storage.searchFailedDetail','搜索未完成：{detail}',{detail:s.error});else if(s.done)storageLabel($('viewDescription'),'storage.allMonthsSearchedFoundCountRecords','已搜索全部月份，找到 {count} 条',{count:s.rows.length});else storageLabel($('viewDescription'),'storage.searchingDoneTotalMonthsFoundCountRecordsSwitch','搜索中 {done}/{total} 个月，已找到 {count} 条（切换视图可取消）',{done:s.progress,total:s.total,count:s.rows.length});}return;
  }
  if(monthlySearch){monthlySearchAbort?.abort();monthlySearch=null;}
+ if(monthlyTrimPending)monthlyScheduleTrim();
  const scope=monthlyScopeForView();if(monthlyNeed(scope,()=>renderAll())){$('recordsView').innerHTML=`<div class="empty">${storageH('storage.loadingMonthsOnDemandPleaseWait',"正在按需读取月份，请稍候…")}</div>`;return;}
  originalRenderRecords();
 };
 const originalRenderMonth=renderMonth;renderMonth=m=>monthly&&!monthlyLoaded.has(m)?`<div class="empty">${storageH('storage.thisMonthIsNotLoadedYetExpandIt',"该月尚未加载，展开后按需读取。")}</div>`:originalRenderMonth(m);
 // Operations whose synchronous implementation requires complete records explicitly
-// load their scope first. Returning to a period evicts this temporary materialization.
+// load their scope first. Release temporary months after the operation settles.
 // Freeze only the downloaded artifact's explicit locale argument. Deferred dialogs,
 // notifications and rename/remove UI must continue using the user's current language.
-function wrapAll(name,fn){return function(...args){if((name==='exportAll'||name==='projectsExport')&&args[0]==null)args[0]=globalThis.WorklogLocale?.getLanguage();const invoke=()=>fn(...args);if(monthly&&monthlyNeedAll(invoke))return;return invoke();};}
+function wrapAll(name,fn){
+ return function(...args){
+  if((name==='exportAll'||name==='projectsExport')&&args[0]==null)args[0]=globalThis.WorklogLocale?.getLanguage();
+  if(!monthly)return fn(...args);
+  const invoke=()=>{try{return fn(...args);}finally{monthlyScheduleTrim();}};
+  if(!monthlyNeedAll(invoke))return invoke();
+ };
+}
 exportAllWorkExcel=wrapAll('exportAll',exportAllWorkExcel);exportProjects=wrapAll('projectsExport',exportProjects);renameProject=wrapAll('rename',renameProject);removeProject=wrapAll('removeProject',removeProject);
-const originalPasteText=pasteText;pasteText=text=>{if(monthly&&!monthly.months().every(m=>monthlyLoaded.has(m))){const saved=C.clone(selection);monthlyNeedAll(()=>{selection=saved;originalPasteText(text);});return;}return originalPasteText(text);};
+const originalPasteText=pasteText;
+const pasteAll=wrapAll('paste',(text,saved)=>{selection=saved;return originalPasteText(text);});
+pasteText=text=>monthly?pasteAll(text,C.clone(selection)):originalPasteText(text);
 const originalRenderAll=renderAll;renderAll=()=>{originalRenderAll();if(monthly&&viewMode==='year'&&!isFiltering()){const items=months(viewYear).map(m=>monthlyLoaded.has(m)?{records:C.useful(data).filter(r=>r.date.startsWith(m)).length}:monthly.index.months[m]?.stats||{records:0});const count=items.reduce((n,s)=>n+s.records,0);storageLabel($('headingSub'),'storage.countRecords12MonthsClickADateTo',"{count} 条记录 · 12 个月份 · 点击日期定位记录",{count});}};
 
 $('search').addEventListener('keydown',e=>{if(e.key==='Escape'&&monthlySearchAbort){monthlySearchAbort.abort();$('search').value='';monthlySearch=null;renderAll();}});
-let monthlyTrimTimer=null;
-function monthlyScheduleTrim(){clearTimeout(monthlyTrimTimer);monthlyTrimTimer=setTimeout(()=>{if(!monthly||monthlyBusy||monthlyReadError||$('dialog').open||inlineEdit||isFiltering())return;const scope=monthly.closure([...monthlyScopeForView(),now.slice(0,7)]);if([...monthlyLoaded].some(m=>!scope.includes(m)))void monthlyTask(()=>monthlySwitch(scope,{preserveSelection:true}));},0);}
+let monthlyTrimTimer=null,monthlyTrimPending=false;
+function monthlyCanTrim(){
+ return monthly&&!monthlyReadError&&!storageLoading&&!storageError()&&!saving&&!anyDirty()&&!$('dialog').open&&!inlineEdit&&!projectRichEditor&&!isFiltering();
+}
+function monthlyScheduleTrim(){
+ clearTimeout(monthlyTrimTimer);
+ monthlyTrimTimer=setTimeout(()=>{
+  // Retry on the last hold release (including autosave), dialog close or next render.
+  monthlyTrimPending=!!monthly;
+  if(monthlyBusy||!monthlyCanTrim())return;
+  monthlyTrimPending=false;
+  const scope=monthly.closure([...monthlyScopeForView(),now.slice(0,7)]);
+  if([...monthlyLoaded].some(m=>!scope.includes(m)))void monthlyTask(()=>monthlySwitch(scope,{preserveSelection:true,trim:true}),()=>{if(monthlyCanTrim())renderAll();});
+ },0);
+}
 const originalCloseDialog=closeDialog;closeDialog=()=>{originalCloseDialog();monthlyScheduleTrim();};

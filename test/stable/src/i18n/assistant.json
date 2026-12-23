@@ -136,6 +136,8 @@
     "assist.noStats": "本年度暂无工作记录",
     "assist.emptyRank": "暂无关联项目",
     "assist.heatHelp": "选择日期查看记录",
+    "assist.workLogged": "已记录工作",
+    "assist.tipTotal": "总工时",
     "assist.untracked": "记录范围外"
   },
   "en": {
@@ -275,6 +277,8 @@
     "assist.noStats": "No work logged this year",
     "assist.emptyRank": "No linked projects",
     "assist.heatHelp": "Select a day to open its entries",
+    "assist.workLogged": "Work logged",
+    "assist.tipTotal": "Total",
     "assist.untracked": "Outside tracking period"
   }
 }
